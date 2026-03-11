@@ -187,6 +187,26 @@ const AdminDashboard = () => {
   const { data: content, isLoading: contentLoading } = useSiteContent();
   const updateMutation = useUpdateSiteContent();
 
+  const { data: signups, isLoading: signupsLoading } = useQuery({
+    queryKey: ["waitlist-signups"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("waitlist_signups")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data;
+    },
+    enabled: isAdmin,
+  });
+
+  const sourceTagLabels: Record<string, string> = {
+    hero: "🏠 Hero",
+    early_access: "🚀 Early Access",
+    psychology: "💭 Psychology",
+    footer: "🔥 Footer",
+  };
+
   if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
