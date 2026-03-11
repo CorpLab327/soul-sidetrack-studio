@@ -253,7 +253,7 @@ const AdminDashboard = () => {
 
   const sectionOrder = [
     "hero",
-    "social_sync",
+    "early_access",
     "vibe_check",
     "thought_bubble",
     "journey",
