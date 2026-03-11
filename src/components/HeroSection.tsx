@@ -127,29 +127,41 @@ const HeroSection = () => {
               {c("hero_subtitle", "The only app that actually gets your aesthetic. 🗺️", "唯一一個真正 Get 到你美學嘅 App。🗺️")}
             </p>
 
-            {/* Minimalist Email CTA */}
+            {/* Minimalist Email CTA with airplane sticker */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.6 }}
-              className="max-w-md mx-auto lg:mx-0"
+              className="max-w-md mx-auto lg:mx-0 relative"
             >
+              {/* Airplane sticker "flying" toward button */}
+              <motion.div
+                animate={{ x: [0, 6, 0], y: [0, -4, 0], rotate: [-5, 5, -5] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -top-8 -left-2 w-14 sm:w-16 pointer-events-none hidden sm:block"
+              >
+                <StickerAirplane />
+              </motion.div>
+
               <div className="flex gap-3">
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && handleHeroSubmit()}
                   placeholder={t("your@email.com", "你嘅電郵")}
                   className="flex-1 px-5 py-3.5 rounded-full bg-card border-2 border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 text-sm font-medium"
                   maxLength={255}
+                  disabled={submitting}
                 />
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.9 }}
-                  className="px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-bold flex items-center gap-2 glow-orange btn-bouncy text-sm"
+                  onClick={handleHeroSubmit}
+                  disabled={submitting}
+                  className="px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-bold flex items-center gap-2 glow-orange btn-bouncy text-sm disabled:opacity-60"
                 >
-                  {t("Join", "加入")}
-                  <ArrowRight className="w-4 h-4" />
+                  {t("Join ✨", "加入 ✨")}
                 </motion.button>
               </div>
               <p className="text-xs text-muted-foreground mt-3 font-medium">
