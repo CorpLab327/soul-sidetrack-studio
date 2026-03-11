@@ -91,7 +91,7 @@ const AppExperienceSection = () => {
                 className={`flex flex-col ${isEven ? "lg:flex-row" : "lg:flex-row-reverse"} items-center gap-12 lg:gap-20`}
               >
                 {/* Phone Mockup */}
-                <div className="relative flex-shrink-0">
+                <div className="relative flex-shrink-0 w-48 sm:w-56 lg:w-60">
                   <div className={`absolute -inset-6 blur-[60px] rounded-full ${i % 2 === 0 ? "bg-secondary/12" : "bg-primary/12"}`} />
                   <motion.div
                     animate={{ y: [0, -12, 0] }}
@@ -107,7 +107,7 @@ const AppExperienceSection = () => {
                     <img
                       src={step.screen}
                       alt={t(step.titleEn, step.titleZh)}
-                      className={`relative w-52 sm:w-60 rounded-[2rem] border-2 ${i % 2 === 0 ? "border-secondary/25" : "border-primary/25"} shadow-xl`}
+                      className={`relative w-full rounded-[2rem] border-2 ${i % 2 === 0 ? "border-secondary/25" : "border-primary/25"} shadow-xl`}
                     />
                   </motion.div>
                 </div>
