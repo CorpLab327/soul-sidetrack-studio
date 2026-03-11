@@ -11,6 +11,7 @@ const stats = [
 
 const CrewSection = () => {
   const { t } = useLang();
+  const { c } = useCms();
 
   return (
     <section className="py-24 relative bg-gradient-to-b from-background via-secondary/5 to-background overflow-hidden">
