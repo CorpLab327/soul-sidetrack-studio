@@ -1,6 +1,7 @@
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import AppExperienceSection from "@/components/AppExperienceSection";
 import LabSection from "@/components/LabSection";
 import ChallengeSection from "@/components/ChallengeSection";
 import MemoryVaultSection from "@/components/MemoryVaultSection";
@@ -14,6 +15,7 @@ const Index = () => {
       <div className="min-h-screen bg-background noise-overlay">
         <Navbar />
         <HeroSection />
+        <AppExperienceSection />
         <LabSection />
         <ChallengeSection />
         <MemoryVaultSection />
