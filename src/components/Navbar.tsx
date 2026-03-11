@@ -22,7 +22,7 @@ const Navbar = () => {
             {t("Side Quests", "隱藏任務")}
           </a>
           <a
-            href="https://instagram.com/goofly.io"
+            href="https://www.instagram.com/goofly.io?igsh=MTcxNHBnN2o3a3M2Zg=="
             target="_blank"
             rel="noopener noreferrer"
             className="text-muted-foreground hover:text-primary transition-colors"
