@@ -129,6 +129,11 @@ const EmailSignup = ({
         toast.error(t("Something went wrong. Try again.", "出咗啲問題。再試多次。"));
       }
     } else {
+      // Send welcome email (fire-and-forget, don't block success)
+      supabase.functions.invoke("send-welcome-email", {
+        body: { email: parsed.data },
+      }).catch((err) => console.error("Welcome email failed:", err));
+
       setSuccess(true);
       setEmail("");
     }
