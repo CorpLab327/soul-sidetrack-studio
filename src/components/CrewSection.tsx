@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
+import { useCms } from "@/hooks/useCms";
 import stickerTherapy from "@/assets/sticker-therapy.png";
 
 const stats = [
