@@ -42,26 +42,26 @@ const StickerStar = () => (
 const steps = [
   {
     num: "01",
-    titleEn: "Decode Your Vibe",
-    titleZh: "解碼你嘅 Vibe",
-    descEn: "Take our fun sensory quiz — we'll figure out the colors, sounds, and flavors that make you tick.",
-    descZh: "做我哋嘅趣味感官測驗——我哋會搵出令你心動嘅色彩、聲音同味道。",
+    titleEn: "The Vibe Check (No Boring Forms!) 🧪",
+    titleZh: "Vibe 大檢測（唔使填悶表！）🧪",
+    descEn: "Forget long surveys. We keep it real. Through a quick, interactive 5-Sense Test and a look at the colors and music you actually vibe with on social media, Kiwee (our AI guide) decodes your digital DNA.",
+    descZh: "唔使做長問卷。我哋玩真嘅。透過快速互動嘅五感測試，加上分析你社交媒體上真正 Vibe 嘅色彩同音樂，Kiwee（我哋嘅嚮導）會解碼你嘅數碼 DNA。",
     sticker: StickerStar,
   },
   {
     num: "02",
-    titleEn: "Build Your Map",
-    titleZh: "建立你嘅地圖",
-    descEn: "We craft a one-of-a-kind mission map loaded with hidden gems that match your energy.",
-    descZh: "我哋會打造一張獨一無二嘅任務地圖，載滿配合你能量嘅隱藏寶藏。",
+    titleEn: "Your Sidetrack Map is Born 📍",
+    titleZh: "你嘅秘境地圖誕生 📍",
+    descEn: "Once we \"get\" you, we generate a travel plan that actually matches your aesthetic. We skip the famous tourist traps and find the \"Sidetracks\"—the hidden rooftop gardens, underground vinyl bars, and secret alleyways that feel like you.",
+    descZh: "當我哋「搞清你」之後，我哋會生成一個真正配合你美學嘅旅行計劃。跳過打卡景點，搵到「Sidetracks」——隱藏嘅天台花園、地下黑膠酒吧、同埋感覺似你嘅秘密小巷。",
     sticker: StickerPaperPlane,
   },
   {
     num: "03",
-    titleEn: "Go Live It",
-    titleZh: "出發體驗",
-    descEn: "Hit the streets, complete side-quests, and let the app auto-edit your memories into a cinematic vlog.",
-    descZh: "踏上街頭，完成支線任務，等 App 自動將你嘅回憶剪輯成電影級 Vlog。",
+    titleEn: "Side Quests & Auto-Vlogs 🎬",
+    titleZh: "支線任務 & 自動 Vlog 🎬",
+    descEn: "Explore the city through fun mini-missions. As you snap photos and videos of your discoveries, Goofly automatically stitches them into a cinematic vlog with a soundtrack that fits your personality. You live the moment; we make the movie.",
+    descZh: "透過有趣嘅迷你任務探索城市。當你影低發現嘅相同片，Goofly 會自動將佢哋剪輯成配合你性格嘅電影級 Vlog。你活在當下；我哋負責拍電影。",
     sticker: StickerCamera,
   },
 ];
@@ -83,7 +83,7 @@ const HowWeRollSection = () => {
           transition={{ duration: 0.5 }}
           className="text-3xl md:text-5xl font-display font-bold text-center text-foreground mb-4"
         >
-          {lang === "en" ? "How We Roll 🛼" : "我哋點玩 🛼"}
+          {lang === "en" ? "How It Works: The Goofly Way 🛼" : "點樣運作：Goofly 方式 🛼"}
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -93,8 +93,8 @@ const HowWeRollSection = () => {
           className="text-center text-muted-foreground text-lg mb-14 max-w-xl mx-auto"
         >
           {lang === "en"
-            ? "Three steps. Zero boring parts."
-            : "三步搞掂。零悶場。"}
+            ? "Three steps. Zero boring parts. All vibes."
+            : "三步搞掂。零悶場。全程 Vibe。"}
         </motion.p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
