@@ -1,5 +1,6 @@
 import { useLang } from "@/contexts/LanguageContext";
 import { Globe } from "lucide-react";
+import gooflyLogo from "@/assets/goofly-logo.jpeg";
 
 const Navbar = () => {
   const { lang, toggle, t } = useLang();
