@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
+import { useCms } from "@/hooks/useCms";
 import { Eye, Ear, Hand, UtensilsCrossed, Wind } from "lucide-react";
 
 const senses = [
@@ -12,6 +13,7 @@ const senses = [
 
 const VibeCheckSection = () => {
   const { t } = useLang();
+  const { c } = useCms();
 
   return (
     <section id="vibe" className="py-24 relative overflow-hidden">
