@@ -53,10 +53,10 @@ const LabSection = () => {
           <h2 className="text-4xl sm:text-5xl font-bold mt-4 gradient-text-blue">
             {t("The Goofly Lab", "Goofly 實驗室")}
           </h2>
-          <p className="text-muted-foreground mt-4 max-w-lg mx-auto">
+          <p className="text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed">
             {t(
-              "Three layers of analysis to decode who you really are.",
-              "三層分析解碼真正嘅你。"
+              "We don't just look at where you want to go. We look at the music you save, the colors you love, and the '5-Sense' profile only you have. We decode your aesthetic to find your next escape.",
+              "我哋唔只睇你想去邊。透過分析你儲低嘅相、鍾意嘅音樂同埋色調，加上五感測試，我哋會解構出你專屬嘅美學，幫你搵到最 Match 嘅秘景。"
             )}
           </p>
         </motion.div>
