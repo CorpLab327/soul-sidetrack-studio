@@ -1,10 +1,12 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
+import { useCms } from "@/hooks/useCms";
 import bubbleExhausted from "@/assets/bubble-exhausted.png";
 import bubbleTherapy from "@/assets/bubble-therapy.png";
 
 const ThoughtBubbleSection = () => {
   const { t } = useLang();
+  const { c } = useCms();
 
   return (
     <section className="py-20 sm:py-28 relative overflow-hidden bg-gradient-to-b from-background to-card">
@@ -17,7 +19,7 @@ const ThoughtBubbleSection = () => {
           className="text-center"
         >
           <span className="text-sm font-bold text-primary tracking-widest uppercase">
-            🫣 {t("The Vibe Check", "氣氛測試")}
+            🫣 {c("bubble_label", "The Vibe Check", "氣氛測試")}
           </span>
         </motion.div>
 
@@ -45,19 +47,13 @@ const ThoughtBubbleSection = () => {
           </motion.div>
           <div className="text-center md:text-left">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug">
-              {t(
-                "Why does your vacation leave you ",
-                "去完旅行仲"
-              )}
+              {c("bubble_q_title_1", "Why does your vacation leave you ", "去完旅行仲")}
               <span className="gradient-text-orange">
-                {t("exhausted?", "攰過返工？")}
+                {c("bubble_q_title_2", "exhausted?", "攰過返工？")}
               </span>
             </h2>
             <p className="text-muted-foreground mt-4 text-base sm:text-lg max-w-md">
-              {t(
-                "Packed itineraries. Tourist traps. Zero chill. Sound familiar?",
-                "行程塞到爆。打卡位排到傻。零放鬆。聽落好熟？"
-              )}
+              {c("bubble_q_desc", "Packed itineraries. Tourist traps. Zero chill. Sound familiar?", "行程塞到爆。打卡位排到傻。零放鬆。聽落好熟？")}
             </p>
           </div>
         </motion.div>
@@ -72,19 +68,13 @@ const ThoughtBubbleSection = () => {
         >
           <div className="text-center md:text-right flex-1">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug">
-              {t(
-                "Travel is More Than a Destination. ",
-                "旅行唔止係景點，"
-              )}
+              {c("bubble_a_title_1", "Travel is More Than a Destination. ", "旅行唔止係景點，")}
               <span className="gradient-text-blue">
-                {t("It's Therapy.", "仲係一種治癒。")}
+                {c("bubble_a_title_2", "It's Therapy.", "仲係一種治癒。")}
               </span>
             </h2>
             <p className="text-muted-foreground mt-4 text-base sm:text-lg max-w-md ml-auto">
-              {t(
-                "What if your trip actually recharged you? That's what Goofly does.",
-                "如果旅行真係可以充電呢？呢個就係 Goofly 嘅意義。"
-              )}
+              {c("bubble_a_desc", "What if your trip actually recharged you? That's what Goofly does.", "如果旅行真係可以充電呢？呢個就係 Goofly 嘅意義。")}
             </p>
           </div>
           <motion.div

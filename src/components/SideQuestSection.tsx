@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
+import { useCms } from "@/hooks/useCms";
 import { Zap, Camera, Music } from "lucide-react";
 import screenChallenge from "@/assets/screen-challenge.png";
 
@@ -41,6 +42,7 @@ const missions = [
 
 const SideQuestSection = () => {
   const { t } = useLang();
+  const { c } = useCms();
 
   return (
     <section id="quests" className="py-24 relative overflow-hidden bg-gradient-to-b from-background via-primary/3 to-background">
@@ -55,17 +57,14 @@ const SideQuestSection = () => {
           className="text-center mb-16"
         >
           <span className="text-sm font-bold text-primary tracking-widest uppercase">
-            🗺️ {t("Go on a Side Quest", "解鎖隱藏任務")}
+            🗺️ {c("quest_label", "Go on a Side Quest", "解鎖隱藏任務")}
           </span>
           <h2 className="text-4xl sm:text-5xl font-bold mt-4">
-            {t("Side Quests ", "偏門任務")}{" "}
-            <span className="gradient-text-orange">{t("& Instant Vlogs", "即時 Vlog")}</span>
+            {c("quest_title_1", "Side Quests ", "偏門任務")}{" "}
+            <span className="gradient-text-orange">{c("quest_title_2", "& Instant Vlogs", "即時 Vlog")}</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed text-lg">
-            {t(
-              "Go on a mission, snap the pics, and let us edit the movie. Your memories, auto-magically cinematic. 🎬",
-              "唔好再行遊客區。解鎖偏門任務，玩轉成個城市。大片一掣生成！🎬"
-            )}
+            {c("quest_desc", "Go on a mission, snap the pics, and let us edit the movie. Your memories, auto-magically cinematic. 🎬", "唔好再行遊客區。解鎖偏門任務，玩轉成個城市。大片一掣生成！🎬")}
           </p>
         </motion.div>
 

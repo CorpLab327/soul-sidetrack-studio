@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
+import { useCms } from "@/hooks/useCms";
 import stickerTherapy from "@/assets/sticker-therapy.png";
 
 const stats = [
@@ -10,6 +11,7 @@ const stats = [
 
 const CrewSection = () => {
   const { t } = useLang();
+  const { c } = useCms();
 
   return (
     <section className="py-24 relative bg-gradient-to-b from-background via-secondary/5 to-background overflow-hidden">
@@ -46,17 +48,14 @@ const CrewSection = () => {
           className="text-center mb-16"
         >
           <span className="text-sm font-bold text-primary tracking-widest uppercase">
-            🔥 {t("Early Access", "搶先體驗")}
+            🔥 {c("crew_label", "Early Access", "搶先體驗")}
           </span>
           <h2 className="text-4xl sm:text-5xl font-bold mt-4">
-            {t("Join the ", "成為")}{" "}
-            <span className="gradient-text-orange">{t("Founding Crew", "首批創始成員")}</span>
+            {c("crew_title_1", "Join the ", "成為")}{" "}
+            <span className="gradient-text-orange">{c("crew_title_2", "Founding Crew", "首批創始成員")}</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
-            {t(
-              "We're launching soon. 100+ explorers have already secured their spot. Don't get left in the tourist traps. 🗺️",
-              "即將啟航。100+ 探索者已經預留咗位置。唔好被困喺遊客區啦。🗺️"
-            )}
+            {c("crew_desc", "We're launching soon. 100+ explorers have already secured their spot. Don't get left in the tourist traps. 🗺️", "即將啟航。100+ 探索者已經預留咗位置。唔好被困喺遊客區啦。🗺️")}
           </p>
         </motion.div>
 
