@@ -1,5 +1,5 @@
 import { useLang } from "@/contexts/LanguageContext";
-import { Globe } from "lucide-react";
+import { Globe, Instagram } from "lucide-react";
 import gooflyLogo from "@/assets/goofly-logo.jpeg";
 
 const Navbar = () => {
