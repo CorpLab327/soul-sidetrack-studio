@@ -26,8 +26,8 @@ const MemoryVaultSection = () => {
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-8">
               {t(
-                "All your photos and videos are stored safely and automatically synthesized into a high-quality vlog with music that matches your vibe. No editing skills needed.",
-                "你所有相同影片都會安全儲存，然後自動合成一條高質 Vlog，配上符合你 Vibe 嘅音樂。唔使識剪片。"
+                "Focus on the vibe, we'll handle the edit. Goofly turns your raw footage into a cinematic vlog automatically, matched to your personality.",
+                "你盡情玩，剪片交俾我。高飛會自動將你嘅相片同影片，變成一個同你 Vibe 到暈嘅專屬 Vlog。"
               )}
             </p>
 
