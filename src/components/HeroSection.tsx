@@ -2,14 +2,44 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
 import { useCms } from "@/hooks/useCms";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import { z } from "zod";
+import { StickerAirplane } from "@/components/EmailSignup";
 import screenSoulmap from "@/assets/screen-soulmap.png";
 import stickerExhausted from "@/assets/sticker-exhausted.png";
+
+const heroEmailSchema = z.string().trim().email().max(255);
 
 const HeroSection = () => {
   const { t } = useLang();
   const { c } = useCms();
   const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleHeroSubmit = async () => {
+    const parsed = heroEmailSchema.safeParse(email);
+    if (!parsed.success) {
+      toast.error(t("Please enter a valid email", "請輸入有效電郵"));
+      return;
+    }
+    setSubmitting(true);
+    const { error } = await supabase
+      .from("waitlist_signups")
+      .insert({ email: parsed.data, source_tag: "hero" as const });
+    if (error) {
+      if (error.code === "23505") {
+        toast.success(t("You're already on the list! 🎉", "你已經喺名單上啦！🎉"));
+      } else {
+        toast.error(t("Something went wrong. Try again.", "出咗啲問題。再試多次。"));
+      }
+    } else {
+      toast.success(t("You're in! Welcome to the Crew 🚀", "成功加入！歡迎加入 Crew 🚀"));
+      setEmail("");
+    }
+    setSubmitting(false);
+  };
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 bg-gradient-to-b from-secondary/10 via-background to-background">
@@ -97,29 +127,41 @@ const HeroSection = () => {
               {c("hero_subtitle", "The only app that actually gets your aesthetic. 🗺️", "唯一一個真正 Get 到你美學嘅 App。🗺️")}
             </p>
 
-            {/* Minimalist Email CTA */}
+            {/* Minimalist Email CTA with airplane sticker */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.6 }}
-              className="max-w-md mx-auto lg:mx-0"
+              className="max-w-md mx-auto lg:mx-0 relative"
             >
+              {/* Airplane sticker "flying" toward button */}
+              <motion.div
+                animate={{ x: [0, 6, 0], y: [0, -4, 0], rotate: [-5, 5, -5] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -top-8 -left-2 w-14 sm:w-16 pointer-events-none hidden sm:block"
+              >
+                <StickerAirplane />
+              </motion.div>
+
               <div className="flex gap-3">
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && handleHeroSubmit()}
                   placeholder={t("your@email.com", "你嘅電郵")}
                   className="flex-1 px-5 py-3.5 rounded-full bg-card border-2 border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 text-sm font-medium"
                   maxLength={255}
+                  disabled={submitting}
                 />
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.9 }}
-                  className="px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-bold flex items-center gap-2 glow-orange btn-bouncy text-sm"
+                  onClick={handleHeroSubmit}
+                  disabled={submitting}
+                  className="px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-bold flex items-center gap-2 glow-orange btn-bouncy text-sm disabled:opacity-60"
                 >
-                  {t("Join", "加入")}
-                  <ArrowRight className="w-4 h-4" />
+                  {t("Join ✨", "加入 ✨")}
                 </motion.button>
               </div>
               <p className="text-xs text-muted-foreground mt-3 font-medium">
