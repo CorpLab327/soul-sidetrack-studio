@@ -7,7 +7,48 @@ import screenChallenge from "@/assets/screen-challenge.png";
 import screenMemory from "@/assets/screen-memory.png";
 import stickerAirplaneImg from "@/assets/sticker-airplane.png";
 
-// ... keep existing code (steps array)
+const steps = [
+  {
+    screen: screenSensetest,
+    emoji: "🎯",
+    stepLabel: "Step 1",
+    stepLabelZh: "第 1 步",
+    titleEn: "The Vibe Check",
+    titleZh: "Vibe 大檢測",
+    descEn: "We map your personality and analyze the music/colors you love to decode your digital DNA.",
+    descZh: "我哋捕捉你嘅性格，分析你鍾意嘅音樂同色彩，解碼你嘅數碼 DNA。",
+  },
+  {
+    screen: screenSoulmap,
+    emoji: "🧬",
+    stepLabel: "Step 2",
+    stepLabelZh: "第 2 步",
+    titleEn: "The Sidetrack Map",
+    titleZh: "秘境地圖",
+    descEn: "Your custom mission starts here. No tourist traps—just hidden gems matched to your aesthetic.",
+    descZh: "你嘅專屬任務由呢度開始。冇打卡位——只有配對你美學嘅隱藏寶藏。",
+  },
+  {
+    screen: screenChallenge,
+    emoji: "🗺️",
+    stepLabel: "Step 3",
+    stepLabelZh: "第 3 步",
+    titleEn: "Sidetrack Missions",
+    titleZh: "秘境任務",
+    descEn: "Hidden gems and secret spots matched to your personality. No tourist traps.",
+    descZh: "配對你性格嘅隱藏寶藏同秘密景點。絕對唔係打卡位。",
+  },
+  {
+    screen: screenMemory,
+    emoji: "🎬",
+    stepLabel: "Step 4",
+    stepLabelZh: "第 4 步",
+    titleEn: "Auto Vlog",
+    titleZh: "自動 Vlog",
+    descEn: "Your memories, auto-edited into a cinematic recap with the perfect soundtrack.",
+    descZh: "你嘅回憶，自動剪輯成有完美配樂嘅電影級回顧。",
+  },
+];
 
 /* Modern airplane sticker */
 const StickerAirplane = () => (
