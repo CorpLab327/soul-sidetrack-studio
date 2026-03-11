@@ -1,10 +1,12 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
+import { useCms } from "@/hooks/useCms";
 import bubbleExhausted from "@/assets/bubble-exhausted.png";
 import bubbleTherapy from "@/assets/bubble-therapy.png";
 
 const ThoughtBubbleSection = () => {
   const { t } = useLang();
+  const { c } = useCms();
 
   return (
     <section className="py-20 sm:py-28 relative overflow-hidden bg-gradient-to-b from-background to-card">
