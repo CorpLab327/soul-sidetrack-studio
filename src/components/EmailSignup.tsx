@@ -171,30 +171,33 @@ const EmailSignup = ({
             key="success"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="text-center py-2"
+            className="text-center py-4"
           >
             {/* Kiwee waving goodbye */}
             <motion.div
-              animate={{ y: [0, -6, 0] }}
+              animate={{ y: [0, -8, 0] }}
               transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-              className="flex justify-center mb-3"
+              className="flex justify-center mb-4"
             >
               <div className="relative">
-                <img src={kiweeImg} alt="Kiwee waving" className="w-20 h-20 object-contain" />
+                <img src={kiweeImg} alt="Kiwee waving" className="w-24 h-24 object-contain" />
                 <motion.div
                   animate={{ rotate: [0, 20, 0, 20, 0] }}
                   transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 0.5 }}
-                  className="absolute -top-1 -right-1 text-xl"
+                  className="absolute -top-2 -right-2 text-2xl"
                 >
                   👋
                 </motion.div>
               </div>
             </motion.div>
-            <p className={`text-lg font-bold ${isOrangeBox ? "text-primary-foreground" : "text-foreground"}`}>
-              {t("You're in! Welcome to the Crew 🚀", "成功加入！歡迎加入 Crew 🚀")}
+            <p className={`text-xl font-bold mb-2 ${isOrangeBox ? "text-primary-foreground" : "text-foreground"}`}>
+              {t("You're in the Crew! 🚀", "你已經入咗 Crew！🚀")}
             </p>
-            <p className={`text-sm mt-1 font-medium ${isOrangeBox ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
-              {t("Check your inbox for a welcome from Kiwee ✨", "記得檢查收件箱，Kiwee 嘅歡迎信等緊你 ✨")}
+            <p className={`text-sm max-w-sm mx-auto leading-relaxed font-medium ${isOrangeBox ? "text-primary-foreground/85" : "text-muted-foreground"}`}>
+              {t(
+                "Check your inbox! We've sent a confirmation to the coordinates you provided. Kiwee is already busy analyzing the best sidetracks for you. Stay quirky! ✨",
+                "檢查你嘅收件箱！我哋已經將確認信寄到你提供嘅座標。Kiwee 已經忙緊幫你分析最正嘅偏門路線。保持古靈精怪！✨"
+              )}
             </p>
           </motion.div>
         ) : (
