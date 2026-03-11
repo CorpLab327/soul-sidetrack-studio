@@ -1,9 +1,10 @@
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import SocialSyncSection from "@/components/SocialSyncSection";
+import EarlyAccessSection from "@/components/EarlyAccessSection";
 import VibeCheckSection from "@/components/VibeCheckSection";
 import ThoughtBubbleSection from "@/components/ThoughtBubbleSection";
+import WaitlistCTA from "@/components/WaitlistCTA";
 import AppExperienceSection from "@/components/AppExperienceSection";
 import SideQuestSection from "@/components/SideQuestSection";
 import AutoVlogSection from "@/components/AutoVlogSection";
@@ -17,9 +18,10 @@ const Index = () => {
       <div className="min-h-screen bg-background">
         <Navbar />
         <HeroSection />
-        <SocialSyncSection />
+        <EarlyAccessSection />
         <VibeCheckSection />
         <ThoughtBubbleSection />
+        <WaitlistCTA />
         <AppExperienceSection />
         <SideQuestSection />
         <AutoVlogSection />
