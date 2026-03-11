@@ -24,6 +24,7 @@ const Index = () => {
         <ThoughtBubbleSection />
         <WaitlistCTA />
         <AppExperienceSection />
+        <HowWeRollSection />
         <SideQuestSection />
         <AutoVlogSection />
         <KiweeSection />
