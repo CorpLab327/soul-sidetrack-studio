@@ -1,9 +1,11 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
+import { useCms } from "@/hooks/useCms";
 import kiweeImg from "@/assets/kiwee.png";
 
 const KiweeSection = () => {
   const { t } = useLang();
+  const { c } = useCms();
 
   return (
     <section className="py-24 relative overflow-hidden">
