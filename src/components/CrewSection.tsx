@@ -1,11 +1,10 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
-import { Users, MapPin, Compass } from "lucide-react";
 
 const stats = [
-  { valueEn: "2,400+", valueZh: "2,400+", labelEn: "Explorers", labelZh: "探索者", emoji: "🌍" },
-  { valueEn: "180+", valueZh: "180+", labelEn: "Sidetracks Found", labelZh: "已發現秘境", emoji: "📍" },
-  { valueEn: "12", valueZh: "12", labelEn: "Cities Active", labelZh: "活躍城市", emoji: "🏙️" },
+  { valueEn: "100+", valueZh: "100+", labelEn: "Founding Crew", labelZh: "創始成員", emoji: "🚀" },
+  { valueEn: "100%", valueZh: "100%", labelEn: "Sidetrack Energy", labelZh: "偏門能量", emoji: "⚡" },
+  { valueEn: "0", valueZh: "0", labelEn: "Tourist Traps", labelZh: "遊客陷阱", emoji: "🚫" },
 ];
 
 const CrewSection = () => {
@@ -21,20 +20,21 @@ const CrewSection = () => {
           className="text-center mb-16"
         >
           <span className="text-sm font-bold text-primary tracking-widest uppercase">
-            🤝 {t("Join the Squad", "加入我哋")}
+            🔥 {t("Early Access", "搶先體驗")}
           </span>
           <h2 className="text-4xl sm:text-5xl font-bold mt-4">
-            {t("The ", "")}
-            <span className="gradient-text-orange">{t("Crew", "The Crew")}</span>
+            {t("Join the ", "成為")}{" "}
+            <span className="gradient-text-orange">{t("Founding Crew", "首批創始成員")}</span>
           </h2>
-          <p className="text-muted-foreground mt-4 max-w-lg mx-auto text-lg">
+          <p className="text-muted-foreground mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
             {t(
-              "Real explorers finding real hidden gems, right now. 🔥",
-              "真正嘅探索者，而家正喺度發掘真正嘅隱藏寶藏。🔥"
+              "We're launching soon. 100+ explorers have already secured their spot. Don't get left in the tourist traps. 🗺️",
+              "即將啟航。100+ 探索者已經預留咗位置。唔好被困喺遊客區啦。🗺️"
             )}
           </p>
         </motion.div>
 
+        {/* Stat Cards */}
         <div className="grid sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
           {stats.map((s, i) => (
             <motion.div
@@ -44,7 +44,7 @@ const CrewSection = () => {
               viewport={{ once: true }}
               transition={{ delay: i * 0.15, type: "spring" }}
               whileHover={{ scale: 1.05 }}
-              className="text-center p-6 rounded-3xl border-2 border-border bg-card shadow-sm hover:shadow-md transition-shadow"
+              className="text-center p-6 rounded-3xl border-2 border-secondary/25 bg-secondary/10 shadow-sm hover:shadow-md transition-shadow"
             >
               <div className="text-3xl mb-3">{s.emoji}</div>
               <div className="text-3xl sm:text-4xl font-bold gradient-text-orange mb-2">
@@ -57,7 +57,37 @@ const CrewSection = () => {
           ))}
         </div>
 
-        {/* Live Activity Feed */}
+        {/* Progress Bar */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.3 }}
+          className="mt-12 max-w-xl mx-auto"
+        >
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-sm font-bold text-foreground">
+              {t("🎯 First 500 VIP Spots", "🎯 首 500 個 VIP 名額")}
+            </span>
+            <span className="text-sm font-bold text-primary">
+              112 / 500
+            </span>
+          </div>
+          <div className="h-5 rounded-full bg-secondary/15 border-2 border-secondary/20 overflow-hidden">
+            <motion.div
+              initial={{ width: 0 }}
+              whileInView={{ width: "22.4%" }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.2, ease: "easeOut", delay: 0.5 }}
+              className="h-full rounded-full bg-primary glow-orange"
+            />
+          </div>
+          <p className="text-xs text-muted-foreground mt-2 text-center font-medium">
+            {t("Filling up fast. Secure your spot. 🚀", "名額所剩無幾。快啲霸位！🚀")}
+          </p>
+        </motion.div>
+
+        {/* Waitlist Activity Feed */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -66,9 +96,9 @@ const CrewSection = () => {
           className="mt-12 max-w-xl mx-auto space-y-3"
         >
           {[
-            { icon: MapPin, emoji: "🌿", en: "Sarah just discovered a hidden rooftop garden in Mong Kok", zh: "Sarah 啱啱喺旺角發現咗一個隱藏天台花園" },
-            { icon: Compass, emoji: "🌃", en: "Marcus completed the 'Neon Ghost' challenge in TST", zh: "Marcus 喺尖沙咀完成咗「霓虹鬼影」挑戰" },
-            { icon: Users, emoji: "🗼", en: "3 new explorers joined from Tokyo", zh: "3 位新探索者從東京加入" },
+            { emoji: "🎨", en: "Someone just synced their social vibe", zh: "有人啱啱同步咗佢嘅社交 Vibe" },
+            { emoji: "🗺️", en: "A new explorer joined from Taipei", zh: "一位新探索者從台北加入" },
+            { emoji: "⚡", en: "3 people secured VIP spots in the last hour", zh: "過去一小時 3 人搶到 VIP 名額" },
           ].map((item, i) => (
             <motion.div
               key={i}
