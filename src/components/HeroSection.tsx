@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
+import { useCms } from "@/hooks/useCms";
 import { ArrowRight, Sparkles, Instagram, Music2 } from "lucide-react";
 import screenSoulmap from "@/assets/screen-soulmap.png";
 import stickerExhausted from "@/assets/sticker-exhausted.png";
