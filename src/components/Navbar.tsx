@@ -1,5 +1,6 @@
 import { useLang } from "@/contexts/LanguageContext";
 import { Globe } from "lucide-react";
+import gooflyLogo from "@/assets/goofly-logo.jpeg";
 
 const Navbar = () => {
   const { lang, toggle, t } = useLang();
@@ -8,8 +9,7 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-background/70 border-b border-border">
       <div className="container flex items-center justify-between h-16">
         <div className="flex items-center gap-2">
-          <span className="text-2xl font-bold gradient-text-orange">Goofly</span>
-          <span className="text-sm text-muted-foreground font-mono">高飛</span>
+          <img src={gooflyLogo} alt="Goofly" className="h-10 rounded-md" />
         </div>
         <div className="flex items-center gap-6">
           <a href="#lab" className="text-sm text-muted-foreground hover:text-foreground transition-colors hidden sm:block">
