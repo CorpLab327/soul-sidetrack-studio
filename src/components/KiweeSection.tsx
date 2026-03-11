@@ -42,11 +42,11 @@ const KiweeSection = () => {
             transition={{ delay: 0.2, duration: 0.6 }}
           >
             <span className="text-sm font-bold text-secondary tracking-widest uppercase">
-              🤖 {t("Your Travel Buddy", "你嘅旅伴")}
+              🤖 {c("kiwee_label", "Your Travel Buddy", "你嘅旅伴")}
             </span>
             <h2 className="text-4xl sm:text-5xl font-bold mt-4 mb-6">
-              {t("Meet ", "認識 ")}
-              <span className="gradient-text-blue">{t("Kiwee", "Kiwee")}</span>
+              {c("kiwee_title_1", "Meet ", "認識 ")}
+              <span className="gradient-text-blue">{c("kiwee_title_2", "Kiwee", "Kiwee")}</span>
             </h2>
 
             {/* Speech Bubble */}
