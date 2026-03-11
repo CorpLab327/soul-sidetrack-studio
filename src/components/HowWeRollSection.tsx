@@ -83,7 +83,7 @@ const HowWeRollSection = () => {
           transition={{ duration: 0.5 }}
           className="text-3xl md:text-5xl font-display font-bold text-center text-foreground mb-4"
         >
-          {lang === "en" ? "How We Roll 🛼" : "我哋點玩 🛼"}
+          {lang === "en" ? "How It Works: The Goofly Way 🛼" : "點樣運作：Goofly 方式 🛼"}
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -93,8 +93,8 @@ const HowWeRollSection = () => {
           className="text-center text-muted-foreground text-lg mb-14 max-w-xl mx-auto"
         >
           {lang === "en"
-            ? "Three steps. Zero boring parts."
-            : "三步搞掂。零悶場。"}
+            ? "Three steps. Zero boring parts. All vibes."
+            : "三步搞掂。零悶場。全程 Vibe。"}
         </motion.p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
