@@ -8,15 +8,23 @@ import kiweeImg from "@/assets/kiwee.png";
 
 /* Inline SVG stickers for travel-themed decoration */
 const StickerAirplane = () => (
-  <svg viewBox="0 0 100 80" className="w-full h-full">
-    {/* Simple paper plane */}
-    <path d="M10 45 L85 20 L50 50 Z" fill="hsl(189 72% 73%)" stroke="hsl(220 20% 15%)" strokeWidth="2.5" strokeLinejoin="round" />
-    <path d="M85 20 L50 50 L55 70 L65 48 Z" fill="hsl(24 100% 56%)" stroke="hsl(220 20% 15%)" strokeWidth="2.5" strokeLinejoin="round" />
-    <path d="M50 50 L65 48" stroke="hsl(220 20% 15%)" strokeWidth="1.5" />
-    {/* Motion trail */}
-    <line x1="5" y1="35" x2="22" y2="35" stroke="hsl(189 72% 73%)" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
-    <line x1="8" y1="42" x2="20" y2="42" stroke="hsl(189 72% 73%)" strokeWidth="2" strokeLinecap="round" opacity="0.35" />
-    <line x1="12" y1="49" x2="22" y2="49" stroke="hsl(189 72% 73%)" strokeWidth="2" strokeLinecap="round" opacity="0.25" />
+  <svg viewBox="0 0 120 80" className="w-full h-full">
+    {/* Fuselage */}
+    <ellipse cx="55" cy="40" rx="38" ry="12" fill="hsl(0 0% 100%)" stroke="hsl(220 20% 15%)" strokeWidth="2.5" />
+    {/* Nose */}
+    <path d="M93 40 Q105 38 105 40 Q105 42 93 40Z" fill="hsl(189 72% 73%)" stroke="hsl(220 20% 15%)" strokeWidth="2" />
+    {/* Tail fin */}
+    <path d="M18 40 L8 18 L28 34Z" fill="hsl(24 100% 56%)" stroke="hsl(220 20% 15%)" strokeWidth="2" strokeLinejoin="round" />
+    {/* Top wing */}
+    <path d="M42 28 L72 22 L72 28 L42 28Z" fill="hsl(189 72% 73%)" stroke="hsl(220 20% 15%)" strokeWidth="2" strokeLinejoin="round" />
+    {/* Bottom wing */}
+    <path d="M42 52 L72 58 L72 52 L42 52Z" fill="hsl(189 72% 73%)" stroke="hsl(220 20% 15%)" strokeWidth="2" strokeLinejoin="round" />
+    {/* Windows */}
+    <circle cx="45" cy="38" r="3" fill="hsl(189 72% 83%)" stroke="hsl(220 20% 15%)" strokeWidth="1.2" />
+    <circle cx="55" cy="38" r="3" fill="hsl(189 72% 83%)" stroke="hsl(220 20% 15%)" strokeWidth="1.2" />
+    <circle cx="65" cy="38" r="3" fill="hsl(189 72% 83%)" stroke="hsl(220 20% 15%)" strokeWidth="1.2" />
+    {/* Engine */}
+    <ellipse cx="50" cy="52" rx="5" ry="3" fill="hsl(220 20% 30%)" opacity="0.3" />
   </svg>
 );
 
