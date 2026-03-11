@@ -42,6 +42,7 @@ const missions = [
 
 const SideQuestSection = () => {
   const { t } = useLang();
+  const { c } = useCms();
 
   return (
     <section id="quests" className="py-24 relative overflow-hidden bg-gradient-to-b from-background via-primary/3 to-background">
