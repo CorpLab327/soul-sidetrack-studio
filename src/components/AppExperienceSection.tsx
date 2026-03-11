@@ -213,8 +213,8 @@ const AppExperienceSection = () => {
                   {step.stepEn}
                 </div>
 
-                {/* Phone mockup — uniform size */}
-                <div className="relative w-40 sm:w-44 lg:w-48 mb-6">
+                {/* Phone mockup — uniform size with fixed aspect ratio */}
+                <div className="relative w-40 sm:w-44 lg:w-48 mb-6" style={{ aspectRatio: "9 / 19.5" }}>
                   <div className={`absolute -inset-4 blur-[40px] rounded-full ${
                     i % 2 === 0 ? "bg-secondary/10" : "bg-primary/10"
                   }`} />
@@ -226,7 +226,7 @@ const AppExperienceSection = () => {
                       ease: "easeInOut",
                       delay: i * 0.25,
                     }}
-                    className="relative"
+                    className="relative w-full h-full"
                   >
                     <div className={`absolute -inset-1 rounded-[2rem] ${
                       i % 2 === 0
@@ -236,7 +236,7 @@ const AppExperienceSection = () => {
                     <img
                       src={step.screen}
                       alt={t(step.titleEn, step.titleZh)}
-                      className={`relative w-full rounded-[1.75rem] border-2 ${
+                      className={`relative w-full h-full object-cover object-top rounded-[1.75rem] border-2 ${
                         i % 2 === 0 ? "border-secondary/20" : "border-primary/20"
                       } shadow-lg`}
                     />
