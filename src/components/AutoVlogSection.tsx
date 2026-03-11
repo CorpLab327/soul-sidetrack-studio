@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
+import { useCms } from "@/hooks/useCms";
 import { Film, Music, Camera, Sparkles } from "lucide-react";
 import phoneMockup from "@/assets/phone-mockup.png";
 
