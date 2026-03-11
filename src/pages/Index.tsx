@@ -6,6 +6,7 @@ import VibeCheckSection from "@/components/VibeCheckSection";
 import ThoughtBubbleSection from "@/components/ThoughtBubbleSection";
 import WaitlistCTA from "@/components/WaitlistCTA";
 import AppExperienceSection from "@/components/AppExperienceSection";
+import HowWeRollSection from "@/components/HowWeRollSection";
 import SideQuestSection from "@/components/SideQuestSection";
 import AutoVlogSection from "@/components/AutoVlogSection";
 import KiweeSection from "@/components/KiweeSection";
@@ -23,6 +24,7 @@ const Index = () => {
         <ThoughtBubbleSection />
         <WaitlistCTA />
         <AppExperienceSection />
+        <HowWeRollSection />
         <SideQuestSection />
         <AutoVlogSection />
         <KiweeSection />
