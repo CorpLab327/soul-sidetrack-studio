@@ -24,14 +24,15 @@ serve(async (req) => {
       throw new Error("RESEND_API_KEY not configured");
     }
 
-    const res = await fetch("https://api.resend.com/emails", {
+    // 1. Send welcome email to the user
+    const welcomeRes = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Goofly <onboarding@resend.dev>",
+        from: "Goofly <info@goofly.io>",
         to: [email],
         subject: "You're on the Goofly Crew! 🚀✨",
         html: `
@@ -63,11 +64,39 @@ serve(async (req) => {
       }),
     });
 
-    const data = await res.json();
+    const welcomeData = await welcomeRes.json();
+    if (!welcomeRes.ok) {
+      console.error("Welcome email error:", welcomeData);
+    }
 
-    if (!res.ok) {
-      console.error("Resend error:", data);
-      return new Response(JSON.stringify({ error: data }), {
+    // 2. Send notification to info@goofly.io
+    const notifyRes = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${RESEND_API_KEY}`,
+      },
+      body: JSON.stringify({
+        from: "Goofly Waitlist <info@goofly.io>",
+        to: ["info@goofly.io"],
+        subject: `🆕 New waitlist signup: ${email}`,
+        html: `
+          <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px;">
+            <h2 style="color: #ff751f;">New Waitlist Signup! 🎉</h2>
+            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Time:</strong> ${new Date().toISOString()}</p>
+          </div>
+        `,
+      }),
+    });
+
+    const notifyData = await notifyRes.json();
+    if (!notifyRes.ok) {
+      console.error("Notification email error:", notifyData);
+    }
+
+    if (!welcomeRes.ok) {
+      return new Response(JSON.stringify({ error: welcomeData }), {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
