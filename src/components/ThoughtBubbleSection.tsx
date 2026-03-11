@@ -19,7 +19,7 @@ const ThoughtBubbleSection = () => {
           className="text-center"
         >
           <span className="text-sm font-bold text-primary tracking-widest uppercase">
-            🫣 {t("The Vibe Check", "氣氛測試")}
+            🫣 {c("bubble_label", "The Vibe Check", "氣氛測試")}
           </span>
         </motion.div>
 
