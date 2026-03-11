@@ -5,6 +5,7 @@ import { Instagram, Music2, Palette, Link2, Zap } from "lucide-react";
 
 const SocialSyncSection = () => {
   const { t } = useLang();
+  const { c } = useCms();
 
   return (
     <section id="sync" className="py-24 relative overflow-hidden">
