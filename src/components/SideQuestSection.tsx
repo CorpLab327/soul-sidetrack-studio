@@ -44,7 +44,6 @@ const SideQuestSection = () => {
 
   return (
     <section id="quests" className="py-24 relative overflow-hidden bg-gradient-to-b from-background via-primary/3 to-background">
-      {/* Decorative blobs */}
       <div className="absolute top-10 left-10 w-56 h-56 bg-primary/8 rounded-full blur-3xl" />
       <div className="absolute bottom-10 right-10 w-72 h-72 bg-secondary/8 rounded-full blur-3xl" />
 
@@ -56,16 +55,16 @@ const SideQuestSection = () => {
           className="text-center mb-16"
         >
           <span className="text-sm font-bold text-primary tracking-widest uppercase">
-            🗺️ {t("Side Quests Unlocked", "解鎖隱藏任務")}
+            🗺️ {t("Go on a Side Quest", "解鎖隱藏任務")}
           </span>
           <h2 className="text-4xl sm:text-5xl font-bold mt-4">
-            {t("Go on a ", "出發去")}{" "}
-            <span className="gradient-text-orange">{t("Side Quest", "秘密任務")}</span>
+            {t("Side Quests ", "偏門任務")}{" "}
+            <span className="gradient-text-orange">{t("& Instant Vlogs", "即時 Vlog")}</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed text-lg">
             {t(
-              "Stop following crowds. We give you fun, secret missions to explore the city like a local. 🏙️",
-              "拒絕阿婆旅行團路線。高飛俾個秘密任務你，帶你瓹窿瓹罅玩轉非主流！🏙️"
+              "Go on a mission, snap the pics, and let us edit the movie. Your memories, auto-magically cinematic. 🎬",
+              "唔好再行遊客區。解鎖偏門任務，玩轉成個城市。大片一掣生成！🎬"
             )}
           </p>
         </motion.div>
@@ -97,14 +96,36 @@ const SideQuestSection = () => {
                       {t(m.descEn, m.descZh)}
                     </p>
                     <div className="mt-3 flex items-center gap-2">
-                      <span className="text-xs font-bold text-primary">
-                        +{m.xp} XP ⚡
-                      </span>
+                      <span className="text-xs font-bold text-primary">+{m.xp} XP ⚡</span>
                     </div>
                   </div>
                 </div>
               </motion.div>
             ))}
+
+            {/* Vlog output teaser */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5 }}
+              className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-2xl p-5 border-2 border-primary/15"
+            >
+              <div className="flex items-center gap-3">
+                <span className="text-2xl">🎥</span>
+                <div>
+                  <p className="font-bold text-sm">
+                    {t("Your quest → auto-edited into a vlog", "你嘅任務 → 自動剪成 Vlog")}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {t(
+                      "You just live in the moment. 15 secs to become a wandering artist.",
+                      "你盡情玩，15秒變身流浪藝術家。"
+                    )}
+                  </p>
+                </div>
+              </div>
+            </motion.div>
           </div>
 
           {/* Phone mockup */}

@@ -15,7 +15,6 @@ const VibeCheckSection = () => {
 
   return (
     <section id="vibe" className="py-24 relative overflow-hidden">
-      {/* Background decoration */}
       <div className="absolute top-0 right-0 w-64 h-64 bg-secondary/8 rounded-full blur-3xl" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
 
@@ -27,16 +26,16 @@ const VibeCheckSection = () => {
           className="text-center mb-16"
         >
           <span className="text-sm font-bold text-secondary tracking-widest uppercase">
-            ✨ {t("The Ultimate Vibe Check", "秒懂你嘅 Vibe")}
+            ✨ {t("The 5-Sense Vibe Check", "五感 Vibe Check")}
           </span>
           <h2 className="text-4xl sm:text-5xl font-bold mt-4 text-foreground">
-            {t("What's Your Travel ", "你嘅旅行")}{" "}
-            <span className="gradient-text-blue">{t("Energy?", "能量？")}</span>
+            {t("We Read ", "我哋讀懂")}{" "}
+            <span className="gradient-text-blue">{t("the Room.", "成個氛圍。")}</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed text-lg">
             {t(
-              "We look at the colors you love, the music you save, and the aesthetic you crave to find spots that actually match your energy.",
-              "睇透你鍾意嘅色調同 Playlist，再加個超好玩五感測試，幫你度身訂造最 Match 嘅秘景！"
+              "A few quick, fun questions to map your soul. How do you see the world? We'll find the spots that match.",
+              "睇埋你儲開嘅歌同色調，秒速解構你嘅專屬美學。幾條趣味問題，畫出你嘅靈魂地圖。"
             )}
           </p>
         </motion.div>
@@ -63,7 +62,6 @@ const VibeCheckSection = () => {
           ))}
         </div>
 
-        {/* Fun CTA */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
