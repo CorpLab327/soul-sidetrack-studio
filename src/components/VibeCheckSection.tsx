@@ -43,9 +43,6 @@ const VibeCheckSection = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="text-sm font-bold text-secondary tracking-widest uppercase">
-            ✨ {c("vibe_label", "The 5-Sense Vibe Check", "五感 Vibe Check")}
-          </span>
           <h2 className="text-4xl sm:text-5xl font-bold mt-4 text-foreground">
             {c("vibe_title_1", "We Read ", "我哋讀懂")}{" "}
             <span className="gradient-text-blue">{c("vibe_title_2", "the Room.", "成個氛圍。")}</span>
