@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
 import { useCms } from "@/hooks/useCms";
-import EmailSignup, { StickerPassport } from "@/components/EmailSignup";
 
 const EarlyAccessSection = () => {
   const { t } = useLang();
@@ -33,7 +32,7 @@ const EarlyAccessSection = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="text-center"
         >
           <span className="text-sm font-bold text-secondary tracking-widest uppercase">
             🔗 {t("One-Click Sync", "一鍵同步")}
@@ -47,22 +46,6 @@ const EarlyAccessSection = () => {
               "Once you're in, just sync your aesthetic. Goofly looks at the music and colors you save to map your soul's sidetrack. No typing, just vibing.",
               "一鍵同步，秒懂你心。入到 App，只需同步你嘅美學偏好。高飛會分析你儲落嘅音樂同色調，為你解構專屬靈魂地圖。唔使填表，只需感受。"
             )}
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="max-w-lg mx-auto"
-        >
-          <EmailSignup
-            sourceTag="early_access"
-            stickerRight={<StickerPassport />}
-          />
-          <p className="text-xs text-muted-foreground mt-4 text-center font-medium">
-            {t("🎉 Join 100+ explorers already on the waitlist!", "🎉 已有 100+ 探索者加入等候名單！")}
           </p>
         </motion.div>
       </div>
