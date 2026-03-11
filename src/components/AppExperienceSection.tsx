@@ -49,19 +49,15 @@ const steps = [
   },
 ];
 
-/* Bubbly airplane sticker */
+/* Simple paper plane sticker */
 const StickerAirplane = () => (
-  <svg viewBox="0 0 120 100" className="w-full h-full">
-    <ellipse cx="55" cy="50" rx="40" ry="16" fill="hsl(189 72% 73%)" stroke="hsl(220 20% 15%)" strokeWidth="2.5" strokeLinejoin="round" />
-    <path d="M95 50 Q110 48 105 55 Q98 56 95 54Z" fill="hsl(24 100% 56%)" stroke="hsl(220 20% 15%)" strokeWidth="2.5" strokeLinejoin="round" />
-    <path d="M45 50 L55 20 L65 50Z" fill="hsl(24 100% 56%)" stroke="hsl(220 20% 15%)" strokeWidth="2.5" strokeLinejoin="round" />
-    <path d="M20 50 L10 25 L30 42Z" fill="hsl(189 72% 73%)" stroke="hsl(220 20% 15%)" strokeWidth="2.5" strokeLinejoin="round" />
-    <path d="M18 48 L8 60 L28 54Z" fill="hsl(24 100% 56%)" stroke="hsl(220 20% 15%)" strokeWidth="2" strokeLinejoin="round" />
-    <circle cx="50" cy="47" r="3.5" fill="hsl(0 0% 100%)" stroke="hsl(220 20% 15%)" strokeWidth="1.5" />
-    <circle cx="60" cy="47" r="3.5" fill="hsl(0 0% 100%)" stroke="hsl(220 20% 15%)" strokeWidth="1.5" />
-    <circle cx="70" cy="47" r="3.5" fill="hsl(0 0% 100%)" stroke="hsl(220 20% 15%)" strokeWidth="1.5" />
-    <circle cx="8" cy="55" r="5" fill="hsl(0 0% 100%)" opacity="0.6" />
-    <circle cx="2" cy="50" r="4" fill="hsl(0 0% 100%)" opacity="0.4" />
+  <svg viewBox="0 0 100 80" className="w-full h-full">
+    <path d="M10 45 L85 20 L50 50 Z" fill="hsl(189 72% 73%)" stroke="hsl(220 20% 15%)" strokeWidth="2.5" strokeLinejoin="round" />
+    <path d="M85 20 L50 50 L55 70 L65 48 Z" fill="hsl(24 100% 56%)" stroke="hsl(220 20% 15%)" strokeWidth="2.5" strokeLinejoin="round" />
+    <path d="M50 50 L65 48" stroke="hsl(220 20% 15%)" strokeWidth="1.5" />
+    <line x1="5" y1="35" x2="22" y2="35" stroke="hsl(189 72% 73%)" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+    <line x1="8" y1="42" x2="20" y2="42" stroke="hsl(189 72% 73%)" strokeWidth="2" strokeLinecap="round" opacity="0.35" />
+    <line x1="12" y1="49" x2="22" y2="49" stroke="hsl(189 72% 73%)" strokeWidth="2" strokeLinecap="round" opacity="0.25" />
   </svg>
 );
 
