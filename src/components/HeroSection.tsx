@@ -97,31 +97,11 @@ const HeroSection = () => {
               {c("hero_subtitle", "The only app that actually gets your aesthetic. 🗺️", "唯一一個真正 Get 到你美學嘅 App。🗺️")}
             </p>
 
-            {/* Social Sync Highlight */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.5 }}
-              className="flex items-center gap-3 justify-center lg:justify-start mb-8"
-            >
-              <motion.div
-                whileHover={{ scale: 1.08 }}
-                whileTap={{ scale: 0.92 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-secondary/15 border-2 border-secondary/25 cursor-pointer"
-              >
-                <Instagram className="w-4 h-4 text-secondary" />
-                <Music2 className="w-4 h-4 text-secondary" />
-                <span className="text-sm font-bold text-secondary">
-                  {t("Sync Your Socials", "同步你嘅社交")}
-                </span>
-              </motion.div>
-            </motion.div>
-
-            {/* Join the Crew CTA */}
+            {/* Minimalist Email CTA */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
+              transition={{ delay: 0.5, duration: 0.6 }}
               className="max-w-md mx-auto lg:mx-0"
             >
               <div className="flex gap-3">
@@ -131,13 +111,14 @@ const HeroSection = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t("your@email.com", "你嘅電郵")}
                   className="flex-1 px-5 py-3.5 rounded-full bg-card border-2 border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 text-sm font-medium"
+                  maxLength={255}
                 />
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.9 }}
                   className="px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-bold flex items-center gap-2 glow-orange btn-bouncy text-sm"
                 >
-                  {t("Join the Crew", "加入 Crew")}
+                  {t("Join", "加入")}
                   <ArrowRight className="w-4 h-4" />
                 </motion.button>
               </div>
