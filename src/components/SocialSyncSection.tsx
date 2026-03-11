@@ -36,17 +36,14 @@ const SocialSyncSection = () => {
           className="text-center mb-16"
         >
           <span className="text-sm font-bold text-primary tracking-widest uppercase">
-            🔗 {t("Sync Your Vibe", "同步你嘅 Vibe")}
+            🔗 {c("sync_label", "Sync Your Vibe", "同步你嘅 Vibe")}
           </span>
           <h2 className="text-4xl sm:text-5xl font-bold mt-4">
-            {t("Zero Effort, ", "零操作，")}{" "}
-            <span className="gradient-text-orange">{t("Total Analysis.", "完全解讀。")}</span>
+            {c("sync_title_1", "Zero Effort, ", "零操作，")}{" "}
+            <span className="gradient-text-orange">{c("sync_title_2", "Total Analysis.", "完全解讀。")}</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed text-lg">
-            {t(
-              "Just drop your link. We'll decode the music, colors, and vibes you love. No boring forms, just facts.",
-              "條 link 揼落嚟，我哋就知你玩開咩。No forms, just vibes."
-            )}
+            {c("sync_desc", "Just drop your link. We'll decode the music, colors, and vibes you love. No boring forms, just facts.", "條 link 揼落嚟，我哋就知你玩開咩。No forms, just vibes.")}
           </p>
         </motion.div>
 

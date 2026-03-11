@@ -80,24 +80,21 @@ const HeroSection = () => {
             >
               <Sparkles className="w-4 h-4 text-primary" />
               <span className="text-sm font-semibold text-primary">
-                {t("Your Vibe, Your Rules ✨", "你嘅 Vibe，你話事 ✨")}
+                {c("hero_badge", "Your Vibe, Your Rules ✨", "你嘅 Vibe，你話事 ✨")}
               </span>
             </motion.div>
 
             <h1 className="text-5xl sm:text-7xl font-bold leading-tight mb-4">
               <span className="text-foreground">
-                {t("Goofly: ", "高飛：")}
+                {c("hero_title_1", "Goofly: ", "高飛：")}
               </span>
               <span className="gradient-text-orange">
-                {t("Own the Sidetrack.", "主宰你嘅非主流地圖。")}
+                {c("hero_title_2", "Own the Sidetrack.", "主宰你嘅非主流地圖。")}
               </span>
             </h1>
 
             <p className="text-lg sm:text-xl text-muted-foreground mb-4 max-w-xl mx-auto lg:mx-0">
-              {t(
-                "The only app that actually gets your aesthetic. 🗺️",
-                "唯一一個真正 Get 到你美學嘅 App。🗺️"
-              )}
+              {c("hero_subtitle", "The only app that actually gets your aesthetic. 🗺️", "唯一一個真正 Get 到你美學嘅 App。🗺️")}
             </p>
 
             {/* Social Sync Highlight */}

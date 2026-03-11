@@ -80,17 +80,14 @@ const AutoVlogSection = () => {
             className="order-1 lg:order-2"
           >
             <span className="text-sm font-bold text-primary tracking-widest uppercase">
-              🎥 {t("Auto-Magic Vlogs", "影片自動生成")}
+              🎥 {c("vlog_label", "Auto-Magic Vlogs", "影片自動生成")}
             </span>
             <h2 className="text-4xl sm:text-5xl font-bold mt-4 mb-6">
-              {t("You live it.", "你負責玩。")}{" "}
-              <span className="gradient-text-orange">{t("We edit it.", "我哋剪。")}</span>
+              {c("vlog_title_1", "You live it.", "你負責玩。")}{" "}
+              <span className="gradient-text-orange">{c("vlog_title_2", "We edit it.", "我哋剪。")}</span>
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-8 text-lg">
-              {t(
-                "You just live in the moment and take pics. We'll stitch them together into a cinematic recap with the perfect soundtrack. ✨",
-                "你負責玩同打卡，高飛幫你自動剪接加埋配樂，超有 Feel 嘅 Vlog 一 Click 搞掂！✨"
-              )}
+              {c("vlog_desc", "You just live in the moment and take pics. We'll stitch them together into a cinematic recap with the perfect soundtrack. ✨", "你負責玩同打卡，高飛幫你自動剪接加埋配樂，超有 Feel 嘅 Vlog 一 Click 搞掂！✨")}
             </p>
 
             <div className="space-y-4">
