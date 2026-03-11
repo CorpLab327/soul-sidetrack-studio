@@ -6,6 +6,7 @@ import phoneMockup from "@/assets/phone-mockup.png";
 
 const AutoVlogSection = () => {
   const { t } = useLang();
+  const { c } = useCms();
 
   return (
     <section id="vlogs" className="py-24 relative overflow-hidden">
