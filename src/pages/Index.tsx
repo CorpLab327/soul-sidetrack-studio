@@ -1,10 +1,10 @@
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import VibeCheckSection from "@/components/VibeCheckSection";
 import AppExperienceSection from "@/components/AppExperienceSection";
-import LabSection from "@/components/LabSection";
-import ChallengeSection from "@/components/ChallengeSection";
-import MemoryVaultSection from "@/components/MemoryVaultSection";
+import SideQuestSection from "@/components/SideQuestSection";
+import AutoVlogSection from "@/components/AutoVlogSection";
 import KiweeSection from "@/components/KiweeSection";
 import CrewSection from "@/components/CrewSection";
 import Footer from "@/components/Footer";
@@ -12,13 +12,13 @@ import Footer from "@/components/Footer";
 const Index = () => {
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-background noise-overlay">
+      <div className="min-h-screen bg-background">
         <Navbar />
         <HeroSection />
+        <VibeCheckSection />
         <AppExperienceSection />
-        <LabSection />
-        <ChallengeSection />
-        <MemoryVaultSection />
+        <SideQuestSection />
+        <AutoVlogSection />
         <KiweeSection />
         <CrewSection />
         <Footer />

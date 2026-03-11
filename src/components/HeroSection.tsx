@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
-import { ArrowRight, Sparkles } from "lucide-react";
-import heroBg from "@/assets/hero-bg.jpg";
+import { ArrowRight, Sparkles, Star } from "lucide-react";
 import screenSoulmap from "@/assets/screen-soulmap.png";
 
 const HeroSection = () => {
@@ -10,12 +9,33 @@ const HeroSection = () => {
   const [email, setEmail] = useState("");
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
-      {/* Background */}
-      <div className="absolute inset-0">
-        <img src={heroBg} alt="" className="w-full h-full object-cover opacity-40" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background" />
-      </div>
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 bg-gradient-to-b from-secondary/10 via-background to-background">
+      {/* Decorative blobs */}
+      <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
+      <div className="absolute bottom-20 right-10 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
+
+      {/* Floating stickers */}
+      <motion.div
+        animate={{ y: [0, -15, 0], rotate: [0, 10, 0] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-32 right-[15%] text-4xl hidden lg:block"
+      >
+        ⭐
+      </motion.div>
+      <motion.div
+        animate={{ y: [0, -10, 0], rotate: [0, -8, 0] }}
+        transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+        className="absolute top-48 left-[10%] text-3xl hidden lg:block"
+      >
+        🎵
+      </motion.div>
+      <motion.div
+        animate={{ y: [0, -12, 0] }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+        className="absolute bottom-40 left-[20%] text-3xl hidden lg:block"
+      >
+        ✈️
+      </motion.div>
 
       <div className="container relative z-10 py-20">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
@@ -30,84 +50,98 @@ const HeroSection = () => {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2, duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 mb-8"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 border-2 border-primary/20 mb-8"
             >
               <Sparkles className="w-4 h-4 text-primary" />
-              <span className="text-sm font-mono text-primary">
-                {t("Your Vibe, Decoded.", "你嘅 Vibe，已解碼。")}
+              <span className="text-sm font-semibold text-primary">
+                {t("Your Vibe, Decoded ✨", "你嘅 Vibe，已解碼 ✨")}
               </span>
             </motion.div>
 
             <h1 className="text-5xl sm:text-7xl font-bold leading-tight mb-6">
-              <span className="gradient-text-orange">Goofly:</span>{" "}
+              <span className="gradient-text-orange">
+                {t("Main Character", "旅行，")}
+              </span>{" "}
               <span className="text-foreground">
-                {t("Travel Designed by Your Soul.", "由你靈魂設計嘅旅行。")}
+                {t("Travel Only.", "緊係要做主角。")}
               </span>
             </h1>
 
             <p className="text-lg sm:text-xl text-muted-foreground mb-4 max-w-xl mx-auto lg:mx-0">
               {t(
-                "Not just travel—it's a soul decode.",
-                "唔止係旅行，係一場關於你嘅靈魂解析。"
+                "Find quirky, off-the-beaten-path spots that actually match your energy. Not a tour guide—a vibe guide. 🗺️",
+                "搵到真正 Match 你能量嘅古靈精怪秘境。唔係導遊——係 Vibe Guide。🗺️"
               )}
             </p>
 
-            {/* Vibe-Sync Registration */}
+            {/* CTA */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.6 }}
               className="mt-10 max-w-md mx-auto lg:mx-0"
             >
-              <p className="text-sm font-mono text-secondary mb-3">
-                {t("⚡ Vibe-Sync Registration", "⚡ Vibe-Sync 登記")}
-              </p>
-              <div className="flex gap-2">
+              <div className="flex gap-3">
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t("your@email.com", "你嘅電郵")}
-                  className="flex-1 px-4 py-3 rounded-xl bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 font-mono text-sm"
+                  className="flex-1 px-5 py-3.5 rounded-full bg-card border-2 border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 text-sm font-medium"
                 />
                 <motion.button
                   whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold flex items-center gap-2 glow-orange"
+                  whileTap={{ scale: 0.9 }}
+                  className="px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-bold flex items-center gap-2 glow-orange btn-bouncy text-sm"
                 >
-                  {t("Join the Crew", "加入 Crew")}
+                  {t("Get Early Access", "搶先體驗")}
                   <ArrowRight className="w-4 h-4" />
                 </motion.button>
               </div>
-              <p className="text-xs text-muted-foreground mt-2 font-mono">
-                {t("Get your Soul Map 🗺️", "拎你嘅靈魂地圖 🗺️")}
+              <p className="text-xs text-muted-foreground mt-3 font-medium">
+                {t("🎉 Join 2,400+ explorers already on the waitlist!", "🎉 已有 2,400+ 探索者加入等候名單！")}
               </p>
             </motion.div>
           </motion.div>
 
           {/* Right: Floating Phone Mockup */}
           <motion.div
-            initial={{ opacity: 0, x: 60, rotateY: -15 }}
-            animate={{ opacity: 1, x: 0, rotateY: 0 }}
+            initial={{ opacity: 0, x: 60 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.4, duration: 1, type: "spring", stiffness: 50 }}
             className="hidden lg:block flex-shrink-0 relative"
           >
-            <div className="absolute -inset-8 blur-[80px] rounded-full bg-gradient-to-br from-primary/15 to-secondary/15" />
+            <div className="absolute -inset-8 blur-[80px] rounded-full bg-gradient-to-br from-primary/15 to-secondary/20" />
             <motion.div
-              animate={{ y: [0, -15, 0], rotate: [0, 1, 0] }}
+              animate={{ y: [0, -15, 0], rotate: [0, 1.5, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               className="relative"
-              style={{ transform: "perspective(800px) rotateY(-8deg) rotateX(3deg)" }}
+              style={{ transform: "perspective(800px) rotateY(-5deg) rotateX(2deg)" }}
             >
-              <div className="absolute -inset-1 rounded-[2.5rem] bg-gradient-to-br from-primary/30 to-secondary/30 blur-sm" />
+              <div className="absolute -inset-1.5 rounded-[2.5rem] bg-gradient-to-br from-primary/40 to-secondary/40 blur-sm" />
               <img
                 src={screenSoulmap}
-                alt={t("Your Soul Map preview", "你嘅靈魂地圖預覽")}
-                className="relative w-60 rounded-[2rem] border-2 border-primary/20 shadow-2xl"
+                alt={t("Goofly app preview", "Goofly 應用預覽")}
+                className="relative w-64 rounded-[2rem] border-3 border-primary/25 shadow-2xl"
               />
+              {/* Floating sticker on phone */}
+              <motion.div
+                animate={{ rotate: [0, 15, 0], scale: [1, 1.1, 1] }}
+                transition={{ duration: 3, repeat: Infinity }}
+                className="absolute -top-4 -right-4 text-3xl"
+              >
+                🔥
+              </motion.div>
             </motion.div>
           </motion.div>
         </div>
+      </div>
+
+      {/* Wavy bottom */}
+      <div className="absolute bottom-0 left-0 w-full">
+        <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
+          <path d="M0,40 C360,80 720,0 1080,40 C1260,55 1380,40 1440,40 L1440,80 L0,80 Z" fill="hsl(0 0% 100%)" />
+        </svg>
       </div>
     </section>
   );

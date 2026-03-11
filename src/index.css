@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,47 +6,47 @@
 
 @layer base {
   :root {
-    --background: 0 0% 7%;
-    --foreground: 0 0% 100%;
+    --background: 0 0% 100%;
+    --foreground: 220 20% 15%;
 
-    --card: 0 0% 11%;
-    --card-foreground: 0 0% 100%;
+    --card: 30 30% 98%;
+    --card-foreground: 220 20% 15%;
 
-    --popover: 0 0% 11%;
-    --popover-foreground: 0 0% 100%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 15%;
 
     --primary: 24 100% 56%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 189 72% 73%;
-    --secondary-foreground: 0 0% 7%;
+    --secondary-foreground: 220 20% 15%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 60%;
+    --muted: 30 20% 95%;
+    --muted-foreground: 220 10% 45%;
 
     --accent: 189 72% 73%;
-    --accent-foreground: 0 0% 7%;
+    --accent-foreground: 220 20% 15%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
+    --border: 30 15% 90%;
+    --input: 30 15% 88%;
     --ring: 24 100% 56%;
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
-    --sidebar-background: 0 0% 10%;
-    --sidebar-foreground: 0 0% 90%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 20% 15%;
     --sidebar-primary: 24 100% 56%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 15%;
-    --sidebar-accent-foreground: 0 0% 90%;
-    --sidebar-border: 0 0% 20%;
+    --sidebar-accent: 30 20% 95%;
+    --sidebar-accent-foreground: 220 20% 15%;
+    --sidebar-border: 30 15% 90%;
     --sidebar-ring: 24 100% 56%;
 
-    --glow-orange: 0 0 40px hsl(24 100% 56% / 0.3);
-    --glow-blue: 0 0 40px hsl(189 72% 73% / 0.3);
+    --orange: 24 100% 56%;
+    --blue: 189 72% 73%;
   }
 }
 
@@ -66,18 +66,11 @@
 
 @layer components {
   .glow-orange {
-    box-shadow: 0 0 40px hsl(24 100% 56% / 0.3), 0 0 80px hsl(24 100% 56% / 0.1);
+    box-shadow: 0 8px 30px hsl(24 100% 56% / 0.25);
   }
 
   .glow-blue {
-    box-shadow: 0 0 40px hsl(189 72% 73% / 0.3), 0 0 80px hsl(189 72% 73% / 0.1);
-  }
-
-  .tech-grid {
-    background-image: 
-      linear-gradient(hsl(189 72% 73% / 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(189 72% 73% / 0.05) 1px, transparent 1px);
-    background-size: 40px 40px;
+    box-shadow: 0 8px 30px hsl(189 72% 73% / 0.3);
   }
 
   .gradient-text-orange {
@@ -87,41 +80,49 @@
 
   .gradient-text-blue {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(189 72% 73%), hsl(200 80% 80%));
+    background-image: linear-gradient(135deg, hsl(189 72% 73%), hsl(195 60% 55%));
   }
 
-  .mission-card {
-    @apply relative overflow-hidden rounded-xl border border-primary/30 bg-card p-6;
-    background: linear-gradient(135deg, hsl(0 0% 11%), hsl(24 100% 56% / 0.08));
-  }
-
-  .mission-card::before {
-    content: '';
-    @apply absolute top-0 left-0 w-full h-1;
-    background: linear-gradient(90deg, hsl(24 100% 56%), hsl(30 100% 65%));
-  }
-
-  .tech-card {
-    @apply relative overflow-hidden rounded-xl border border-secondary/20 bg-card p-6;
-    background: linear-gradient(135deg, hsl(0 0% 11%), hsl(189 72% 73% / 0.05));
-  }
-
-  .tech-card::before {
-    content: '';
-    @apply absolute top-0 left-0 w-full h-1;
-    background: linear-gradient(90deg, hsl(189 72% 73%), hsl(200 80% 80%));
-  }
-
-  .noise-overlay {
+  /* Wavy section divider */
+  .wavy-divider {
     position: relative;
   }
-  .noise-overlay::after {
+  .wavy-divider::after {
     content: '';
     position: absolute;
-    inset: 0;
-    opacity: 0.03;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-    pointer-events: none;
+    bottom: -30px;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60'%3E%3Cpath fill='%23ffffff' d='M0,30 C360,60 720,0 1080,30 C1260,45 1380,30 1440,30 L1440,60 L0,60 Z'/%3E%3C/svg%3E") no-repeat;
+    background-size: cover;
+  }
+
+  /* Sticker decorations */
+  .sticker {
+    @apply inline-block;
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.08));
+  }
+
+  /* Bouncy button */
+  .btn-bouncy {
+    @apply font-display font-bold rounded-full transition-all duration-200;
+  }
+  .btn-bouncy:hover {
+    transform: scale(1.05);
+  }
+  .btn-bouncy:active {
+    transform: scale(0.92);
+  }
+
+  /* Polaroid card */
+  .polaroid {
+    @apply bg-background rounded-xl p-3 pb-12 shadow-lg rotate-[-2deg] hover:rotate-0 transition-transform duration-300;
+  }
+
+  /* Bubble shape */
+  .bubble {
+    @apply rounded-[2rem] border-2;
   }
 }
 
@@ -130,9 +131,9 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: hsl(0 0% 7%);
+  background: hsl(0 0% 97%);
 }
 ::-webkit-scrollbar-thumb {
-  background: hsl(0 0% 25%);
+  background: hsl(30 15% 80%);
   border-radius: 3px;
 }
