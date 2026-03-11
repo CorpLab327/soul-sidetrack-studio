@@ -50,10 +50,10 @@ const ChallengeSection = () => {
           <h2 className="text-4xl sm:text-5xl font-bold mt-4">
             {t("The Sidetrack Challenge", "Sidetrack 挑戰")}
           </h2>
-          <p className="text-muted-foreground mt-4 max-w-lg mx-auto">
+          <p className="text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed">
             {t(
-              "Goofly doesn't just give you a map—it gives you quests.",
-              "Goofly 唔止俾你地圖——仲俾你任務。"
+              "Stop being a spectator. Goofly sets 'Sidetrack Challenges' that push you to explore hidden corners and collect real memories.",
+              "唔好淨係企喺度睇。高飛會為你設計「偏門挑戰」，帶你深入城市角落，實地發掘屬於你嘅驚喜。"
             )}
           </p>
         </motion.div>
