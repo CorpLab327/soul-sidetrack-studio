@@ -53,19 +53,13 @@ const KiweeSection = () => {
             <div className="relative bg-card border-2 border-secondary/20 rounded-3xl p-6 mb-6 shadow-sm">
               <div className="absolute -left-3 top-8 w-6 h-6 bg-card border-l-2 border-b-2 border-secondary/20 rotate-45 hidden md:block" />
               <p className="text-lg font-bold text-foreground">
-                {t(
-                  '"Follow me for the sidetracks—surprises guaranteed! 😏"',
-                  '"跟我行偏門，包你有驚喜！😏"'
-                )}
+                {c("kiwee_quote", '"Follow me for the sidetracks—surprises guaranteed! 😏"', '"跟我行偏門，包你有驚喜！😏"')}
               </p>
               <p className="text-xs font-bold text-secondary mt-3">— Kiwee ❤️</p>
             </div>
 
             <p className="text-muted-foreground leading-relaxed">
-              {t(
-                "Kiwee is your cheeky travel buddy who gets your vibe and curates every sidetrack adventure just for you. Think of it as a friend who always knows the coolest spots. 😎",
-                "Kiwee 係你嘅搞鬼旅伴，佢完全 Get 到你嘅 Vibe，為你度身訂造每一個偏門冒險。就好似一個永遠知道最型地方嘅朋友。😎"
-              )}
+              {c("kiwee_desc", "Kiwee is your cheeky travel buddy who gets your vibe and curates every sidetrack adventure just for you. Think of it as a friend who always knows the coolest spots. 😎", "Kiwee 係你嘅搞鬼旅伴，佢完全 Get 到你嘅 Vibe，為你度身訂造每一個偏門冒險。就好似一個永遠知道最型地方嘅朋友。😎")}
             </p>
           </motion.div>
         </div>

@@ -172,17 +172,14 @@ const AppExperienceSection = () => {
           className="text-center mb-20"
         >
           <span className="text-sm font-bold text-secondary tracking-widest uppercase">
-            ✨ {t("Your Journey", "你嘅旅程")}
+            ✨ {c("journey_label", "Your Journey", "你嘅旅程")}
           </span>
           <h2 className="text-4xl sm:text-5xl font-bold mt-4">
-            {t("The Future of Travel is ", "旅行嘅未來係")}
-            <span className="gradient-text-orange">{t("Personal", "個人化")}</span>
+            {c("journey_title_1", "The Future of Travel is ", "旅行嘅未來係")}
+            <span className="gradient-text-orange">{c("journey_title_2", "Personal", "個人化")}</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-lg mx-auto text-lg">
-            {t(
-              "Four easy steps from stranger to soulmate destination. 🚀",
-              "四步，從陌生人到靈魂目的地。🚀"
-            )}
+            {c("journey_desc", "Four easy steps from stranger to soulmate destination. 🚀", "四步，從陌生人到靈魂目的地。🚀")}
           </p>
         </motion.div>
 
