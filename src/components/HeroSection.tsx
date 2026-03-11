@@ -2,14 +2,44 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
 import { useCms } from "@/hooks/useCms";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import { z } from "zod";
+import { StickerAirplane } from "@/components/EmailSignup";
 import screenSoulmap from "@/assets/screen-soulmap.png";
 import stickerExhausted from "@/assets/sticker-exhausted.png";
+
+const heroEmailSchema = z.string().trim().email().max(255);
 
 const HeroSection = () => {
   const { t } = useLang();
   const { c } = useCms();
   const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleHeroSubmit = async () => {
+    const parsed = heroEmailSchema.safeParse(email);
+    if (!parsed.success) {
+      toast.error(t("Please enter a valid email", "請輸入有效電郵"));
+      return;
+    }
+    setSubmitting(true);
+    const { error } = await supabase
+      .from("waitlist_signups")
+      .insert({ email: parsed.data, source_tag: "hero" as const });
+    if (error) {
+      if (error.code === "23505") {
+        toast.success(t("You're already on the list! 🎉", "你已經喺名單上啦！🎉"));
+      } else {
+        toast.error(t("Something went wrong. Try again.", "出咗啲問題。再試多次。"));
+      }
+    } else {
+      toast.success(t("You're in! Welcome to the Crew 🚀", "成功加入！歡迎加入 Crew 🚀"));
+      setEmail("");
+    }
+    setSubmitting(false);
+  };
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 bg-gradient-to-b from-secondary/10 via-background to-background">
