@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
+import { useCms } from "@/hooks/useCms";
 import screenSensetest from "@/assets/screen-sensetest.png";
 import screenSoulmap from "@/assets/screen-soulmap.png";
 import screenChallenge from "@/assets/screen-challenge.png";
