@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
+import { useCms } from "@/hooks/useCms";
 import { Zap, Camera, Music } from "lucide-react";
 import screenChallenge from "@/assets/screen-challenge.png";
 
