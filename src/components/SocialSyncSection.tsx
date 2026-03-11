@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
+import { useCms } from "@/hooks/useCms";
 import { Instagram, Music2, Palette, Link2, Zap } from "lucide-react";
 
 const SocialSyncSection = () => {
