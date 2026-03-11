@@ -283,6 +283,74 @@ const AdminDashboard = () => {
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-8 space-y-10">
+        {/* Waitlist Signups Panel */}
+        <div>
+          <h2 className="text-lg font-bold font-display mb-4 text-foreground flex items-center gap-2">
+            <Users className="w-5 h-5 text-primary" />
+            📧 Pre-Registration Signups
+            {signups && (
+              <span className="text-sm font-semibold bg-primary/10 text-primary px-3 py-1 rounded-full">
+                {signups.length} total
+              </span>
+            )}
+          </h2>
+
+          {/* Source breakdown */}
+          {signups && signups.length > 0 && (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+              {["hero", "early_access", "psychology", "footer"].map((tag) => {
+                const count = signups.filter((s) => s.source_tag === tag).length;
+                return (
+                  <div key={tag} className="bg-card border border-border rounded-2xl p-4 text-center">
+                    <div className="text-2xl font-bold text-primary">{count}</div>
+                    <div className="text-xs text-muted-foreground font-semibold mt-1">
+                      {sourceTagLabels[tag] || tag}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {signupsLoading ? (
+            <div className="flex justify-center py-8">
+              <Loader2 className="w-6 h-6 animate-spin text-primary" />
+            </div>
+          ) : signups && signups.length > 0 ? (
+            <div className="bg-background rounded-2xl border border-border overflow-hidden">
+              <div className="max-h-80 overflow-y-auto">
+                <table className="w-full text-sm">
+                  <thead className="bg-muted/50 sticky top-0">
+                    <tr>
+                      <th className="text-left px-4 py-2 font-semibold text-foreground">Email</th>
+                      <th className="text-left px-4 py-2 font-semibold text-foreground">Source</th>
+                      <th className="text-left px-4 py-2 font-semibold text-foreground">Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {signups.map((s) => (
+                      <tr key={s.id} className="border-t border-border">
+                        <td className="px-4 py-2.5 text-foreground">{s.email}</td>
+                        <td className="px-4 py-2.5">
+                          <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full font-semibold">
+                            {sourceTagLabels[s.source_tag] || s.source_tag}
+                          </span>
+                        </td>
+                        <td className="px-4 py-2.5 text-muted-foreground">
+                          {new Date(s.created_at).toLocaleDateString()}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ) : (
+            <p className="text-sm text-muted-foreground italic">No signups yet.</p>
+          )}
+        </div>
+
+        {/* CMS Content */}
         {contentLoading ? (
           <div className="flex justify-center py-20">
             <Loader2 className="w-8 h-8 animate-spin text-primary" />
