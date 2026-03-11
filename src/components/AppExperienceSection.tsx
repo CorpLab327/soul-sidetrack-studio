@@ -5,6 +5,7 @@ import screenSensetest from "@/assets/screen-sensetest.png";
 import screenSoulmap from "@/assets/screen-soulmap.png";
 import screenChallenge from "@/assets/screen-challenge.png";
 import screenMemory from "@/assets/screen-memory.png";
+import stickerAirplaneImg from "@/assets/sticker-airplane.png";
 
 const steps = [
   {
@@ -51,17 +52,7 @@ const steps = [
 
 /* Modern airplane sticker */
 const StickerAirplane = () => (
-  <svg viewBox="0 0 120 80" className="w-full h-full">
-    <ellipse cx="55" cy="40" rx="38" ry="12" fill="hsl(0 0% 100%)" stroke="hsl(220 20% 15%)" strokeWidth="2.5" />
-    <path d="M93 40 Q105 38 105 40 Q105 42 93 40Z" fill="hsl(189 72% 73%)" stroke="hsl(220 20% 15%)" strokeWidth="2" />
-    <path d="M18 40 L8 18 L28 34Z" fill="hsl(24 100% 56%)" stroke="hsl(220 20% 15%)" strokeWidth="2" strokeLinejoin="round" />
-    <path d="M42 28 L72 22 L72 28 L42 28Z" fill="hsl(189 72% 73%)" stroke="hsl(220 20% 15%)" strokeWidth="2" strokeLinejoin="round" />
-    <path d="M42 52 L72 58 L72 52 L42 52Z" fill="hsl(189 72% 73%)" stroke="hsl(220 20% 15%)" strokeWidth="2" strokeLinejoin="round" />
-    <circle cx="45" cy="38" r="3" fill="hsl(189 72% 83%)" stroke="hsl(220 20% 15%)" strokeWidth="1.2" />
-    <circle cx="55" cy="38" r="3" fill="hsl(189 72% 83%)" stroke="hsl(220 20% 15%)" strokeWidth="1.2" />
-    <circle cx="65" cy="38" r="3" fill="hsl(189 72% 83%)" stroke="hsl(220 20% 15%)" strokeWidth="1.2" />
-    <ellipse cx="50" cy="52" rx="5" ry="3" fill="hsl(220 20% 30%)" opacity="0.3" />
-  </svg>
+  <img src={stickerAirplaneImg} alt="Airplane" className="w-full h-full object-contain" />
 );
 
 /* Mission Accomplished stamp sticker */
