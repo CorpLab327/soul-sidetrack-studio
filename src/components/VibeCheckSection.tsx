@@ -44,17 +44,14 @@ const VibeCheckSection = () => {
           className="text-center mb-16"
         >
           <span className="text-sm font-bold text-secondary tracking-widest uppercase">
-            ✨ {t("The 5-Sense Vibe Check", "五感 Vibe Check")}
+            ✨ {c("vibe_label", "The 5-Sense Vibe Check", "五感 Vibe Check")}
           </span>
           <h2 className="text-4xl sm:text-5xl font-bold mt-4 text-foreground">
-            {t("We Read ", "我哋讀懂")}{" "}
-            <span className="gradient-text-blue">{t("the Room.", "成個氛圍。")}</span>
+            {c("vibe_title_1", "We Read ", "我哋讀懂")}{" "}
+            <span className="gradient-text-blue">{c("vibe_title_2", "the Room.", "成個氛圍。")}</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed text-lg">
-            {t(
-              "A few quick, fun questions to map your soul. How do you see the world? We'll find the spots that match.",
-              "睇埋你儲開嘅歌同色調，秒速解構你嘅專屬美學。幾條趣味問題，畫出你嘅靈魂地圖。"
-            )}
+            {c("vibe_desc", "A few quick, fun questions to map your soul. How do you see the world? We'll find the spots that match.", "睇埋你儲開嘅歌同色調，秒速解構你嘅專屬美學。幾條趣味問題，畫出你嘅靈魂地圖。")}
           </p>
         </motion.div>
 
