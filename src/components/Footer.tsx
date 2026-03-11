@@ -57,7 +57,7 @@ const Footer = () => {
             <div className="flex items-center gap-4">
               <img src={gooflyLogo} alt="Goofly" className="h-8 rounded-xl" />
               <a
-                href="https://instagram.com/goofly.io"
+                href="https://www.instagram.com/goofly.io?igsh=MTcxNHBnN2o3a3M2Zg=="
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 text-sm font-bold text-secondary-foreground hover:text-primary transition-colors"
