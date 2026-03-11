@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import SocialSyncSection from "@/components/SocialSyncSection";
 import VibeCheckSection from "@/components/VibeCheckSection";
+import ThoughtBubbleSection from "@/components/ThoughtBubbleSection";
 import AppExperienceSection from "@/components/AppExperienceSection";
 import SideQuestSection from "@/components/SideQuestSection";
 import AutoVlogSection from "@/components/AutoVlogSection";
@@ -18,6 +19,7 @@ const Index = () => {
         <HeroSection />
         <SocialSyncSection />
         <VibeCheckSection />
+        <ThoughtBubbleSection />
         <AppExperienceSection />
         <SideQuestSection />
         <AutoVlogSection />
