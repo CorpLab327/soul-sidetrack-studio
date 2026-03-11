@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Instagram } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 import { useCms } from "@/hooks/useCms";
 import EmailSignup, { StickerLuggage, StickerPriorityBoarding } from "@/components/EmailSignup";
@@ -47,13 +48,29 @@ const Footer = () => {
         </div>
       </section>
 
-      {/* Actual footer */}
-      <div className="border-t border-border py-12 bg-card">
-        <div className="container flex flex-col sm:flex-row items-center justify-between gap-4">
-          <img src={gooflyLogo} alt="Goofly" className="h-8 rounded-xl" />
-          <p className="text-sm text-muted-foreground font-semibold">
-            {t("© 2026 Goofly. Travel different. 🌍", "© 2026 Goofly. 旅行，唔同。🌍")}
-          </p>
+      {/* Legal footer in Sky Blue */}
+      <div className="py-10 bg-secondary">
+        <div className="container flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <img src={gooflyLogo} alt="Goofly" className="h-8 rounded-xl" />
+            <a
+              href="https://instagram.com/goofly.io"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-sm font-bold text-secondary-foreground hover:text-primary transition-colors"
+            >
+              <Instagram className="w-4 h-4" />
+              {t("Follow Us", "追蹤我哋")}
+            </a>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center gap-3 text-xs text-secondary-foreground/80 font-semibold">
+            <span>© 2026 Goofly.io. {t("All rights reserved.", "版權所有。")}</span>
+            <span className="hidden sm:inline">·</span>
+            <a href="#" className="hover:text-primary transition-colors underline underline-offset-2">
+              {t("Privacy Policy", "私隱政策")}
+            </a>
+          </div>
         </div>
       </div>
     </footer>

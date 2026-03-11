@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { z } from "zod";
+import kiweeImg from "@/assets/kiwee.png";
 
 /* Inline SVG stickers for travel-themed decoration */
 const StickerAirplane = () => (
@@ -46,20 +47,14 @@ const StickerPriorityBoarding = () => (
 
 const StickerLuggage = () => (
   <svg viewBox="0 0 80 100" className="w-full h-full">
-    {/* Handle */}
     <rect x="30" y="4" width="20" height="12" rx="5" fill="none" stroke="hsl(220 20% 15%)" strokeWidth="2.5" />
-    {/* Body */}
     <rect x="12" y="16" width="56" height="68" rx="8" fill="hsl(24 100% 56%)" stroke="hsl(220 20% 15%)" strokeWidth="2.5" />
-    {/* Straps */}
     <rect x="12" y="38" width="56" height="4" fill="hsl(24 100% 48%)" />
     <rect x="12" y="56" width="56" height="4" fill="hsl(24 100% 48%)" />
-    {/* Label */}
     <rect x="24" y="44" width="32" height="10" rx="3" fill="hsl(0 0% 100%)" />
     <text x="40" y="52" textAnchor="middle" fontFamily="Fredoka, sans-serif" fontWeight="700" fontSize="6" fill="hsl(24 100% 56%)">GOOFLY</text>
-    {/* Wheels */}
     <circle cx="24" cy="88" r="4" fill="hsl(220 20% 25%)" />
     <circle cx="56" cy="88" r="4" fill="hsl(220 20% 25%)" />
-    {/* Heart sticker */}
     <g transform="translate(50, 22) rotate(12)">
       <path d="M0 4 Q0 0 4 0 Q8 0 8 4 Q8 8 4 12 Q0 8 0 4Z" fill="hsl(189 72% 73%)" />
     </g>
@@ -68,19 +63,14 @@ const StickerLuggage = () => (
 
 const StickerTherapyBandaid = () => (
   <svg viewBox="0 0 100 40" className="w-full h-full">
-    {/* Bandaid body */}
     <rect x="4" y="6" width="92" height="28" rx="14" fill="hsl(30 60% 80%)" stroke="hsl(220 20% 15%)" strokeWidth="2" />
-    {/* Center pad */}
     <rect x="34" y="10" width="32" height="20" rx="4" fill="hsl(30 40% 90%)" />
-    {/* Dots on pad */}
     <circle cx="42" cy="18" r="1.5" fill="hsl(30 30% 70%)" />
     <circle cx="50" cy="22" r="1.5" fill="hsl(30 30% 70%)" />
     <circle cx="58" cy="18" r="1.5" fill="hsl(30 30% 70%)" />
-    {/* Heart */}
     <g transform="translate(46, 14)">
       <path d="M0 3 Q0 0 3 0 Q6 0 6 3 Q6 6 3 8 Q0 6 0 3Z" fill="hsl(0 70% 55%)" />
     </g>
-    {/* Holes */}
     <circle cx="16" cy="20" r="2" fill="hsl(30 40% 70%)" />
     <circle cx="24" cy="20" r="2" fill="hsl(30 40% 70%)" />
     <circle cx="76" cy="20" r="2" fill="hsl(30 40% 70%)" />
@@ -116,6 +106,7 @@ const EmailSignup = ({
   const { t } = useLang();
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [success, setSuccess] = useState(false);
 
   const isOrangeBox = variant === "orange-box";
 
@@ -138,7 +129,7 @@ const EmailSignup = ({
         toast.error(t("Something went wrong. Try again.", "出咗啲問題。再試多次。"));
       }
     } else {
-      toast.success(t("You're in! Welcome to the Crew 🚀", "成功加入！歡迎加入 Crew 🚀"));
+      setSuccess(true);
       setEmail("");
     }
     setSubmitting(false);
@@ -174,41 +165,78 @@ const EmailSignup = ({
         </motion.div>
       )}
 
-      {caption && (
-        <p className={`text-center font-bold mb-4 text-lg ${isOrangeBox ? "text-primary-foreground" : "text-foreground"}`}>
-          {t(caption, captionZh || caption)}
-        </p>
-      )}
+      <AnimatePresence mode="wait">
+        {success ? (
+          <motion.div
+            key="success"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="text-center py-2"
+          >
+            {/* Kiwee waving goodbye */}
+            <motion.div
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+              className="flex justify-center mb-3"
+            >
+              <div className="relative">
+                <img src={kiweeImg} alt="Kiwee waving" className="w-20 h-20 object-contain" />
+                <motion.div
+                  animate={{ rotate: [0, 20, 0, 20, 0] }}
+                  transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 0.5 }}
+                  className="absolute -top-1 -right-1 text-xl"
+                >
+                  👋
+                </motion.div>
+              </div>
+            </motion.div>
+            <p className={`text-lg font-bold ${isOrangeBox ? "text-primary-foreground" : "text-foreground"}`}>
+              {t("You're in! Welcome to the Crew 🚀", "成功加入！歡迎加入 Crew 🚀")}
+            </p>
+            <p className={`text-sm mt-1 font-medium ${isOrangeBox ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
+              {t("Check your inbox for a welcome from Kiwee ✨", "記得檢查收件箱，Kiwee 嘅歡迎信等緊你 ✨")}
+            </p>
+          </motion.div>
+        ) : (
+          <motion.div key="form" exit={{ opacity: 0, scale: 0.95 }}>
+            {caption && (
+              <p className={`text-center font-bold mb-4 text-lg ${isOrangeBox ? "text-primary-foreground" : "text-foreground"}`}>
+                {t(caption, captionZh || caption)}
+              </p>
+            )}
 
-      <div className="flex gap-3 max-w-md mx-auto">
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-          placeholder={t("your@email.com", "你嘅電郵")}
-          className={`flex-1 px-5 py-3.5 rounded-full text-sm font-medium focus:outline-none focus:ring-2 ${
-            isOrangeBox
-              ? "bg-primary-foreground text-foreground border-2 border-primary-foreground/50 focus:ring-primary-foreground/50 placeholder:text-muted-foreground"
-              : "bg-card border-2 border-border text-foreground focus:ring-primary/50 focus:border-primary/50 placeholder:text-muted-foreground"
-          }`}
-          maxLength={255}
-          disabled={submitting}
-        />
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={handleSubmit}
-          disabled={submitting}
-          className={`px-6 py-3.5 rounded-full font-bold flex items-center gap-2 btn-bouncy text-sm whitespace-nowrap disabled:opacity-60 ${
-            isOrangeBox
-              ? "bg-foreground text-background"
-              : "bg-primary text-primary-foreground glow-orange"
-          }`}
-        >
-          {t(buttonText || "Sync My Future Vibe ✨", buttonTextZh || "同步我嘅未來 Vibe ✨")}
-        </motion.button>
-      </div>
+            <div className="flex gap-3 max-w-md mx-auto">
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
+                placeholder={t("your@email.com", "你嘅電郵")}
+                className={`flex-1 px-5 py-3.5 rounded-full text-sm font-medium focus:outline-none focus:ring-2 ${
+                  isOrangeBox
+                    ? "bg-primary-foreground text-foreground border-2 border-primary-foreground/50 focus:ring-primary-foreground/50 placeholder:text-muted-foreground"
+                    : "bg-card border-2 border-border text-foreground focus:ring-primary/50 focus:border-primary/50 placeholder:text-muted-foreground"
+                }`}
+                maxLength={255}
+                disabled={submitting}
+              />
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.9 }}
+                onClick={handleSubmit}
+                disabled={submitting}
+                className={`px-6 py-3.5 rounded-full font-bold flex items-center gap-2 btn-bouncy text-sm whitespace-nowrap disabled:opacity-60 ${
+                  isOrangeBox
+                    ? "bg-foreground text-background"
+                    : "bg-primary text-primary-foreground glow-orange"
+                }`}
+              >
+                {t(buttonText || "Sync My Future Vibe ✨", buttonTextZh || "同步我嘅未來 Vibe ✨")}
+              </motion.button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
