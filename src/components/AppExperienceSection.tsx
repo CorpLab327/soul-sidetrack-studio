@@ -140,6 +140,7 @@ const stickers = [
 
 const AppExperienceSection = () => {
   const { t } = useLang();
+  const { c } = useCms();
 
   return (
     <section id="experience" className="py-24 relative overflow-hidden bg-gradient-to-b from-background via-card to-background">
