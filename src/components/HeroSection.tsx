@@ -165,7 +165,7 @@ const HeroSection = () => {
                 </motion.button>
               </div>
               <p className="text-xs text-muted-foreground mt-3 font-medium">
-                {t("🎉 Join 2,400+ explorers already on the waitlist!", "🎉 已有 2,400+ 探索者加入等候名單！")}
+                {t("🎉 Join 100+ explorers already on the waitlist!", "🎉 已有 100+ 探索者加入等候名單！")}
               </p>
             </motion.div>
           </motion.div>
