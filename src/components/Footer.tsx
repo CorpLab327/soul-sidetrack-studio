@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
 import { useCms } from "@/hooks/useCms";
-import EmailSignup, { StickerAirplane, StickerPriorityBoarding } from "@/components/EmailSignup";
+import EmailSignup, { StickerLuggage, StickerPriorityBoarding } from "@/components/EmailSignup";
 import gooflyLogo from "@/assets/goofly-logo.jpeg";
 
 const Footer = () => {
@@ -19,13 +19,13 @@ const Footer = () => {
             viewport={{ once: true }}
             className="max-w-2xl mx-auto relative"
           >
-            {/* Floating stickers around the box */}
+            {/* Luggage sticker — "packed and ready" */}
             <motion.div
-              animate={{ y: [0, -10, 0], rotate: [-8, 8, -8] }}
+              animate={{ y: [0, -8, 0], rotate: [-5, 5, -5] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -top-10 -left-8 w-20 sm:w-24 pointer-events-none hidden sm:block z-10"
+              className="absolute -top-12 -left-8 w-16 sm:w-20 pointer-events-none hidden sm:block z-10"
             >
-              <StickerAirplane />
+              <StickerLuggage />
             </motion.div>
             <motion.div
               animate={{ y: [0, -6, 0] }}
@@ -37,6 +37,7 @@ const Footer = () => {
 
             <EmailSignup
               variant="orange-box"
+              sourceTag="footer"
               caption="Don't get left in the tourist traps. Join the Crew."
               captionZh="唔好被困喺遊客區。加入 Crew。"
               buttonText="Sync My Future Vibe ✨"
