@@ -9,7 +9,7 @@ import { LogOut, Save, Loader2, Users } from "lucide-react";
 
 const sectionLabels: Record<string, string> = {
   hero: "🏠 Hero Section",
-  social_sync: "🔗 Connect. Analyze. Escape.",
+  early_access: "🔗 Connect. Analyze. Escape.",
   vibe_check: "✨ Vibe Check (5 Senses)",
   thought_bubble: "💭 Thought Bubbles",
   journey: "🗺️ Your Journey",
