@@ -21,6 +21,15 @@ const Navbar = () => {
           <a href="#quests" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors hidden sm:block">
             {t("Side Quests", "隱藏任務")}
           </a>
+          <a
+            href="https://instagram.com/goofly.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted-foreground hover:text-primary transition-colors"
+            aria-label="Follow us on Instagram"
+          >
+            <Instagram className="w-5 h-5" />
+          </a>
           <button
             onClick={toggle}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border text-sm font-semibold hover:bg-muted transition-colors"
