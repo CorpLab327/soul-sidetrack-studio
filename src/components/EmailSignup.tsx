@@ -118,10 +118,19 @@ const EmailSignup = ({
         toast.error(t("Something went wrong. Try again.", "出咗啲問題。再試多次。"));
       }
     } else {
-      // Send welcome email (fire-and-forget, don't block success)
-      supabase.functions.invoke("send-welcome-email", {
-        body: { email: parsed.data },
-      }).catch((err) => console.error("Welcome email failed:", err));
+      // Send welcome email
+      try {
+        const { data: fnData, error: fnError } = await supabase.functions.invoke("send-welcome-email", {
+          body: { email: parsed.data },
+        });
+        if (fnError) {
+          console.error("Welcome email edge function error:", fnError);
+        } else {
+          console.log("Welcome email sent:", fnData);
+        }
+      } catch (err) {
+        console.error("Welcome email failed:", err);
+      }
 
       setSuccess(true);
       setEmail("");
