@@ -1,5 +1,6 @@
-import { motion } from "framer-motion";
-import { Instagram } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Instagram, ChevronDown, ChevronUp } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 import { useCms } from "@/hooks/useCms";
 import EmailSignup, { StickerLuggage, StickerPriorityBoarding } from "@/components/EmailSignup";
@@ -8,6 +9,7 @@ import gooflyLogo from "@/assets/goofly-logo.jpeg";
 const Footer = () => {
   const { t } = useLang();
   const { c } = useCms();
+  const [privacyOpen, setPrivacyOpen] = useState(false);
 
   return (
     <footer className="relative overflow-hidden">
@@ -20,7 +22,6 @@ const Footer = () => {
             viewport={{ once: true }}
             className="max-w-2xl mx-auto relative"
           >
-            {/* Luggage sticker — "packed and ready" */}
             <motion.div
               animate={{ y: [0, -8, 0], rotate: [-5, 5, -5] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -50,27 +51,63 @@ const Footer = () => {
 
       {/* Legal footer in Sky Blue */}
       <div className="py-10 bg-secondary">
-        <div className="container flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <img src={gooflyLogo} alt="Goofly" className="h-8 rounded-xl" />
-            <a
-              href="https://instagram.com/goofly.io"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-sm font-bold text-secondary-foreground hover:text-primary transition-colors"
-            >
-              <Instagram className="w-4 h-4" />
-              {t("Follow Us", "追蹤我哋")}
-            </a>
+        <div className="container">
+          {/* Top row */}
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 mb-6">
+            <div className="flex items-center gap-4">
+              <img src={gooflyLogo} alt="Goofly" className="h-8 rounded-xl" />
+              <a
+                href="https://instagram.com/goofly.io"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 text-sm font-bold text-secondary-foreground hover:text-primary transition-colors"
+              >
+                <Instagram className="w-4 h-4" />
+                {t("Follow Us", "追蹤我哋")}
+              </a>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center gap-3 text-xs text-secondary-foreground/80 font-semibold">
+              <span>© 2026 Goofly.io. {t("All rights reserved.", "版權所有。")}</span>
+              <span className="hidden sm:inline">·</span>
+              <button
+                onClick={() => setPrivacyOpen(!privacyOpen)}
+                className="hover:text-primary transition-colors underline underline-offset-2 flex items-center gap-1"
+              >
+                {t("Privacy Policy", "私隱政策")}
+                {privacyOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+              </button>
+            </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-3 text-xs text-secondary-foreground/80 font-semibold">
-            <span>© 2026 Goofly.io. {t("All rights reserved.", "版權所有。")}</span>
-            <span className="hidden sm:inline">·</span>
-            <a href="#" className="hover:text-primary transition-colors underline underline-offset-2">
-              {t("Privacy Policy", "私隱政策")}
-            </a>
-          </div>
+          {/* Privacy Policy expandable */}
+          <AnimatePresence>
+            {privacyOpen && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                className="overflow-hidden"
+              >
+                <div className="bg-secondary-foreground/5 rounded-2xl p-6 sm:p-8 border border-secondary-foreground/10">
+                  <h3 className="text-sm font-bold text-secondary-foreground mb-3">
+                    {t("🔒 Privacy Policy — The Goofly Promise", "🔒 私隱政策 — Goofly 承諾")}
+                  </h3>
+                  <p className="text-xs text-secondary-foreground/80 leading-relaxed font-medium">
+                    {t(
+                      "Your data is your business. We collect your email solely to update you on our launch and beta testing. We will never sell your 'vibe' to third parties. We use industry-standard encryption to keep your digital DNA safe.",
+                      "你嘅數據係你自己嘅事。我哋收集你嘅電郵僅用於通知你我哋嘅發佈同測試消息。我哋絕不會將你嘅「Vibe」賣俾第三方。我哋使用業界標準加密技術保護你嘅數碼 DNA 安全。"
+                    )}
+                  </p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Tagline */}
+          <p className="text-center text-xs text-secondary-foreground/60 font-semibold mt-6">
+            {t("Travel is Therapy. Find your sidetrack. 🌍", "旅行係治療。搵到你嘅偏門路線。🌍")}
+          </p>
         </div>
       </div>
     </footer>
