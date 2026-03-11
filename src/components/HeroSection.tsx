@@ -8,6 +8,7 @@ import stickerExhausted from "@/assets/sticker-exhausted.png";
 
 const HeroSection = () => {
   const { t } = useLang();
+  const { c } = useCms();
   const [email, setEmail] = useState("");
 
   return (
