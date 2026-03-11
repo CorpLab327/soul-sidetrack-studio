@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
-import { ArrowRight, Sparkles, Star } from "lucide-react";
+import { ArrowRight, Sparkles, Instagram, Music2 } from "lucide-react";
 import screenSoulmap from "@/assets/screen-soulmap.png";
 
 const HeroSection = () => {
@@ -54,32 +54,52 @@ const HeroSection = () => {
             >
               <Sparkles className="w-4 h-4 text-primary" />
               <span className="text-sm font-semibold text-primary">
-                {t("Your Vibe, Decoded ✨", "你嘅 Vibe，已解碼 ✨")}
+                {t("Your Vibe, Your Rules ✨", "你嘅 Vibe，你話事 ✨")}
               </span>
             </motion.div>
 
-            <h1 className="text-5xl sm:text-7xl font-bold leading-tight mb-6">
-              <span className="gradient-text-orange">
-                {t("Main Character", "旅行，")}
-              </span>{" "}
+            <h1 className="text-5xl sm:text-7xl font-bold leading-tight mb-4">
               <span className="text-foreground">
-                {t("Travel Only.", "緊係要做主角。")}
+                {t("Goofly: ", "高飛：")}
+              </span>
+              <span className="gradient-text-orange">
+                {t("Own the Sidetrack.", "主宰你嘅非主流地圖。")}
               </span>
             </h1>
 
             <p className="text-lg sm:text-xl text-muted-foreground mb-4 max-w-xl mx-auto lg:mx-0">
               {t(
-                "Find quirky, off-the-beaten-path spots that actually match your energy. Not a tour guide—a vibe guide. 🗺️",
-                "搵到真正 Match 你能量嘅古靈精怪秘境。唔係導遊——係 Vibe Guide。🗺️"
+                "The only app that actually gets your aesthetic. 🗺️",
+                "唯一一個真正 Get 到你美學嘅 App。🗺️"
               )}
             </p>
 
-            {/* CTA */}
+            {/* Social Sync Highlight */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.5 }}
+              className="flex items-center gap-3 justify-center lg:justify-start mb-8"
+            >
+              <motion.div
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.92 }}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-secondary/15 border-2 border-secondary/25 cursor-pointer"
+              >
+                <Instagram className="w-4 h-4 text-secondary" />
+                <Music2 className="w-4 h-4 text-secondary" />
+                <span className="text-sm font-bold text-secondary">
+                  {t("Sync Your Socials", "同步你嘅社交")}
+                </span>
+              </motion.div>
+            </motion.div>
+
+            {/* Join the Crew CTA */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.6 }}
-              className="mt-10 max-w-md mx-auto lg:mx-0"
+              className="max-w-md mx-auto lg:mx-0"
             >
               <div className="flex gap-3">
                 <input
@@ -94,7 +114,7 @@ const HeroSection = () => {
                   whileTap={{ scale: 0.9 }}
                   className="px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-bold flex items-center gap-2 glow-orange btn-bouncy text-sm"
                 >
-                  {t("Get Early Access", "搶先體驗")}
+                  {t("Join the Crew", "加入 Crew")}
                   <ArrowRight className="w-4 h-4" />
                 </motion.button>
               </div>
@@ -124,7 +144,6 @@ const HeroSection = () => {
                 alt={t("Goofly app preview", "Goofly 應用預覽")}
                 className="relative w-64 rounded-[2rem] border-3 border-primary/25 shadow-2xl"
               />
-              {/* Floating sticker on phone */}
               <motion.div
                 animate={{ rotate: [0, 15, 0], scale: [1, 1.1, 1] }}
                 transition={{ duration: 3, repeat: Infinity }}

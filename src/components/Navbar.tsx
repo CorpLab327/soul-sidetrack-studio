@@ -12,14 +12,14 @@ const Navbar = () => {
           <img src={gooflyLogo} alt="Goofly" className="h-10 rounded-xl" />
         </div>
         <div className="flex items-center gap-5">
+          <a href="#sync" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors hidden sm:block">
+            {t("Social Sync", "社交同步")}
+          </a>
           <a href="#vibe" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors hidden sm:block">
-            {t("Vibe Check", "Vibe 測試")}
+            {t("Vibe Check", "Vibe Check")}
           </a>
           <a href="#quests" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors hidden sm:block">
             {t("Side Quests", "隱藏任務")}
-          </a>
-          <a href="#vlogs" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors hidden sm:block">
-            {t("Auto Vlogs", "自動 Vlog")}
           </a>
           <button
             onClick={toggle}

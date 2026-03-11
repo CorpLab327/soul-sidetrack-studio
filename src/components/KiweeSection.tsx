@@ -23,7 +23,6 @@ const KiweeSection = () => {
               <div className="absolute inset-0 rounded-full bg-secondary/10 animate-pulse" />
               <img src={kiweeImg} alt="Kiwee AI guide" className="relative w-40 sm:w-48" />
             </div>
-            {/* Waving hand sticker */}
             <motion.div
               animate={{ rotate: [0, 20, 0, 20, 0] }}
               transition={{ duration: 2, repeat: Infinity, repeatDelay: 1 }}
@@ -41,7 +40,7 @@ const KiweeSection = () => {
             transition={{ delay: 0.2, duration: 0.6 }}
           >
             <span className="text-sm font-bold text-secondary tracking-widest uppercase">
-              🤖 {t("Your AI Travel Buddy", "你嘅 AI 旅伴")}
+              🤖 {t("Your Travel Buddy", "你嘅旅伴")}
             </span>
             <h2 className="text-4xl sm:text-5xl font-bold mt-4 mb-6">
               {t("Meet ", "認識 ")}
@@ -51,10 +50,10 @@ const KiweeSection = () => {
             {/* Speech Bubble */}
             <div className="relative bg-card border-2 border-secondary/20 rounded-3xl p-6 mb-6 shadow-sm">
               <div className="absolute -left-3 top-8 w-6 h-6 bg-card border-l-2 border-b-2 border-secondary/20 rotate-45 hidden md:block" />
-              <p className="text-lg text-muted-foreground">
+              <p className="text-lg font-bold text-foreground">
                 {t(
-                  '"I know you like neon lights and lo-fi beats—let me find where they live. 🎧✨"',
-                  '"我知你鍾意霓虹燈同 lo-fi beats——等我搵佢哋住邊度。🎧✨"'
+                  '"Follow me for the sidetracks—surprises guaranteed! 😏"',
+                  '"跟我行偏門，包你有驚喜！😏"'
                 )}
               </p>
               <p className="text-xs font-bold text-secondary mt-3">— Kiwee ❤️</p>
@@ -62,8 +61,8 @@ const KiweeSection = () => {
 
             <p className="text-muted-foreground leading-relaxed">
               {t(
-                "Kiwee is your personal AI travel buddy who gets your vibe and curates every sidetrack adventure just for you. Think of it as a friend who always knows the coolest spots. 😎",
-                "Kiwee 係你嘅私人 AI 旅伴，佢完全 Get 到你嘅 Vibe，為你度身訂造每一個 Sidetrack 冒險。就好似一個永遠知道最型地方嘅朋友。😎"
+                "Kiwee is your cheeky travel buddy who gets your vibe and curates every sidetrack adventure just for you. Think of it as a friend who always knows the coolest spots. 😎",
+                "Kiwee 係你嘅搞鬼旅伴，佢完全 Get 到你嘅 Vibe，為你度身訂造每一個偏門冒險。就好似一個永遠知道最型地方嘅朋友。😎"
               )}
             </p>
           </motion.div>
