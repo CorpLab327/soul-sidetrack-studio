@@ -76,6 +76,11 @@ const HeroSection = () => {
     : `I just joined the Goofly Founding Crew! 🚀 @goofly.io`;
   const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
 
+  const threadsText = explorerNumber
+    ? `I just joined the @goofly.io Founding Crew. Explorer #${explorerNumber} reporting for duty! Summer 2026 is about to get sidetracked. 🚀✨ goofly.io`
+    : `I just joined the @goofly.io Founding Crew! Summer 2026 is about to get sidetracked. 🚀✨ goofly.io`;
+  const threadsUrl = `https://www.threads.net/intent/post?text=${encodeURIComponent(threadsText)}`;
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 bg-gradient-to-b from-secondary/10 via-background to-background">
       {/* Decorative blobs */}
