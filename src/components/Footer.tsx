@@ -5,6 +5,7 @@ import { useLang } from "@/contexts/LanguageContext";
 import { useCms } from "@/hooks/useCms";
 import EmailSignup, { StickerLuggage, StickerPriorityBoarding } from "@/components/EmailSignup";
 import gooflyLogo from "@/assets/goofly-logo.jpeg";
+import kiweeSticker from "@/assets/kiwee-hummingbird-sticker.png";
 
 const Footer = () => {
   const { t } = useLang();
