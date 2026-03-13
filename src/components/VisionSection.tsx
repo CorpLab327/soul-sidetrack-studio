@@ -28,41 +28,69 @@ const VisionSection = () => {
             ✨ {t("The Vision", "創始初衷")}
           </motion.p>
 
-          {/* Main quote — serif, oversized */}
+          {/* Opening hook — serif, oversized */}
           <motion.blockquote
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1.2, delay: 0.2 }}
-            className="text-2xl sm:text-3xl md:text-4xl leading-relaxed sm:leading-relaxed font-medium italic text-foreground mb-12"
+            className="text-xl sm:text-2xl md:text-3xl leading-relaxed sm:leading-relaxed font-medium italic text-foreground mb-10"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             "{t(
-              "We didn't build Goofly to help you find another famous landmark.",
-              "我哋建立 Goofly，唔係為咗幫你搵另一個著名景點。"
+              "We didn't build Goofly to help you find another famous landmark. We built it because we were tired of coming home from 'vacation' feeling more exhausted than when we left.",
+              "我哋建立 Goofly，唔係為咗幫你搵另一個著名景點。我哋建立佢，係因為我哋厭倦咗每次「放假」返嚟仲攰過出發嗰陣。"
             )}"
           </motion.blockquote>
 
-          {/* Sub-quote */}
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="text-muted-foreground text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-10"
-          >
-            {t(
-              "We built it to help you find yourself — one sidetrack at a time.",
-              "我哋建立佢，係為咗幫你搵到自己 — 一條偏門接一條偏門。"
-            )}
-          </motion.p>
+          {/* Body paragraphs */}
+          <div className="text-left max-w-2xl mx-auto space-y-6 mb-12">
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.4 }}
+              className="text-muted-foreground text-base sm:text-lg leading-relaxed"
+            >
+              {t(
+                "For a long time, travel has been a checklist: See this, eat that, post the same photo as everyone else. But we believe travel is therapy. It's about the narrow alleyway you found by mistake, the song that perfectly matched the sunset, and the feeling of being truly 'in your element.'",
+                "好耐以嚟，旅行都係一張清單：去呢度、食嗰個、影同其他人一模一樣嘅相。但我哋相信旅行係一種療癒。佢係關於你無意中發現嘅窄巷、一首完美配合日落嘅歌、同埋嗰種真正「自在」嘅感覺。"
+              )}
+            </motion.p>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.6 }}
+              className="text-muted-foreground text-base sm:text-lg leading-relaxed"
+            >
+              {t(
+                "Goofly is our love letter to the Sidetrackers — the ones who value vibes over views and authenticity over itineraries. Kiwee, our tech-hummingbird, is more than a digital companion; it's designed to zip past the noise and find the places that speak to your soul.",
+                "Goofly 係我哋寫俾 Sidetrackers 嘅情書 — 嗰啲重視感覺多過景色、重視真實多過行程嘅人。Kiwee，我哋嘅科技蜂鳥，唔止係一個數碼夥伴；佢嘅設計就係要飛越噪音，搵到同你靈魂對話嘅地方。"
+              )}
+            </motion.p>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.8 }}
+              className="text-muted-foreground text-base sm:text-lg leading-relaxed"
+            >
+              {t(
+                "We're just a group of dreamers building the future of exploration. Join us, and let's find your sidetrack.",
+                "我哋只係一班夢想家，一齊建造探索嘅未來。加入我哋，一齊搵到屬於你嘅偏門。"
+              )}
+            </motion.p>
+          </div>
 
           {/* Signature + Kiwee */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.8 }}
+            transition={{ duration: 0.8, delay: 1 }}
             className="flex flex-col items-center gap-4"
           >
             <motion.img
@@ -73,7 +101,7 @@ const VisionSection = () => {
               transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
             />
             <p className="text-sm font-bold text-secondary tracking-wide">
-              — {t("The Goofly Founding Team", "Goofly 創始團隊")} 💛
+              — {t("The Goofly Founding Team", "Goofly 創始團隊")} 🧡
             </p>
           </motion.div>
         </div>
