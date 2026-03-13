@@ -139,7 +139,7 @@ const EmailSignup = ({
   };
 
   return (
-    <div className={`relative ${isOrangeBox ? "bg-primary rounded-3xl p-8 sm:p-10 shadow-lg glow-orange" : ""}`}>
+    <div className={`relative ${isOrangeBox ? "bg-primary rounded-3xl px-5 py-8 sm:p-10 shadow-lg glow-orange" : ""}`}>
       {stickerLeft && (
         <motion.div
           animate={{ y: [0, -8, 0], rotate: [-5, 5, -5] }}
@@ -211,14 +211,14 @@ const EmailSignup = ({
               </p>
             )}
 
-            <div className="flex gap-3 max-w-md mx-auto">
+            <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
                 placeholder={t("your@email.com", "你嘅電郵")}
-                className={`flex-1 px-5 py-3.5 rounded-full text-sm font-medium focus:outline-none focus:ring-2 ${
+                className={`w-full sm:flex-1 px-5 py-3.5 rounded-full text-sm font-medium focus:outline-none focus:ring-2 ${
                   isOrangeBox
                     ? "bg-primary-foreground text-foreground border-2 border-primary-foreground/50 focus:ring-primary-foreground/50 placeholder:text-muted-foreground"
                     : "bg-card border-2 border-border text-foreground focus:ring-primary/50 focus:border-primary/50 placeholder:text-muted-foreground"
@@ -231,7 +231,7 @@ const EmailSignup = ({
                 whileTap={{ scale: 0.9 }}
                 onClick={handleSubmit}
                 disabled={submitting}
-                className={`px-6 py-3.5 rounded-full font-bold flex items-center gap-2 btn-bouncy text-sm whitespace-nowrap disabled:opacity-60 ${
+                className={`w-full sm:w-auto px-6 py-3.5 rounded-full font-bold flex items-center justify-center gap-2 btn-bouncy text-sm whitespace-nowrap disabled:opacity-60 ${
                   isOrangeBox
                     ? "bg-foreground text-background"
                     : "bg-primary text-primary-foreground glow-orange"
