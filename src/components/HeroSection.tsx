@@ -25,6 +25,13 @@ const HeroSection = () => {
       return;
     }
     setSubmitting(true);
+    const TEST_EMAIL = "maximillionho1@gmail.com";
+    const isTestEmail = parsed.data.toLowerCase() === TEST_EMAIL;
+
+    if (isTestEmail) {
+      await supabase.from("waitlist_signups").delete().eq("email", TEST_EMAIL);
+    }
+
     const { error } = await supabase
       .from("waitlist_signups")
       .insert({ email: parsed.data, source_tag: "hero" as const });

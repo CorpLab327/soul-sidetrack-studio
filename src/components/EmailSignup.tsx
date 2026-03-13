@@ -107,6 +107,14 @@ const EmailSignup = ({
     }
 
     setSubmitting(true);
+    const TEST_EMAIL = "maximillionho1@gmail.com";
+    const isTestEmail = parsed.data.toLowerCase() === TEST_EMAIL;
+
+    // For test email, delete existing entry first to allow re-submission
+    if (isTestEmail) {
+      await supabase.from("waitlist_signups").delete().eq("email", TEST_EMAIL);
+    }
+
     const { error } = await supabase
       .from("waitlist_signups")
       .insert({ email: parsed.data, source_tag: sourceTag });
