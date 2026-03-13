@@ -4,7 +4,7 @@ import { useLang } from "@/contexts/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { z } from "zod";
-import kiweeImg from "@/assets/kiwee.png";
+import kiweeImg from "@/assets/kiwee-hummingbird.png";
 import stickerAirplaneImg from "@/assets/sticker-airplane.png";
 
 const StickerAirplane = () => (
