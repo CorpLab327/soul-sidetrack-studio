@@ -96,8 +96,20 @@ const EmailSignup = ({
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [explorerNumber, setExplorerNumber] = useState<number | null>(null);
 
   const isOrangeBox = variant === "orange-box";
+
+  const fetchExplorerNumber = async () => {
+    try {
+      const { data, error } = await supabase.rpc("get_waitlist_count");
+      if (!error && data !== null) {
+        setExplorerNumber(Number(data) + 1200);
+      }
+    } catch {
+      // fallback — no number shown
+    }
+  };
 
   const handleSubmit = async () => {
     const parsed = emailSchema.safeParse(email);
@@ -141,10 +153,18 @@ const EmailSignup = ({
       console.error("Welcome email failed:", err);
     }
 
+    await fetchExplorerNumber();
     setSuccess(true);
     setEmail("");
     setSubmitting(false);
   };
+
+  const shareText = explorerNumber
+    ? `I just joined the Goofly Founding Crew. Explorer #${explorerNumber} reporting for duty! 🚀 @goofly.io`
+    : `I just joined the Goofly Founding Crew! 🚀 @goofly.io`;
+
+  const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+
 
   return (
     <div className={`relative ${isOrangeBox ? "bg-primary rounded-3xl px-5 py-8 sm:p-10 shadow-lg glow-orange" : ""}`}>
@@ -207,15 +227,62 @@ const EmailSignup = ({
                 </motion.div>
               </div>
             </motion.div>
-            <p className={`text-xl font-bold mb-2 ${isOrangeBox ? "text-primary-foreground" : "text-foreground"}`}>
-              {t("You're in the Crew! 🚀", "你已經入咗 Crew！🚀")}
-            </p>
-            <p className={`text-sm max-w-sm mx-auto leading-relaxed font-medium ${isOrangeBox ? "text-primary-foreground/85" : "text-muted-foreground"}`}>
+
+            {/* Dynamic explorer number */}
+            {explorerNumber !== null ? (
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className={`text-2xl sm:text-3xl font-bold mb-1 ${isOrangeBox ? "text-primary-foreground" : "text-foreground"}`}
+              >
+                {t(`Welcome, Explorer #${explorerNumber}! 🚀`, `歡迎，Explorer #${explorerNumber}！🚀`)}
+              </motion.p>
+            ) : (
+              <p className={`text-xl font-bold mb-2 ${isOrangeBox ? "text-primary-foreground" : "text-foreground"}`}>
+                {t("You're in the Crew! 🚀", "你已經入咗 Crew！🚀")}
+              </p>
+            )}
+
+            <p className={`text-sm max-w-sm mx-auto leading-relaxed font-medium mb-5 ${isOrangeBox ? "text-primary-foreground/85" : "text-muted-foreground"}`}>
               {t(
                 "Check your inbox! We've sent a confirmation to the coordinates you provided. Kiwee is already busy analyzing the best sidetracks for you. Stay quirky! ✨",
                 "檢查你嘅收件箱！我哋已經將確認信寄到你提供嘅座標。Kiwee 已經忙緊幫你分析最正嘅偏門路線。保持古靈精怪！✨"
               )}
             </p>
+
+            {/* Share Your Crew ID */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <motion.a
+                href={tweetUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm btn-bouncy ${
+                  isOrangeBox
+                    ? "bg-foreground text-background"
+                    : "bg-primary text-primary-foreground glow-orange"
+                }`}
+              >
+                {t("Share Your Crew ID 🐦", "分享你嘅 Crew ID 🐦")}
+              </motion.a>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => {
+                  navigator.clipboard.writeText(shareText);
+                  toast.success(t("Copied to clipboard!", "已複製！"));
+                }}
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm border-2 ${
+                  isOrangeBox
+                    ? "border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
+                    : "border-border text-foreground hover:bg-muted"
+                }`}
+              >
+                {t("Copy 📋", "複製 📋")}
+              </motion.button>
+            </div>
           </motion.div>
         ) : (
           <motion.div key="form" exit={{ opacity: 0, scale: 0.95 }}>

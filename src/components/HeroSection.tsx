@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
 import { useCms } from "@/hooks/useCms";
 import { Sparkles } from "lucide-react";
@@ -17,6 +17,19 @@ const HeroSection = () => {
   const { c } = useCms();
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [heroSuccess, setHeroSuccess] = useState(false);
+  const [explorerNumber, setExplorerNumber] = useState<number | null>(null);
+
+  const fetchExplorerNumber = async () => {
+    try {
+      const { data, error } = await supabase.rpc("get_waitlist_count");
+      if (!error && data !== null) {
+        setExplorerNumber(Number(data) + 1200);
+      }
+    } catch {
+      // fallback
+    }
+  };
 
   const handleHeroSubmit = async () => {
     const parsed = heroEmailSchema.safeParse(email);
@@ -52,10 +65,16 @@ const HeroSection = () => {
       console.error("Welcome email failed:", err);
     }
 
-    toast.success(t("You're in! Welcome to the Crew 🚀", "成功加入！歡迎加入 Crew 🚀"));
+    await fetchExplorerNumber();
+    setHeroSuccess(true);
     setEmail("");
     setSubmitting(false);
   };
+
+  const shareText = explorerNumber
+    ? `I just joined the Goofly Founding Crew. Explorer #${explorerNumber} reporting for duty! 🚀 @goofly.io`
+    : `I just joined the Goofly Founding Crew! 🚀 @goofly.io`;
+  const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 bg-gradient-to-b from-secondary/10 via-background to-background">
@@ -150,39 +169,88 @@ const HeroSection = () => {
               transition={{ delay: 0.5, duration: 0.6 }}
               className="max-w-md mx-auto lg:mx-0 relative"
             >
-              {/* Airplane sticker "flying" toward button */}
-              <motion.div
-                animate={{ x: [0, 6, 0], y: [0, -4, 0], rotate: [-5, 5, -5] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-8 -left-2 w-14 sm:w-16 pointer-events-none hidden sm:block"
-              >
-                <StickerAirplane />
-              </motion.div>
+              <AnimatePresence mode="wait">
+                {heroSuccess ? (
+                  <motion.div
+                    key="hero-success"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="text-center lg:text-left py-2"
+                  >
+                    {explorerNumber !== null ? (
+                      <p className="text-2xl sm:text-3xl font-bold text-foreground mb-1">
+                        {t(`Welcome, Explorer #${explorerNumber}! 🚀`, `歡迎，Explorer #${explorerNumber}！🚀`)}
+                      </p>
+                    ) : (
+                      <p className="text-xl font-bold text-foreground mb-1">
+                        {t("You're in the Crew! 🚀", "你已經入咗 Crew！🚀")}
+                      </p>
+                    )}
+                    <p className="text-sm text-muted-foreground mb-4">
+                      {t("Check your inbox for a welcome email from Kiwee! ✨", "檢查收件箱，Kiwee 嘅歡迎信已寄出！✨")}
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-2">
+                      <motion.a
+                        href={tweetUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-primary-foreground font-bold text-sm btn-bouncy glow-orange"
+                      >
+                        {t("Share Your Crew ID 🐦", "分享你嘅 Crew ID 🐦")}
+                      </motion.a>
+                      <motion.button
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => {
+                          navigator.clipboard.writeText(shareText);
+                          toast.success(t("Copied to clipboard!", "已複製！"));
+                        }}
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm border-2 border-border text-foreground hover:bg-muted"
+                      >
+                        {t("Copy 📋", "複製 📋")}
+                      </motion.button>
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.div key="hero-form" exit={{ opacity: 0, scale: 0.95 }}>
+                    {/* Airplane sticker "flying" toward button */}
+                    <motion.div
+                      animate={{ x: [0, 6, 0], y: [0, -4, 0], rotate: [-5, 5, -5] }}
+                      transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                      className="absolute -top-8 -left-2 w-14 sm:w-16 pointer-events-none hidden sm:block"
+                    >
+                      <StickerAirplane />
+                    </motion.div>
 
-              <div className="flex gap-3">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleHeroSubmit()}
-                  placeholder={t("your@email.com", "你嘅電郵")}
-                  className="flex-1 px-5 py-3.5 rounded-full bg-card border-2 border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 text-sm font-medium"
-                  maxLength={255}
-                  disabled={submitting}
-                />
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.9 }}
-                  onClick={handleHeroSubmit}
-                  disabled={submitting}
-                  className="px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-bold flex items-center gap-2 glow-orange btn-bouncy text-sm disabled:opacity-60"
-                >
-                  {t("Join ✨", "加入 ✨")}
-                </motion.button>
-              </div>
-              <p className="text-xs text-muted-foreground mt-3 font-medium">
-                {t("🎉 Join 100+ explorers already on the waitlist!", "🎉 已有 100+ 探索者加入等候名單！")}
-              </p>
+                    <div className="flex gap-3">
+                      <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        onKeyDown={(e) => e.key === "Enter" && handleHeroSubmit()}
+                        placeholder={t("your@email.com", "你嘅電郵")}
+                        className="flex-1 px-5 py-3.5 rounded-full bg-card border-2 border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 text-sm font-medium"
+                        maxLength={255}
+                        disabled={submitting}
+                      />
+                      <motion.button
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.9 }}
+                        onClick={handleHeroSubmit}
+                        disabled={submitting}
+                        className="px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-bold flex items-center gap-2 glow-orange btn-bouncy text-sm disabled:opacity-60"
+                      >
+                        {t("Join ✨", "加入 ✨")}
+                      </motion.button>
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-3 font-medium">
+                      {t("🎉 Join 100+ explorers already on the waitlist!", "🎉 已有 100+ 探索者加入等候名單！")}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </motion.div>
           </motion.div>
 
