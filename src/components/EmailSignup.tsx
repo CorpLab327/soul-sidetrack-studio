@@ -139,7 +139,7 @@ const EmailSignup = ({
   };
 
   return (
-    <div className={`relative ${isOrangeBox ? "bg-primary rounded-3xl p-8 sm:p-10 shadow-lg glow-orange" : ""}`}>
+    <div className={`relative ${isOrangeBox ? "bg-primary rounded-3xl px-5 py-8 sm:p-10 shadow-lg glow-orange" : ""}`}>
       {stickerLeft && (
         <motion.div
           animate={{ y: [0, -8, 0], rotate: [-5, 5, -5] }}
