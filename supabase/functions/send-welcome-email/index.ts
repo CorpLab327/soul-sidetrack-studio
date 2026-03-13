@@ -38,7 +38,7 @@ serve(async (req) => {
       body: JSON.stringify({
         from: "Goofly <info@goofly.io>",
         to: [email],
-        subject: "You're on the Goofly Crew! 🚀✨",
+        subject: "Welcome to the Crew! 🧡 Your sidetrack adventure starts here.",
         html: `
           <div style="font-family: 'Fredoka', 'Quicksand', Arial, sans-serif; max-width: 520px; margin: 0 auto; padding: 32px 24px; background: #fff;">
             <div style="text-align: center; margin-bottom: 24px;">
