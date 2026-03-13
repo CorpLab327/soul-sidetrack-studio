@@ -128,23 +128,21 @@ const EmailSignup = ({
     }
 
     // Send welcome email
-    {
-      try {
-        const { data: fnData, error: fnError } = await supabase.functions.invoke("send-welcome-email", {
-          body: { email: parsed.data },
-        });
-        if (fnError) {
-          console.error("Welcome email edge function error:", fnError);
-        } else {
-          console.log("Welcome email sent:", fnData);
-        }
-      } catch (err) {
-        console.error("Welcome email failed:", err);
+    try {
+      const { data: fnData, error: fnError } = await supabase.functions.invoke("send-welcome-email", {
+        body: { email: parsed.data },
+      });
+      if (fnError) {
+        console.error("Welcome email edge function error:", fnError);
+      } else {
+        console.log("Welcome email sent:", fnData);
       }
-
-      setSuccess(true);
-      setEmail("");
+    } catch (err) {
+      console.error("Welcome email failed:", err);
     }
+
+    setSuccess(true);
+    setEmail("");
     setSubmitting(false);
   };
 
