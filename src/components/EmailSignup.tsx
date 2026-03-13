@@ -4,7 +4,7 @@ import { useLang } from "@/contexts/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { z } from "zod";
-import kiweeImg from "@/assets/kiwee.png";
+import kiweeImg from "@/assets/kiwee-hummingbird.png";
 import stickerAirplaneImg from "@/assets/sticker-airplane.png";
 
 const StickerAirplane = () => (
@@ -191,7 +191,13 @@ const EmailSignup = ({
               className="flex justify-center mb-4"
             >
               <div className="relative">
-                <img src={kiweeImg} alt="Kiwee waving" className="w-24 h-24 object-contain" />
+                <motion.img
+                  src={kiweeImg}
+                  alt="Kiwee the Tech-Hummingbird"
+                  className="w-24 h-24 object-contain"
+                  animate={{ y: [0, -4, 0] }}
+                  transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                />
                 <motion.div
                   animate={{ rotate: [0, 20, 0, 20, 0] }}
                   transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 0.5 }}

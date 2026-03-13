@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
 import { useCms } from "@/hooks/useCms";
-import kiweeImg from "@/assets/kiwee.png";
+import kiweeImg from "@/assets/kiwee-hummingbird.png";
 
 const KiweeSection = () => {
   const { t } = useLang();
@@ -23,7 +23,23 @@ const KiweeSection = () => {
           >
             <div className="w-52 h-52 sm:w-60 sm:h-60 rounded-full bg-secondary/20 flex items-center justify-center relative">
               <div className="absolute inset-0 rounded-full bg-secondary/10 animate-pulse" />
-              <img src={kiweeImg} alt="Kiwee AI guide" className="relative w-40 sm:w-48" />
+              {/* Hovering hummingbird with wing flutter */}
+              <motion.img
+                src={kiweeImg}
+                alt="Kiwee the Tech-Hummingbird"
+                className="relative w-40 sm:w-48"
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+              />
+              {/* Digital trail glow */}
+              <motion.div
+                className="absolute inset-0 rounded-full"
+                style={{
+                  background: "radial-gradient(circle, hsl(189 72% 73% / 0.15) 0%, transparent 70%)",
+                }}
+                animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0.8, 0.5] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              />
             </div>
             <motion.div
               animate={{ rotate: [0, 20, 0, 20, 0] }}
@@ -55,11 +71,11 @@ const KiweeSection = () => {
               <p className="text-lg font-bold text-foreground">
                 {c("kiwee_quote", '"Follow me for the sidetracks—surprises guaranteed! 😏"', '"跟我行偏門，包你有驚喜！😏"')}
               </p>
-              <p className="text-xs font-bold text-secondary mt-3">— Kiwee ❤️</p>
+              <p className="text-xs font-bold text-secondary mt-3">— Kiwee the Tech-Hummingbird ❤️</p>
             </div>
 
             <p className="text-muted-foreground leading-relaxed">
-              {c("kiwee_desc", "Kiwee is your cheeky travel buddy who gets your vibe and curates every sidetrack adventure just for you. Think of it as a friend who always knows the coolest spots. 😎", "Kiwee 係你嘅搞鬼旅伴，佢完全 Get 到你嘅 Vibe，為你度身訂造每一個偏門冒險。就好似一個永遠知道最型地方嘅朋友。😎")}
+              {c("kiwee_desc", "Kiwee is your cheeky tech-hummingbird who gets your vibe and curates every sidetrack adventure just for you. Think of it as a friend who always knows the coolest spots — and zips there at lightspeed. ⚡", "Kiwee 係你嘅搞鬼科技蜂鳥，佢完全 Get 到你嘅 Vibe，為你度身訂造每一個偏門冒險。就好似一個永遠知道最型地方嘅朋友 — 仲以光速飛到。⚡")}
             </p>
           </motion.div>
         </div>

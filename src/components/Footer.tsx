@@ -5,6 +5,7 @@ import { useLang } from "@/contexts/LanguageContext";
 import { useCms } from "@/hooks/useCms";
 import EmailSignup, { StickerLuggage, StickerPriorityBoarding } from "@/components/EmailSignup";
 import gooflyLogo from "@/assets/goofly-logo.jpeg";
+import kiweeSticker from "@/assets/kiwee-hummingbird-sticker.png";
 
 const Footer = () => {
   const { t } = useLang();
@@ -104,8 +105,19 @@ const Footer = () => {
             )}
           </AnimatePresence>
 
+          {/* Kiwee Verified Explorer sticker */}
+          <div className="flex justify-center mt-6 mb-2">
+            <motion.img
+              src={kiweeSticker}
+              alt="Kiwee the Tech-Hummingbird — Verified Explorer"
+              className="w-16 sm:w-20 drop-shadow-md"
+              animate={{ y: [0, -4, 0] }}
+              transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </div>
+
           {/* Tagline */}
-          <p className="text-center text-xs text-secondary-foreground/60 font-semibold mt-6">
+          <p className="text-center text-xs text-secondary-foreground/60 font-semibold mt-2">
             {t("Travel is Therapy. Find your sidetrack. 🌍", "旅行係治療。搵到你嘅偏門路線。🌍")}
           </p>
         </div>
