@@ -145,6 +145,17 @@ const AppExperienceSection = () => {
       </motion.div>
 
       <div className="container relative z-10">
+        {/* Kiwee hummingbird zip animation on scroll */}
+        <motion.img
+          src={kiweeHummingbird}
+          alt="Kiwee zipping"
+          className="absolute -top-8 right-[5%] w-16 sm:w-24 pointer-events-none z-20"
+          initial={{ opacity: 0, x: 120 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ type: "spring", stiffness: 60, damping: 12, duration: 1.2 }}
+        />
+
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
