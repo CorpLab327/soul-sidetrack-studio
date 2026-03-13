@@ -7,7 +7,7 @@ const EarlyAccessSection = () => {
   const { c } = useCms();
 
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section id="early-access" className="py-24 relative overflow-hidden">
       <div className="absolute top-10 right-[10%] w-64 h-64 bg-primary/8 rounded-full blur-3xl" />
       <div className="absolute bottom-10 left-[5%] w-80 h-80 bg-secondary/6 rounded-full blur-3xl" />
 

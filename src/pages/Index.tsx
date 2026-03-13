@@ -12,12 +12,14 @@ import AutoVlogSection from "@/components/AutoVlogSection";
 import KiweeSection from "@/components/KiweeSection";
 import CrewSection from "@/components/CrewSection";
 import Footer from "@/components/Footer";
+import FloatingKiwee from "@/components/FloatingKiwee";
 
 const Index = () => {
   return (
     <LanguageProvider>
       <div className="min-h-screen bg-background">
         <Navbar />
+        <FloatingKiwee />
         <HeroSection />
         <EarlyAccessSection />
         <VibeCheckSection />

@@ -8,7 +8,7 @@ const KiweeSection = () => {
   const { c } = useCms();
 
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section id="kiwee-section" className="py-24 relative overflow-hidden">
       <div className="absolute top-10 left-[15%] w-56 h-56 bg-secondary/10 rounded-full blur-3xl" />
 
       <div className="container">

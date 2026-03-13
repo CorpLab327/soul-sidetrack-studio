@@ -70,7 +70,7 @@ const HowWeRollSection = () => {
   const { lang } = useLang();
 
   return (
-    <section className="py-20 md:py-28 px-4 bg-muted/40 relative overflow-hidden">
+    <section id="how-we-roll" className="py-20 md:py-28 px-4 bg-muted/40 relative overflow-hidden">
       {/* Background blobs */}
       <div className="absolute top-10 left-10 w-64 h-64 rounded-full bg-secondary/15 blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-72 h-72 rounded-full bg-primary/10 blur-3xl pointer-events-none" />

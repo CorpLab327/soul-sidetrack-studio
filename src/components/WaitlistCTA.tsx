@@ -6,7 +6,7 @@ const WaitlistCTA = () => {
   const { t } = useLang();
 
   return (
-    <section className="py-16 relative overflow-hidden">
+    <section id="waitlist-cta" className="py-16 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-secondary/5 to-transparent" />
 
       <div className="container relative z-10">

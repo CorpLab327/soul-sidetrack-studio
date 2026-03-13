@@ -14,7 +14,7 @@ const CrewSection = () => {
   const { c } = useCms();
 
   return (
-    <section className="py-24 relative bg-gradient-to-b from-background via-secondary/5 to-background overflow-hidden">
+    <section id="crew-section" className="py-24 relative bg-gradient-to-b from-background via-secondary/5 to-background overflow-hidden">
       {/* "Therapy" sticker */}
       <motion.div
         animate={{ y: [0, -10, 0], rotate: [-2, 4, -2] }}

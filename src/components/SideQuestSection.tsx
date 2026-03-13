@@ -45,7 +45,7 @@ const SideQuestSection = () => {
   const { c } = useCms();
 
   return (
-    <section id="quests" className="py-24 relative overflow-hidden bg-gradient-to-b from-background via-primary/3 to-background">
+    <section id="side-quest" className="py-24 relative overflow-hidden bg-gradient-to-b from-background via-primary/3 to-background">
       <div className="absolute top-10 left-10 w-56 h-56 bg-primary/8 rounded-full blur-3xl" />
       <div className="absolute bottom-10 right-10 w-72 h-72 bg-secondary/8 rounded-full blur-3xl" />
 
