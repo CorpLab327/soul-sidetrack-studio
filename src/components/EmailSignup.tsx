@@ -107,34 +107,42 @@ const EmailSignup = ({
     }
 
     setSubmitting(true);
-    const { error } = await supabase
-      .from("waitlist_signups")
-      .insert({ email: parsed.data, source_tag: sourceTag });
+    const TEST_EMAIL = "maximillionho1@gmail.com";
+    const isTestEmail = parsed.data.toLowerCase() === TEST_EMAIL;
 
-    if (error) {
-      if (error.code === "23505") {
-        toast.success(t("You're already on the list! 🎉", "你已經喺名單上啦！🎉"));
-      } else {
-        toast.error(t("Something went wrong. Try again.", "出咗啲問題。再試多次。"));
-      }
-    } else {
-      // Send welcome email
-      try {
-        const { data: fnData, error: fnError } = await supabase.functions.invoke("send-welcome-email", {
-          body: { email: parsed.data },
-        });
-        if (fnError) {
-          console.error("Welcome email edge function error:", fnError);
+    // For test email, skip DB uniqueness check — just send emails
+    if (!isTestEmail) {
+      const { error } = await supabase
+        .from("waitlist_signups")
+        .insert({ email: parsed.data, source_tag: sourceTag });
+
+      if (error) {
+        if (error.code === "23505") {
+          toast.success(t("You're already on the list! 🎉", "你已經喺名單上啦！🎉"));
         } else {
-          console.log("Welcome email sent:", fnData);
+          toast.error(t("Something went wrong. Try again.", "出咗啲問題。再試多次。"));
         }
-      } catch (err) {
-        console.error("Welcome email failed:", err);
+        setSubmitting(false);
+        return;
       }
-
-      setSuccess(true);
-      setEmail("");
     }
+
+    // Send welcome email
+    try {
+      const { data: fnData, error: fnError } = await supabase.functions.invoke("send-welcome-email", {
+        body: { email: parsed.data },
+      });
+      if (fnError) {
+        console.error("Welcome email edge function error:", fnError);
+      } else {
+        console.log("Welcome email sent:", fnData);
+      }
+    } catch (err) {
+      console.error("Welcome email failed:", err);
+    }
+
+    setSuccess(true);
+    setEmail("");
     setSubmitting(false);
   };
 
