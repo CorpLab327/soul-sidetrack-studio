@@ -15,7 +15,6 @@ type KiweeTarget = {
 };
 
 const SECTION_IDS = [
-  // Add id attributes to sections you want Kiwee to zip near
   "early-access",
   "vibe-check",
   "thought-bubble",
