@@ -110,23 +110,25 @@ const EmailSignup = ({
     const TEST_EMAIL = "maximillionho1@gmail.com";
     const isTestEmail = parsed.data.toLowerCase() === TEST_EMAIL;
 
-    // For test email, delete existing entry first to allow re-submission
-    if (isTestEmail) {
-      await supabase.from("waitlist_signups").delete().eq("email", TEST_EMAIL);
+    // For test email, skip DB uniqueness check — just send emails
+    if (!isTestEmail) {
+      const { error } = await supabase
+        .from("waitlist_signups")
+        .insert({ email: parsed.data, source_tag: sourceTag });
+
+      if (error) {
+        if (error.code === "23505") {
+          toast.success(t("You're already on the list! 🎉", "你已經喺名單上啦！🎉"));
+        } else {
+          toast.error(t("Something went wrong. Try again.", "出咗啲問題。再試多次。"));
+        }
+        setSubmitting(false);
+        return;
+      }
     }
 
-    const { error } = await supabase
-      .from("waitlist_signups")
-      .insert({ email: parsed.data, source_tag: sourceTag });
-
-    if (error) {
-      if (error.code === "23505") {
-        toast.success(t("You're already on the list! 🎉", "你已經喺名單上啦！🎉"));
-      } else {
-        toast.error(t("Something went wrong. Try again.", "出咗啲問題。再試多次。"));
-      }
-    } else {
-      // Send welcome email
+    // Send welcome email
+    {
       try {
         const { data: fnData, error: fnError } = await supabase.functions.invoke("send-welcome-email", {
           body: { email: parsed.data },
