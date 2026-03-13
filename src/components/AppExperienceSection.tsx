@@ -6,6 +6,7 @@ import screenSoulmap from "@/assets/screen-soulmap.png";
 import screenChallenge from "@/assets/screen-challenge.png";
 import screenMemory from "@/assets/screen-memory.png";
 import stickerAirplaneImg from "@/assets/sticker-airplane.png";
+import kiweeHummingbird from "@/assets/kiwee-hummingbird.png";
 
 const steps = [
   {
