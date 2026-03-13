@@ -28,23 +28,32 @@ const HeroSection = () => {
     const TEST_EMAIL = "maximillionho1@gmail.com";
     const isTestEmail = parsed.data.toLowerCase() === TEST_EMAIL;
 
-    if (isTestEmail) {
-      await supabase.from("waitlist_signups").delete().eq("email", TEST_EMAIL);
+    if (!isTestEmail) {
+      const { error } = await supabase
+        .from("waitlist_signups")
+        .insert({ email: parsed.data, source_tag: "hero" as const });
+      if (error) {
+        if (error.code === "23505") {
+          toast.success(t("You're already on the list! 🎉", "你已經喺名單上啦！🎉"));
+        } else {
+          toast.error(t("Something went wrong. Try again.", "出咗啲問題。再試多次。"));
+        }
+        setSubmitting(false);
+        return;
+      }
     }
 
-    const { error } = await supabase
-      .from("waitlist_signups")
-      .insert({ email: parsed.data, source_tag: "hero" as const });
-    if (error) {
-      if (error.code === "23505") {
-        toast.success(t("You're already on the list! 🎉", "你已經喺名單上啦！🎉"));
-      } else {
-        toast.error(t("Something went wrong. Try again.", "出咗啲問題。再試多次。"));
-      }
-    } else {
-      toast.success(t("You're in! Welcome to the Crew 🚀", "成功加入！歡迎加入 Crew 🚀"));
-      setEmail("");
+    // Send welcome email for all submissions (including test)
+    try {
+      await supabase.functions.invoke("send-welcome-email", {
+        body: { email: parsed.data },
+      });
+    } catch (err) {
+      console.error("Welcome email failed:", err);
     }
+
+    toast.success(t("You're in! Welcome to the Crew 🚀", "成功加入！歡迎加入 Crew 🚀"));
+    setEmail("");
     setSubmitting(false);
   };
 
