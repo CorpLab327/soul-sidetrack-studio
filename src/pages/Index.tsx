@@ -11,6 +11,7 @@ import SideQuestSection from "@/components/SideQuestSection";
 import AutoVlogSection from "@/components/AutoVlogSection";
 import KiweeSection from "@/components/KiweeSection";
 import CrewSection from "@/components/CrewSection";
+import SidetrackOfTheWeek from "@/components/SidetrackOfTheWeek";
 import Footer from "@/components/Footer";
 import FloatingKiwee from "@/components/FloatingKiwee";
 
@@ -31,6 +32,7 @@ const Index = () => {
         <AutoVlogSection />
         <KiweeSection />
         <CrewSection />
+        <SidetrackOfTheWeek />
         <Footer />
       </div>
     </LanguageProvider>
