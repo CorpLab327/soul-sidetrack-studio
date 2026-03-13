@@ -96,8 +96,20 @@ const EmailSignup = ({
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [explorerNumber, setExplorerNumber] = useState<number | null>(null);
 
   const isOrangeBox = variant === "orange-box";
+
+  const fetchExplorerNumber = async () => {
+    try {
+      const { data, error } = await supabase.rpc("get_waitlist_count");
+      if (!error && data !== null) {
+        setExplorerNumber(Number(data) + 1200);
+      }
+    } catch {
+      // fallback — no number shown
+    }
+  };
 
   const handleSubmit = async () => {
     const parsed = emailSchema.safeParse(email);
@@ -141,10 +153,18 @@ const EmailSignup = ({
       console.error("Welcome email failed:", err);
     }
 
+    await fetchExplorerNumber();
     setSuccess(true);
     setEmail("");
     setSubmitting(false);
   };
+
+  const shareText = explorerNumber
+    ? `I just joined the Goofly Founding Crew. Explorer #${explorerNumber} reporting for duty! 🚀 @goofly.io`
+    : `I just joined the Goofly Founding Crew! 🚀 @goofly.io`;
+
+  const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+
 
   return (
     <div className={`relative ${isOrangeBox ? "bg-primary rounded-3xl px-5 py-8 sm:p-10 shadow-lg glow-orange" : ""}`}>
