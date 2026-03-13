@@ -34,6 +34,7 @@ const Index = () => {
         <KiweeSection />
         <CrewSection />
         <SidetrackOfTheWeek />
+        <VisionSection />
         <Footer />
       </div>
     </LanguageProvider>
