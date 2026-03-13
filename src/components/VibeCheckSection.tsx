@@ -16,7 +16,7 @@ const VibeCheckSection = () => {
   const { c } = useCms();
 
   return (
-    <section id="vibe" className="py-24 relative overflow-hidden">
+    <section id="vibe-check" className="py-24 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-64 h-64 bg-secondary/8 rounded-full blur-3xl" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
 

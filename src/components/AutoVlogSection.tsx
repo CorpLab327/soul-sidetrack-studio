@@ -9,7 +9,7 @@ const AutoVlogSection = () => {
   const { c } = useCms();
 
   return (
-    <section id="vlogs" className="py-24 relative overflow-hidden">
+    <section id="auto-vlog" className="py-24 relative overflow-hidden">
       {/* Decorative */}
       <div className="absolute top-20 right-0 w-80 h-80 bg-secondary/8 rounded-full blur-3xl" />
 

@@ -10,7 +10,7 @@ const ThoughtBubbleSection = () => {
   const { c } = useCms();
 
   return (
-    <section className="py-20 sm:py-28 relative overflow-hidden bg-gradient-to-b from-background to-card">
+    <section id="thought-bubble" className="py-20 sm:py-28 relative overflow-hidden bg-gradient-to-b from-background to-card">
       {/* Therapy Band-aid sticker near "Travel is Therapy" */}
       <motion.div
         animate={{ y: [0, -8, 0], rotate: [-10, 5, -10] }}
