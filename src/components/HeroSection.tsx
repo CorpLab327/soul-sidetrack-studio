@@ -17,6 +17,19 @@ const HeroSection = () => {
   const { c } = useCms();
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [heroSuccess, setHeroSuccess] = useState(false);
+  const [explorerNumber, setExplorerNumber] = useState<number | null>(null);
+
+  const fetchExplorerNumber = async () => {
+    try {
+      const { data, error } = await supabase.rpc("get_waitlist_count");
+      if (!error && data !== null) {
+        setExplorerNumber(Number(data) + 1200);
+      }
+    } catch {
+      // fallback
+    }
+  };
 
   const handleHeroSubmit = async () => {
     const parsed = heroEmailSchema.safeParse(email);
@@ -52,10 +65,16 @@ const HeroSection = () => {
       console.error("Welcome email failed:", err);
     }
 
-    toast.success(t("You're in! Welcome to the Crew 🚀", "成功加入！歡迎加入 Crew 🚀"));
+    await fetchExplorerNumber();
+    setHeroSuccess(true);
     setEmail("");
     setSubmitting(false);
   };
+
+  const shareText = explorerNumber
+    ? `I just joined the Goofly Founding Crew. Explorer #${explorerNumber} reporting for duty! 🚀 @goofly.io`
+    : `I just joined the Goofly Founding Crew! 🚀 @goofly.io`;
+  const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 bg-gradient-to-b from-secondary/10 via-background to-background">
