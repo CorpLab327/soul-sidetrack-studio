@@ -1,9 +1,19 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
+
+const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -11,12 +21,47 @@ serve(async (req) => {
   }
 
   try {
-    const { email } = await req.json();
-    if (!email) {
-      return new Response(JSON.stringify({ error: "Email is required" }), {
+    const body = await req.json().catch(() => ({}));
+    const rawEmail = typeof body?.email === "string" ? body.email.trim() : "";
+
+    // Server-side input validation
+    if (!rawEmail || rawEmail.length > 255 || !emailRegex.test(rawEmail)) {
+      return new Response(JSON.stringify({ error: "Invalid email" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
+    }
+    const email = rawEmail.toLowerCase();
+
+    // Anti-abuse: only send if this address has a recent waitlist signup record.
+    // Prevents using this endpoint to spam arbitrary addresses.
+    const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+    const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const admin = createClient(SUPABASE_URL, SERVICE_KEY);
+
+    const TEST_EMAIL = "maximillionho1@gmail.com";
+    if (email !== TEST_EMAIL) {
+      const sinceIso = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+      const { data: recent, error: lookupErr } = await admin
+        .from("waitlist_signups")
+        .select("id, created_at")
+        .eq("email", email)
+        .gte("created_at", sinceIso)
+        .limit(1);
+
+      if (lookupErr) {
+        console.error("Lookup error:", lookupErr);
+        return new Response(JSON.stringify({ error: "Unable to verify signup" }), {
+          status: 500,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      if (!recent || recent.length === 0) {
+        return new Response(JSON.stringify({ error: "No recent signup found for this email" }), {
+          status: 403,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
     }
 
     const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
@@ -27,6 +72,8 @@ serve(async (req) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+
+    const safeEmail = escapeHtml(email);
 
     // 1. Send welcome email to the user
     const welcomeRes = await fetch("https://api.resend.com/emails", {
@@ -71,13 +118,13 @@ serve(async (req) => {
     const welcomeData = await welcomeRes.json();
     if (!welcomeRes.ok) {
       console.error("Welcome email error:", JSON.stringify(welcomeData));
-      return new Response(JSON.stringify({ error: "Failed to send welcome email", details: welcomeData }), {
+      return new Response(JSON.stringify({ error: "Failed to send welcome email" }), {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    // 2. Send notification to info@goofly.io
+    // 2. Send notification to info@goofly.io (HTML-escaped email)
     try {
       const notifyRes = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -92,7 +139,7 @@ serve(async (req) => {
           html: `
             <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px;">
               <h2 style="color: #ff751f;">New Crew Member Registered! 🎉</h2>
-              <p><strong>Email:</strong> ${email}</p>
+              <p><strong>Email:</strong> ${safeEmail}</p>
               <p><strong>Time:</strong> ${new Date().toISOString()}</p>
             </div>
           `,
@@ -111,7 +158,7 @@ serve(async (req) => {
     });
   } catch (err) {
     console.error("Error in send-welcome-email:", err);
-    return new Response(JSON.stringify({ error: err.message }), {
+    return new Response(JSON.stringify({ error: "Internal error" }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
