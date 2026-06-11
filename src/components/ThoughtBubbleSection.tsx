@@ -49,7 +49,7 @@ const ThoughtBubbleSection = () => {
               )}
               className="w-full drop-shadow-lg"
             />
-          </motion.div>
+          </div>
           <div className="text-center md:text-left">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug">
               {c("bubble_q_title_1", "Why does your vacation leave you ", "去完旅行仲")}
