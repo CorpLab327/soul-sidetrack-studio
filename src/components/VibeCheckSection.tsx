@@ -21,20 +21,12 @@ const VibeCheckSection = () => {
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
 
       {/* Travel stickers */}
-      <motion.div
-        animate={{ y: [0, -12, 0], rotate: [0, -8, 0] }}
-        transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-20 right-[6%] text-3xl hidden lg:block"
-      >
+      <div className="absolute top-20 right-[6%] text-3xl hidden lg:block">
         🧭
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, -10, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute bottom-24 left-[8%] text-3xl hidden lg:block"
-      >
+      </div>
+      <div className="absolute bottom-24 left-[8%] text-3xl hidden lg:block">
         🌏
-      </motion.div>
+      </div>
 
       <div className="container relative z-10">
         <motion.div

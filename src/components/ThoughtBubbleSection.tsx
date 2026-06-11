@@ -12,13 +12,11 @@ const ThoughtBubbleSection = () => {
   return (
     <section id="thought-bubble" className="py-20 sm:py-28 relative overflow-hidden bg-gradient-to-b from-background to-card">
       {/* Therapy Band-aid sticker near "Travel is Therapy" */}
-      <motion.div
-        animate={{ y: [0, -8, 0], rotate: [-10, 5, -10] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+      <div
         className="absolute top-16 right-[6%] w-20 sm:w-28 pointer-events-none hidden lg:block"
       >
         <StickerTherapyBandaid />
-      </motion.div>
+      </div>
       <div className="container max-w-5xl mx-auto space-y-20 sm:space-y-28">
         {/* Section label */}
         <motion.div
@@ -40,9 +38,7 @@ const ThoughtBubbleSection = () => {
           transition={{ duration: 0.7, type: "spring", stiffness: 60 }}
           className="flex flex-col md:flex-row items-center gap-8 md:gap-14"
         >
-          <motion.div
-            animate={{ rotate: [-2, 2, -2] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          <div
             className="flex-shrink-0 w-56 sm:w-72 md:w-80"
           >
             <img
@@ -53,7 +49,7 @@ const ThoughtBubbleSection = () => {
               )}
               className="w-full drop-shadow-lg"
             />
-          </motion.div>
+          </div>
           <div className="text-center md:text-left">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug">
               {c("bubble_q_title_1", "Why does your vacation leave you ", "去完旅行仲")}
@@ -86,9 +82,7 @@ const ThoughtBubbleSection = () => {
               {c("bubble_a_desc", "What if your trip actually recharged you? That's what Goofly does.", "如果旅行真係可以充電呢？呢個就係 Goofly 嘅意義。")}
             </p>
           </div>
-          <motion.div
-            animate={{ rotate: [2, -2, 2] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          <div
             className="flex-shrink-0 w-56 sm:w-72 md:w-80"
           >
             <img
@@ -99,7 +93,7 @@ const ThoughtBubbleSection = () => {
               )}
               className="w-full drop-shadow-lg"
             />
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>
