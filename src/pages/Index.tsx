@@ -14,7 +14,6 @@ import CrewSection from "@/components/CrewSection";
 import SidetrackOfTheWeek from "@/components/SidetrackOfTheWeek";
 import VisionSection from "@/components/VisionSection";
 import Footer from "@/components/Footer";
-import FloatingKiwee from "@/components/FloatingKiwee";
 
 const Index = () => {
   return (
