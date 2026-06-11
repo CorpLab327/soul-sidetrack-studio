@@ -20,7 +20,6 @@ const Index = () => {
     <LanguageProvider>
       <div className="min-h-screen bg-background">
         <Navbar />
-        <FloatingKiwee />
         <HeroSection />
         <EarlyAccessSection />
         <VibeCheckSection />
