@@ -12,13 +12,11 @@ const ThoughtBubbleSection = () => {
   return (
     <section id="thought-bubble" className="py-20 sm:py-28 relative overflow-hidden bg-gradient-to-b from-background to-card">
       {/* Therapy Band-aid sticker near "Travel is Therapy" */}
-      <motion.div
-        animate={{ y: [0, -8, 0], rotate: [-10, 5, -10] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+      <div
         className="absolute top-16 right-[6%] w-20 sm:w-28 pointer-events-none hidden lg:block"
       >
         <StickerTherapyBandaid />
-      </motion.div>
+      </div>
       <div className="container max-w-5xl mx-auto space-y-20 sm:space-y-28">
         {/* Section label */}
         <motion.div
