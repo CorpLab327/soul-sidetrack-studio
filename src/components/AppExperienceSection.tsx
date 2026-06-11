@@ -121,40 +121,7 @@ const AppExperienceSection = () => {
       <div className="absolute bottom-[5%] left-[15%] w-[450px] h-[380px] bg-secondary/10 rounded-[45%_55%_60%_40%/55%_45%_40%_60%] blur-[70px]" />
       <div className="absolute bottom-[15%] right-[10%] w-[300px] h-[280px] bg-primary/5 rounded-[60%_40%_45%_55%/40%_60%_55%_45%] blur-[50px]" />
 
-      {/* Floating stickers — airplane near step 1, mission stamp near step 4 */}
-      <motion.div
-        animate={{ y: [0, -10, 0], rotate: [-8, 5, -8] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[22%] left-[2%] lg:left-[8%] w-20 sm:w-28 pointer-events-none hidden sm:block z-20"
-      >
-        <StickerAirplane />
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, -8, 0], rotate: [5, -5, 5] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-        className="absolute top-[18%] right-[2%] lg:right-[6%] w-18 sm:w-24 pointer-events-none hidden sm:block z-20"
-      >
-        <StickerMissionAccomplished />
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, -6, 0], rotate: [0, 8, 0] }}
-        transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute bottom-[12%] left-[4%] w-14 sm:w-20 pointer-events-none hidden lg:block z-20"
-      >
-        <StickerCompass />
-      </motion.div>
-
       <div className="container relative z-10">
-        {/* Kiwee hummingbird zip animation on scroll */}
-        <motion.img
-          src={kiweeHummingbird}
-          alt="Kiwee zipping"
-          className="absolute -top-8 right-[5%] w-16 sm:w-24 pointer-events-none z-20"
-          initial={{ opacity: 0, x: 120 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ type: "spring", stiffness: 60, damping: 12, duration: 1.2 }}
-        />
 
         {/* Header */}
         <motion.div

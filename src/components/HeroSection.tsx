@@ -217,7 +217,7 @@ const HeroSection = () => {
             </motion.div>
           </motion.div>
 
-          {/* Right: Floating Phone Mockup */}
+          {/* Right: Travel hero image */}
           <motion.div
             initial={{ opacity: 0, x: 60 }}
             animate={{ opacity: 1, x: 0 }}
@@ -225,26 +225,16 @@ const HeroSection = () => {
             className="hidden lg:block flex-shrink-0 relative"
           >
             <div className="absolute -inset-8 blur-[80px] rounded-full bg-gradient-to-br from-primary/15 to-secondary/20" />
-            <motion.div
-              animate={{ y: [0, -15, 0], rotate: [0, 1.5, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              className="relative"
-              style={{ transform: "perspective(800px) rotateY(-5deg) rotateX(2deg)" }}
-            >
-              <div className="absolute -inset-1.5 rounded-[2.5rem] bg-gradient-to-br from-primary/40 to-secondary/40 blur-sm" />
+            <div className="relative">
+              <div className="absolute -inset-1.5 rounded-[2rem] bg-gradient-to-br from-primary/30 to-secondary/30 blur-sm" />
               <img
-                src={screenSoulmap}
-                alt={t("Goofly app preview", "Goofly 應用預覽")}
-                className="relative w-64 rounded-[2rem] border-3 border-primary/25 shadow-2xl"
+                src={travelHero}
+                alt={t("Sunset coastal sidetrack", "日落海岸秘境")}
+                width={1280}
+                height={1280}
+                className="relative w-[420px] h-[420px] object-cover rounded-[2rem] border-2 border-primary/20 shadow-2xl"
               />
-              <motion.div
-                animate={{ rotate: [0, 15, 0], scale: [1, 1.1, 1] }}
-                transition={{ duration: 3, repeat: Infinity }}
-                className="absolute -top-4 -right-4 text-3xl"
-              >
-                🔥
-              </motion.div>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>

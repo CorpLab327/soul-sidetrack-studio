@@ -28,9 +28,6 @@ const KiweeSection = () => {
                 className="relative w-40 sm:w-48"
               />
             </div>
-            <div className="absolute -top-2 -right-2 text-3xl">
-              👋
-            </div>
           </motion.div>
 
           {/* Content */}

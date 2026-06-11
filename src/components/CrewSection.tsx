@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
 import { useCms } from "@/hooks/useCms";
-import stickerTherapy from "@/assets/sticker-therapy.png";
 
 const stats = [
   { valueEn: "100+", valueZh: "100+", labelEn: "Founding Crew", labelZh: "創始成員", emoji: "🚀" },
@@ -15,30 +14,6 @@ const CrewSection = () => {
 
   return (
     <section id="crew-section" className="py-24 relative bg-gradient-to-b from-background via-secondary/5 to-background overflow-hidden">
-      {/* "Therapy" sticker */}
-      <motion.div
-        animate={{ y: [0, -10, 0], rotate: [-2, 4, -2] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-12 right-[5%] hidden lg:block"
-      >
-        <img src={stickerTherapy} alt="" className="w-48 drop-shadow-lg" />
-      </motion.div>
-
-      {/* Travel stickers */}
-      <motion.div
-        animate={{ y: [0, -8, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-        className="absolute bottom-16 left-[6%] text-3xl hidden lg:block"
-      >
-        ✈️
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, -12, 0], rotate: [0, 10, 0] }}
-        transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute top-32 left-[4%] text-3xl hidden lg:block"
-      >
-        🧳
-      </motion.div>
 
       <div className="container">
         <motion.div

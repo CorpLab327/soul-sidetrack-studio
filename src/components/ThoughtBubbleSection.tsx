@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
 import { useCms } from "@/hooks/useCms";
-import { StickerTherapyBandaid } from "@/components/EmailSignup";
 import bubbleExhausted from "@/assets/bubble-exhausted.png";
 import bubbleTherapy from "@/assets/bubble-therapy.png";
 
@@ -11,12 +10,6 @@ const ThoughtBubbleSection = () => {
 
   return (
     <section id="thought-bubble" className="py-20 sm:py-28 relative overflow-hidden bg-gradient-to-b from-background to-card">
-      {/* Therapy Band-aid sticker near "Travel is Therapy" */}
-      <div
-        className="absolute top-16 right-[6%] w-20 sm:w-28 pointer-events-none hidden lg:block"
-      >
-        <StickerTherapyBandaid />
-      </div>
       <div className="container max-w-5xl mx-auto space-y-20 sm:space-y-28">
         {/* Section label */}
         <motion.div

@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
 import { useCms } from "@/hooks/useCms";
 import { Zap, Camera, Music } from "lucide-react";
-import screenChallenge from "@/assets/screen-challenge.png";
+import travelFlatlay from "@/assets/travel-flatlay.jpg";
 
 const missions = [
   {
@@ -127,7 +127,7 @@ const SideQuestSection = () => {
             </motion.div>
           </div>
 
-          {/* Phone mockup */}
+          {/* Travel photo */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -135,26 +135,18 @@ const SideQuestSection = () => {
             transition={{ type: "spring", delay: 0.2 }}
             className="flex justify-center"
           >
-            <motion.div
-              animate={{ y: [0, -12, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="relative"
-            >
+            <div className="relative">
               <div className="absolute -inset-6 blur-[60px] rounded-full bg-gradient-to-br from-primary/15 to-secondary/15" />
-              <div className="absolute -inset-1.5 rounded-[2.5rem] bg-gradient-to-br from-primary/30 to-secondary/30 blur-sm" />
+              <div className="absolute -inset-1.5 rounded-[2rem] bg-gradient-to-br from-primary/25 to-secondary/25 blur-sm" />
               <img
-                src={screenChallenge}
-                alt={t("Sidetrack challenge map", "偏門挑戰地圖")}
-                className="relative w-56 sm:w-64 rounded-[2rem] border-2 border-primary/20 shadow-2xl"
+                src={travelFlatlay}
+                alt={t("Travel essentials flatlay", "旅行裝備平鋪")}
+                width={1280}
+                height={1280}
+                loading="lazy"
+                className="relative w-[360px] h-[360px] object-cover rounded-[2rem] border-2 border-primary/20 shadow-2xl"
               />
-              <motion.div
-                animate={{ rotate: [0, 10, 0], y: [0, -5, 0] }}
-                transition={{ duration: 3, repeat: Infinity }}
-                className="absolute -top-3 -right-3 text-2xl"
-              >
-                📍
-              </motion.div>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>
