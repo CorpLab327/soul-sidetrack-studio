@@ -82,9 +82,7 @@ const ThoughtBubbleSection = () => {
               {c("bubble_a_desc", "What if your trip actually recharged you? That's what Goofly does.", "如果旅行真係可以充電呢？呢個就係 Goofly 嘅意義。")}
             </p>
           </div>
-          <motion.div
-            animate={{ rotate: [2, -2, 2] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          <div
             className="flex-shrink-0 w-56 sm:w-72 md:w-80"
           >
             <img
@@ -95,7 +93,7 @@ const ThoughtBubbleSection = () => {
               )}
               className="w-full drop-shadow-lg"
             />
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>
