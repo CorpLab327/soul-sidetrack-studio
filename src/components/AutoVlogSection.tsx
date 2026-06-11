@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
 import { useCms } from "@/hooks/useCms";
 import { Film, Music, Camera, Sparkles } from "lucide-react";
-import phoneMockup from "@/assets/phone-mockup.png";
+import travelAlley from "@/assets/travel-alley.jpg";
 
 const AutoVlogSection = () => {
   const { t } = useLang();
@@ -13,32 +13,9 @@ const AutoVlogSection = () => {
       {/* Decorative */}
       <div className="absolute top-20 right-0 w-80 h-80 bg-secondary/8 rounded-full blur-3xl" />
 
-      {/* Floating music notes */}
-      <motion.div
-        animate={{ y: [0, -20, 0], x: [0, 10, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-32 left-[8%] text-3xl hidden lg:block"
-      >
-        🎶
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, -15, 0], rotate: [0, 15, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute bottom-32 right-[12%] text-3xl hidden lg:block"
-      >
-        📹
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, -10, 0] }}
-        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-        className="absolute top-48 right-[25%] text-2xl hidden lg:block"
-      >
-        🎬
-      </motion.div>
-
       <div className="container relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
-          {/* Phone Mockup */}
+          {/* Travel photo */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -46,30 +23,26 @@ const AutoVlogSection = () => {
             transition={{ type: "spring", stiffness: 60 }}
             className="flex justify-center order-2 lg:order-1"
           >
-            <motion.div
-              animate={{ y: [0, -12, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              className="relative"
-            >
+            <div className="relative">
               <div className="absolute -inset-6 blur-[60px] rounded-full bg-gradient-to-br from-secondary/15 to-primary/10" />
-              <div className="absolute -inset-1.5 rounded-[2.5rem] bg-gradient-to-br from-secondary/30 to-primary/20 blur-sm" />
+              <div className="absolute -inset-1.5 rounded-[2rem] bg-gradient-to-br from-secondary/25 to-primary/20 blur-sm" />
               <img
-                src={phoneMockup}
-                alt={t("Auto vlog editor preview", "自動 Vlog 編輯器預覽")}
-                className="relative w-60 sm:w-72 drop-shadow-2xl"
+                src={travelAlley}
+                alt={t("Hidden neon alley vibes", "隱藏霓虹小巷")}
+                width={1280}
+                height={1280}
+                loading="lazy"
+                className="relative w-[360px] h-[460px] object-cover rounded-[2rem] border-2 border-secondary/25 shadow-2xl"
               />
               {/* Play button overlay */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <motion.div
-                  whileHover={{ scale: 1.15 }}
-                  whileTap={{ scale: 0.9 }}
-                  className="w-16 h-16 rounded-full bg-primary/90 flex items-center justify-center shadow-lg cursor-pointer glow-orange"
-                >
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div className="w-16 h-16 rounded-full bg-primary/90 flex items-center justify-center shadow-lg glow-orange">
                   <div className="w-0 h-0 border-t-[10px] border-t-transparent border-l-[16px] border-l-primary-foreground border-b-[10px] border-b-transparent ml-1" />
-                </motion.div>
+                </div>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
+
 
           {/* Text Side */}
           <motion.div

@@ -11,21 +11,6 @@ const EarlyAccessSection = () => {
       <div className="absolute top-10 right-[10%] w-64 h-64 bg-primary/8 rounded-full blur-3xl" />
       <div className="absolute bottom-10 left-[5%] w-80 h-80 bg-secondary/6 rounded-full blur-3xl" />
 
-      {/* Floating travel emojis */}
-      <motion.div
-        animate={{ y: [0, -10, 0], rotate: [0, 12, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-16 left-[5%] text-3xl hidden lg:block"
-      >
-        🛫
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, -8, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-        className="absolute bottom-20 right-[8%] text-3xl hidden lg:block"
-      >
-        🏝️
-      </motion.div>
 
       <div className="container relative z-10">
         <motion.div

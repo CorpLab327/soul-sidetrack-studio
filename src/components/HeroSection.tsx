@@ -6,9 +6,7 @@ import { Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { z } from "zod";
-import { StickerAirplane } from "@/components/EmailSignup";
-import screenSoulmap from "@/assets/screen-soulmap.png";
-import stickerExhausted from "@/assets/sticker-exhausted.png";
+import travelHero from "@/assets/travel-hero.jpg";
 
 const heroEmailSchema = z.string().trim().email().max(255);
 
@@ -86,52 +84,6 @@ const HeroSection = () => {
       {/* Decorative blobs */}
       <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
       <div className="absolute bottom-20 right-10 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
-
-      {/* Floating travel stickers */}
-      <motion.div
-        animate={{ y: [0, -15, 0], rotate: [0, 10, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-32 right-[15%] text-4xl hidden lg:block"
-      >
-        ✈️
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, -10, 0], rotate: [0, -8, 0] }}
-        transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-        className="absolute top-48 left-[10%] text-4xl hidden lg:block"
-      >
-        🧳
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, -12, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute bottom-40 left-[20%] text-4xl hidden lg:block"
-      >
-        🌴
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, -8, 0], rotate: [0, -5, 0] }}
-        transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
-        className="absolute bottom-52 right-[8%] text-3xl hidden lg:block"
-      >
-        🗺️
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, -10, 0], rotate: [0, 6, 0] }}
-        transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-        className="absolute top-60 right-[35%] text-3xl hidden lg:block"
-      >
-        🎒
-      </motion.div>
-
-      {/* "Exhausted" sticker - top left area */}
-      <motion.div
-        animate={{ y: [0, -8, 0], rotate: [-3, 3, -3] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-28 left-[3%] hidden xl:block"
-      >
-        <img src={stickerExhausted} alt="" className="w-44 opacity-80 drop-shadow-lg" />
-      </motion.div>
 
       <div className="container relative z-10 py-20">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
@@ -233,14 +185,7 @@ const HeroSection = () => {
                   </motion.div>
                 ) : (
                   <motion.div key="hero-form" exit={{ opacity: 0, scale: 0.95 }}>
-                    {/* Airplane sticker "flying" toward button */}
-                    <motion.div
-                      animate={{ x: [0, 6, 0], y: [0, -4, 0], rotate: [-5, 5, -5] }}
-                      transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                      className="absolute -top-8 -left-2 w-14 sm:w-16 pointer-events-none hidden sm:block"
-                    >
-                      <StickerAirplane />
-                    </motion.div>
+
 
                     <div className="flex gap-3">
                       <input
@@ -272,7 +217,7 @@ const HeroSection = () => {
             </motion.div>
           </motion.div>
 
-          {/* Right: Floating Phone Mockup */}
+          {/* Right: Travel hero image */}
           <motion.div
             initial={{ opacity: 0, x: 60 }}
             animate={{ opacity: 1, x: 0 }}
@@ -280,26 +225,16 @@ const HeroSection = () => {
             className="hidden lg:block flex-shrink-0 relative"
           >
             <div className="absolute -inset-8 blur-[80px] rounded-full bg-gradient-to-br from-primary/15 to-secondary/20" />
-            <motion.div
-              animate={{ y: [0, -15, 0], rotate: [0, 1.5, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              className="relative"
-              style={{ transform: "perspective(800px) rotateY(-5deg) rotateX(2deg)" }}
-            >
-              <div className="absolute -inset-1.5 rounded-[2.5rem] bg-gradient-to-br from-primary/40 to-secondary/40 blur-sm" />
+            <div className="relative">
+              <div className="absolute -inset-1.5 rounded-[2rem] bg-gradient-to-br from-primary/30 to-secondary/30 blur-sm" />
               <img
-                src={screenSoulmap}
-                alt={t("Goofly app preview", "Goofly 應用預覽")}
-                className="relative w-64 rounded-[2rem] border-3 border-primary/25 shadow-2xl"
+                src={travelHero}
+                alt={t("Sunset coastal sidetrack", "日落海岸秘境")}
+                width={1280}
+                height={1280}
+                className="relative w-[420px] h-[420px] object-cover rounded-[2rem] border-2 border-primary/20 shadow-2xl"
               />
-              <motion.div
-                animate={{ rotate: [0, 15, 0], scale: [1, 1.1, 1] }}
-                transition={{ duration: 3, repeat: Infinity }}
-                className="absolute -top-4 -right-4 text-3xl"
-              >
-                🔥
-              </motion.div>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>

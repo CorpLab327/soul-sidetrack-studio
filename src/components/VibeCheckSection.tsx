@@ -20,14 +20,6 @@ const VibeCheckSection = () => {
       <div className="absolute top-0 right-0 w-64 h-64 bg-secondary/8 rounded-full blur-3xl" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
 
-      {/* Travel stickers */}
-      <div className="absolute top-20 right-[6%] text-3xl hidden lg:block">
-        🧭
-      </div>
-      <div className="absolute bottom-24 left-[8%] text-3xl hidden lg:block">
-        🌏
-      </div>
-
       <div className="container relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
