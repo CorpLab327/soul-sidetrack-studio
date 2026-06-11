@@ -22,32 +22,15 @@ const KiweeSection = () => {
             className="relative flex-shrink-0"
           >
             <div className="w-52 h-52 sm:w-60 sm:h-60 rounded-full bg-secondary/20 flex items-center justify-center relative">
-              <div className="absolute inset-0 rounded-full bg-secondary/10 animate-pulse" />
-              {/* Hovering hummingbird with wing flutter */}
-              <motion.img
+              <img
                 src={kiweeImg}
                 alt="Kiwee the Tech-Hummingbird"
                 className="relative w-40 sm:w-48"
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              />
-              {/* Digital trail glow */}
-              <motion.div
-                className="absolute inset-0 rounded-full"
-                style={{
-                  background: "radial-gradient(circle, hsl(189 72% 73% / 0.15) 0%, transparent 70%)",
-                }}
-                animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0.8, 0.5] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               />
             </div>
-            <motion.div
-              animate={{ rotate: [0, 20, 0, 20, 0] }}
-              transition={{ duration: 2, repeat: Infinity, repeatDelay: 1 }}
-              className="absolute -top-2 -right-2 text-3xl"
-            >
+            <div className="absolute -top-2 -right-2 text-3xl">
               👋
-            </motion.div>
+            </div>
           </motion.div>
 
           {/* Content */}
