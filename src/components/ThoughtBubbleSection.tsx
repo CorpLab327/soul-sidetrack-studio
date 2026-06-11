@@ -38,9 +38,7 @@ const ThoughtBubbleSection = () => {
           transition={{ duration: 0.7, type: "spring", stiffness: 60 }}
           className="flex flex-col md:flex-row items-center gap-8 md:gap-14"
         >
-          <motion.div
-            animate={{ rotate: [-2, 2, -2] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          <div
             className="flex-shrink-0 w-56 sm:w-72 md:w-80"
           >
             <img
