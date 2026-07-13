@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import EarlyAccessSection from "@/components/EarlyAccessSection";
 import VibeCheckSection from "@/components/VibeCheckSection";
+import BeyondAlgorithmSection from "@/components/BeyondAlgorithmSection";
 import ThoughtBubbleSection from "@/components/ThoughtBubbleSection";
 import WaitlistCTA from "@/components/WaitlistCTA";
 import AppExperienceSection from "@/components/AppExperienceSection";
