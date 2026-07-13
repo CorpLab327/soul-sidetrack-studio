@@ -24,6 +24,7 @@ const Index = () => {
         <HeroSection />
         <EarlyAccessSection />
         <VibeCheckSection />
+        <BeyondAlgorithmSection />
         <ThoughtBubbleSection />
         <WaitlistCTA />
         <AppExperienceSection />
