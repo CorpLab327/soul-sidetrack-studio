@@ -118,6 +118,13 @@ const HeroSection = () => {
             <p className="text-lg sm:text-xl text-muted-foreground mb-4 max-w-xl mx-auto lg:mx-0">
               {c("hero_subtitle", "The only app that actually gets your aesthetic. 🗺️", "唯一一個真正 Get 到你美學嘅 App。🗺️")}
             </p>
+            <p className="text-sm sm:text-base text-zinc-500 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0 tracking-tight">
+              {c(
+                "hero_moat",
+                "Because a cold productivity algorithm can't cure your burnout. Goofly runs on our own embedded psychological LLM—designed to understand human sensibility, not just scrape search data.",
+                "冰冷嘅生產力演算法醫唔到你嘅 burnout。Goofly 搭載我哋自家嵌入式心理 LLM——為理解人類感性而生，唔係淨係爬搜尋數據。"
+              )}
+            </p>
 
             {/* Minimalist Email CTA with airplane sticker */}
             <motion.div
