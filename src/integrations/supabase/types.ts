@@ -14,6 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
+      quiz_events: {
+        Row: {
+          created_at: string
+          event: string
+          id: string
+          language: string | null
+          result_type: string | null
+        }
+        Insert: {
+          created_at?: string
+          event: string
+          id?: string
+          language?: string | null
+          result_type?: string | null
+        }
+        Update: {
+          created_at?: string
+          event?: string
+          id?: string
+          language?: string | null
+          result_type?: string | null
+        }
+        Relationships: []
+      }
+      quiz_results: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          language: string
+          match_type: string | null
+          opted_in: boolean
+          result_type: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          language?: string
+          match_type?: string | null
+          opted_in?: boolean
+          result_type: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          language?: string
+          match_type?: string | null
+          opted_in?: boolean
+          result_type?: string
+        }
+        Relationships: []
+      }
       site_content: {
         Row: {
           content_key: string
