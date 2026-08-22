@@ -97,25 +97,25 @@ const WhereToTravelQuiz = () => {
           >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/20 text-secondary-foreground text-sm font-bold">
               <Compass className="w-4 h-4 text-primary" />
-              {t("Free 1-minute quiz", "免費 1 分鐘測驗")}
+              {t("Free 1-minute quiz", "免費 1 分鐘快測")}
             </div>
             <h1 className="text-4xl font-bold font-display leading-tight">
-              {t("Where should I travel?", "我應該去邊度旅行？")}
+              {t("Where should I travel?", "今次旅行，去邊度好？")}
             </h1>
             <p className="text-muted-foreground text-lg leading-relaxed">
               {t(
                 "Answer 5 quick questions about your travel vibe and we'll match you with a hidden-gem destination — no crowds, no clichés, just places that speak to your soul.",
-                "答 5 條快問快答，講吓你嘅旅行 vibe，我哋就幫你配對一個隱世目的地——冇人潮、冇公式，淨係啱你 feel 嘅地方。"
+                "答 5 條快問快答，話我哋知你嘅旅行 vibe，即刻幫你配對一個隱世目的地——冇人潮、冇遊客公式，淨係啱你 feel 嘅地方。"
               )}
             </p>
             <button
               onClick={start}
               className="w-full py-4 rounded-full bg-primary text-primary-foreground font-bold text-lg shadow-lg hover:shadow-xl active:scale-95 transition-all"
             >
-              {t("Find my destination →", "搵我嘅目的地 →")}
+              {t("Find my destination →", "幫我搵目的地 →")}
             </button>
             <p className="text-sm text-muted-foreground">
-              {t("Want to go deeper?", "想更了解自己？")}{" "}
+              {t("Want to go deeper?", "想再深入了解自己？")}{" "}
               <Link to="/quiz" className="text-primary font-semibold underline">
                 {t("Take the 16-type travel personality test", "玩埋 16 型旅行人格測試")}
               </Link>
@@ -165,7 +165,7 @@ const WhereToTravelQuiz = () => {
           >
             <div className="text-center">
               <p className="text-sm font-bold text-primary uppercase tracking-wide flex items-center justify-center gap-1.5">
-                <Sparkles className="w-4 h-4" /> {t("Your sidetrack match", "你嘅偏門路線")}
+                <Sparkles className="w-4 h-4" /> {t("Your sidetrack match", "你嘅命定偏門路線")}
               </p>
             </div>
             <div className="rounded-3xl border-2 border-secondary bg-card/60 backdrop-blur-md p-8 text-center space-y-4 shadow-xl">
@@ -178,13 +178,16 @@ const WhereToTravelQuiz = () => {
                   <MapPin className="w-4 h-4" /> {lang === "zh" ? result.countryZh : result.country}
                 </p>
               </div>
-              <div className="flex flex-wrap justify-center gap-2">
+              <div className="flex flex-wrap justify-center items-center gap-2">
+                <span className="text-xs font-bold text-muted-foreground uppercase tracking-wide">
+                  {t("Matched for:", "為你配對：")}
+                </span>
                 {topVibes.map((vibe) => (
                   <span
                     key={vibe}
                     className="px-3 py-1 rounded-full bg-secondary/20 text-sm font-bold"
                   >
-                    {t("Matched for:", "為你配對：")} {vibe}
+                    {vibe}
                   </span>
                 ))}
               </div>
@@ -202,7 +205,7 @@ const WhereToTravelQuiz = () => {
             <p className="text-center text-sm text-muted-foreground">
               {t(
                 "Goofly finds places like this based on your mood — launching Summer 2026.",
-                "Goofly 會按你嘅心情搵到呢類隱世地方——2026 年夏天見。"
+                "Goofly 會按你當下嘅心情，幫你搵到呢類隱世地方——2026 年夏天見。"
               )}
             </p>
             <button
