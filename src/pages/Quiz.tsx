@@ -423,6 +423,16 @@ const Quiz = () => {
                     </form>
                   )}
                 </div>
+
+                {/* Download — always available regardless of email status */}
+                <button
+                  onClick={download}
+                  disabled={downloading}
+                  className="w-full py-3 rounded-full border-2 border-border text-muted-foreground font-bold flex items-center justify-center gap-2 hover:bg-muted transition-colors disabled:opacity-50"
+                >
+                  {downloading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+                  {t("下載我嘅報告 (PDF)", "Download my report (PDF)")}
+                </button>
               </motion.div>
             </motion.div>
           )}
