@@ -448,9 +448,19 @@ const Quiz = () => {
                   </button>
                 </div>
 
-                {/* Email capture */}
+                {/* Report email status */}
                 <div className="bg-card rounded-2xl border-2 border-primary/20 p-6 mt-4">
-                  {emailState === "done" ? (
+                  {emailState === "sending" ? (
+                    <div className="text-center space-y-3">
+                      <Loader2 className="w-7 h-7 text-primary animate-spin mx-auto" />
+                      <p className="font-display font-bold text-lg text-foreground">
+                        {t("正在整緊你嘅報告…", "Preparing your report…")}
+                      </p>
+                      <p className="text-sm text-muted-foreground">
+                        {t("好快就會寄去你嘅信箱", "It'll land in your inbox in a moment.")}
+                      </p>
+                    </div>
+                  ) : emailState === "done" ? (
                     <div className="text-center space-y-4">
                       <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
                         <Check className="w-7 h-7 text-primary" />
@@ -468,45 +478,14 @@ const Quiz = () => {
                       </button>
                     </div>
                   ) : (
-                    <form onSubmit={submitEmail} className="space-y-4">
-                      <div className="text-center">
-                        <h3 className="font-display font-bold text-xl text-foreground">
-                          {t("想要完整報告？", "Want the full report?")}
-                        </h3>
-                        <p className="text-sm text-muted-foreground mt-1">
-                          {t(
-                            "輸入電郵，我哋會寄一份詳細嘅旅遊人格報告畀你",
-                            "Enter your email and we'll send you a detailed travel personality report."
-                          )}
-                        </p>
-                      </div>
-                      <input
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder={t("你嘅電郵", "Your email")}
-                        required
-                        maxLength={255}
-                        className="w-full px-4 py-3.5 rounded-xl border-2 border-border bg-background text-foreground focus:border-primary focus:outline-none transition-colors"
-                      />
-                      <label className="flex items-start gap-2.5 text-sm text-muted-foreground cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={optedIn}
-                          onChange={(e) => setOptedIn(e.target.checked)}
-                          className="mt-0.5 w-4 h-4 accent-primary"
-                        />
-                        {t("我願意收到 GooFly 嘅最新消息", "I'd like to receive GooFly updates")}
-                      </label>
-                      <button
-                        type="submit"
-                        disabled={emailState === "sending"}
-                        className="w-full py-3.5 rounded-full bg-primary text-primary-foreground font-display font-bold btn-bouncy glow-orange flex items-center justify-center gap-2 disabled:opacity-50"
-                      >
-                        {emailState === "sending" && <Loader2 className="w-4 h-4 animate-spin" />}
-                        {t("寄畀我", "Send it to me")}
-                      </button>
-                    </form>
+                    <div className="text-center space-y-2">
+                      <p className="font-display font-bold text-lg text-foreground">
+                        {t("報告寄唔出 😢", "Couldn't send the report 😢")}
+                      </p>
+                      <p className="text-sm text-muted-foreground">
+                        {t("冇問題 — 你可以直接喺下面下載", "No worries — you can download it directly below.")}
+                      </p>
+                    </div>
                   )}
                 </div>
 
