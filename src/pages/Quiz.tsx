@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import {
   QUESTIONS,
   TYPES,
+  TYPE_IMAGES,
   BEST_MATCH_REASON,
   EASY_MATCH_REASON,
   computeType,
@@ -296,6 +297,14 @@ const Quiz = () => {
                 transition={{ type: "spring", stiffness: 200, damping: 18, delay: 0.1 }}
                 className="text-center mb-8"
               >
+                <motion.img
+                  src={TYPE_IMAGES[resultType]}
+                  alt={`Kiwee as ${lang === "zh" ? result.zh_name : result.en_name}`}
+                  initial={{ scale: 0, rotate: -8 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 15, delay: 0.05 }}
+                  className="w-40 h-40 object-contain mx-auto mb-4 drop-shadow-xl"
+                />
                 <p className="text-sm font-bold text-muted-foreground tracking-widest uppercase mb-2">
                   {t("你嘅旅遊人格係", "Your travel personality is")}
                 </p>
