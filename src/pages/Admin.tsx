@@ -200,6 +200,32 @@ const AdminDashboard = () => {
     enabled: isAdmin,
   });
 
+  const { data: quizEvents, isLoading: quizEventsLoading } = useQuery({
+    queryKey: ["quiz-events"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("quiz_events")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data;
+    },
+    enabled: isAdmin,
+  });
+
+  const { data: quizResults, isLoading: quizResultsLoading } = useQuery({
+    queryKey: ["quiz-results"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("quiz_results")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data;
+    },
+    enabled: isAdmin,
+  });
+
   const sourceTagLabels: Record<string, string> = {
     hero: "🏠 Hero",
     early_access: "🚀 Early Access",
