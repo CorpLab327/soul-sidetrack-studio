@@ -165,7 +165,7 @@ const WhereToTravelQuiz = () => {
           >
             <div className="text-center">
               <p className="text-sm font-bold text-primary uppercase tracking-wide flex items-center justify-center gap-1.5">
-                <Sparkles className="w-4 h-4" /> {t("Your sidetrack match", "你嘅偏門路線")}
+                <Sparkles className="w-4 h-4" /> {t("Your sidetrack match", "你嘅命定偏門路線")}
               </p>
             </div>
             <div className="rounded-3xl border-2 border-secondary bg-card/60 backdrop-blur-md p-8 text-center space-y-4 shadow-xl">
@@ -178,13 +178,16 @@ const WhereToTravelQuiz = () => {
                   <MapPin className="w-4 h-4" /> {lang === "zh" ? result.countryZh : result.country}
                 </p>
               </div>
-              <div className="flex flex-wrap justify-center gap-2">
+              <div className="flex flex-wrap justify-center items-center gap-2">
+                <span className="text-xs font-bold text-muted-foreground uppercase tracking-wide">
+                  {t("Matched for:", "為你配對：")}
+                </span>
                 {topVibes.map((vibe) => (
                   <span
                     key={vibe}
                     className="px-3 py-1 rounded-full bg-secondary/20 text-sm font-bold"
                   >
-                    {t("Matched for:", "為你配對：")} {vibe}
+                    {vibe}
                   </span>
                 ))}
               </div>
@@ -202,7 +205,7 @@ const WhereToTravelQuiz = () => {
             <p className="text-center text-sm text-muted-foreground">
               {t(
                 "Goofly finds places like this based on your mood — launching Summer 2026.",
-                "Goofly 會按你嘅心情搵到呢類隱世地方——2026 年夏天見。"
+                "Goofly 會按你當下嘅心情，幫你搵到呢類隱世地方——2026 年夏天見。"
               )}
             </p>
             <button
