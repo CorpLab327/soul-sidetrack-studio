@@ -47,10 +47,10 @@ export const QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 5, dimension: "EI", weight: 1,
-    zh: "玩足成日之後，最理想嘅夜晚係？",
-    en: "After a full day of sightseeing, the perfect evening is…",
-    a: { letter: "E", zh: "同新識朋友去掃街、行夜市", en: "Hit the night market with new friends" },
-    b: { letter: "I", zh: "搵間靜靜哋嘅Cafe寫低今日", en: "A quiet café to journal and unwind" },
+    zh: "玩足成日，你會想點樣收尾？",
+    en: "After a full day out, how do you want to wind it down?",
+    a: { letter: "E", zh: "繼續熱鬧 — 約埋旅伴去掃街、行夜市，感受下夜晚氣氛", en: "Keep the buzz going — hit the streets or night market with your crew" },
+    b: { letter: "I", zh: "回復平靜 — 搵個靜靜哋嘅地方，慢慢消化今日", en: "Wind it down — find a quiet corner to process the day" },
   },
   {
     id: 6, dimension: "SN", weight: 1,
