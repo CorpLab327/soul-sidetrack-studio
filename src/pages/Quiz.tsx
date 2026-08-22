@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, AtSign, Check, Download, Instagram, Loader2, RotateCcw } from "lucide-react";
+import { ArrowLeft, Check, Download, Instagram, Loader2, RotateCcw } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import {
@@ -100,34 +100,6 @@ const Quiz = () => {
     setEmail("");
     setEmailState("idle");
     setScreen("landing");
-  };
-
-  const shareToThreads = async () => {
-    if (!resultType || !result) return;
-    const url = `${window.location.origin}/quiz`;
-    const text = t(
-      `我嘅旅遊人格係 ${resultType}「${result.zh_name}」，最佳旅伴係 ${result.match}！你係邊一型旅人？快啲嚟測吓：${url}`,
-      `My travel personality is ${resultType} "${result.en_name}" — my ideal travel buddy is ${result.match}! What kind of traveller are you? Take the test: ${url}`
-    );
-    // Mobile: native share sheet — Threads app appears there directly
-    if (navigator.share) {
-      try {
-        await navigator.share({ text });
-      } catch {
-        /* user cancelled */
-      }
-      return;
-    }
-    // Desktop: copy text as a safety net, then open the Threads composer
-    try {
-      await navigator.clipboard.writeText(text);
-      toast.success(
-        t("內容已複製！如未有跳轉，去 Threads 貼上就得", "Text copied! If nothing opens, just paste it into Threads")
-      );
-    } catch {
-      /* clipboard unavailable */
-    }
-    window.open(`https://www.threads.com/intent/post?text=${encodeURIComponent(text)}`, "_blank");
   };
 
   const submitEmail = async (e: React.FormEvent) => {
@@ -381,15 +353,17 @@ const Quiz = () => {
                   </div>
                 </div>
 
-                {/* Share to Threads + retake */}
+                {/* Instagram follow + retake */}
                 <div className="flex gap-3">
-                  <button
-                    onClick={shareToThreads}
+                  <a
+                    href="https://www.instagram.com/goofly.io"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex-1 py-3.5 rounded-full bg-foreground text-background font-display font-bold btn-bouncy glow-orange flex items-center justify-center gap-2"
                   >
-                    <AtSign className="w-4 h-4" />
-                    {t("分享到 Threads", "Share to Threads")}
-                  </button>
+                    <Instagram className="w-4 h-4" />
+                    {t("Follow @goofly.io", "Follow @goofly.io")}
+                  </a>
                   <button
                     onClick={retake}
                     className="py-3.5 px-5 rounded-full border-2 border-border font-display font-bold text-foreground hover:bg-muted transition-colors flex items-center gap-2"
@@ -397,28 +371,6 @@ const Quiz = () => {
                     <RotateCcw className="w-4 h-4" />
                     {t("再玩一次", "Retake")}
                   </button>
-                </div>
-
-                {/* Instagram follow */}
-                <div className="bg-card rounded-2xl border border-border p-5 text-center space-y-3">
-                  <p className="font-display font-bold text-foreground">
-                    {t("鍾意你嘅結果？", "Love your result?")}
-                  </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {t(
-                      "Follow 我哋 Instagram，睇更多 sidetrack 靈感同最新消息！",
-                      "Follow us on Instagram for more sidetrack inspiration and updates!"
-                    )}
-                  </p>
-                  <a
-                    href="https://www.instagram.com/goofly.io"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-display font-bold btn-bouncy"
-                  >
-                    <Instagram className="w-4 h-4" />
-                    @goofly.io
-                  </a>
                 </div>
 
                 {/* Email capture */}
