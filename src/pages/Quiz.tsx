@@ -177,7 +177,9 @@ const Quiz = () => {
                 <ArrowLeft className="w-5 h-5 text-muted-foreground" />
               </button>
             )}
-            <img src={gooflyLogo} alt="Goofly" className="h-8 rounded-lg" />
+            <Link to="/" aria-label="Go back to home">
+              <img src={gooflyLogo} alt="Goofly" className="h-8 rounded-lg" />
+            </Link>
           </div>
           <button
             onClick={() => setLang((l) => (l === "zh" ? "en" : "zh"))}
