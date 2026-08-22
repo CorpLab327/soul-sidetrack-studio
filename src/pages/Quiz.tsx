@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, AtSign, Check, Download, Instagram, Loader2, RotateCcw } from "lucide-react";
+import { ArrowLeft, Check, Download, Instagram, Loader2, RotateCcw } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import {
@@ -100,34 +100,6 @@ const Quiz = () => {
     setEmail("");
     setEmailState("idle");
     setScreen("landing");
-  };
-
-  const shareToThreads = async () => {
-    if (!resultType || !result) return;
-    const url = `${window.location.origin}/quiz`;
-    const text = t(
-      `我嘅旅遊人格係 ${resultType}「${result.zh_name}」，最佳旅伴係 ${result.match}！你係邊一型旅人？快啲嚟測吓：${url}`,
-      `My travel personality is ${resultType} "${result.en_name}" — my ideal travel buddy is ${result.match}! What kind of traveller are you? Take the test: ${url}`
-    );
-    // Mobile: native share sheet — Threads app appears there directly
-    if (navigator.share) {
-      try {
-        await navigator.share({ text });
-      } catch {
-        /* user cancelled */
-      }
-      return;
-    }
-    // Desktop: copy text as a safety net, then open the Threads composer
-    try {
-      await navigator.clipboard.writeText(text);
-      toast.success(
-        t("內容已複製！如未有跳轉，去 Threads 貼上就得", "Text copied! If nothing opens, just paste it into Threads")
-      );
-    } catch {
-      /* clipboard unavailable */
-    }
-    window.open(`https://www.threads.com/intent/post?text=${encodeURIComponent(text)}`, "_blank");
   };
 
   const submitEmail = async (e: React.FormEvent) => {
