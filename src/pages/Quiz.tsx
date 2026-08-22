@@ -342,29 +342,43 @@ const Quiz = () => {
                 </div>
 
                 {/* Best match */}
-                <div className="bg-secondary/30 rounded-2xl border-2 border-secondary p-5">
-                  <p className="text-xs font-bold text-muted-foreground tracking-widest uppercase mb-2">
-                    {t("最佳旅伴", "Your ideal travel buddy")}
-                  </p>
-                  <p className="text-xl font-display font-bold text-foreground mb-1">
-                    {result.match} · {lang === "zh" ? TYPES[result.match].zh_name : TYPES[result.match].en_name}
-                  </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {lang === "zh" ? BEST_MATCH_REASON.zh : BEST_MATCH_REASON.en}
-                  </p>
+                <div className="bg-secondary/30 rounded-2xl border-2 border-secondary p-5 flex items-center gap-4">
+                  <img
+                    src={TYPE_IMAGES[result.match]}
+                    alt={lang === "zh" ? TYPES[result.match].zh_name : TYPES[result.match].en_name}
+                    className="w-16 h-16 object-contain shrink-0"
+                  />
+                  <div>
+                    <p className="text-xs font-bold text-muted-foreground tracking-widest uppercase mb-1">
+                      {t("最佳旅伴", "Your ideal travel buddy")}
+                    </p>
+                    <p className="text-xl font-display font-bold text-foreground mb-1">
+                      {result.match} · {lang === "zh" ? TYPES[result.match].zh_name : TYPES[result.match].en_name}
+                    </p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {lang === "zh" ? BEST_MATCH_REASON.zh : BEST_MATCH_REASON.en}
+                    </p>
+                  </div>
                 </div>
 
                 {/* Easy match */}
-                <div className="bg-card rounded-2xl border border-border p-5">
-                  <p className="text-xs font-bold text-muted-foreground tracking-widest uppercase mb-2">
-                    {t("合拍旅伴", "Easy-going match")}
-                  </p>
-                  <p className="text-lg font-display font-bold text-foreground mb-1">
-                    {result.easy} · {lang === "zh" ? TYPES[result.easy].zh_name : TYPES[result.easy].en_name}
-                  </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {lang === "zh" ? EASY_MATCH_REASON.zh : EASY_MATCH_REASON.en}
-                  </p>
+                <div className="bg-card rounded-2xl border border-border p-5 flex items-center gap-4">
+                  <img
+                    src={TYPE_IMAGES[result.easy]}
+                    alt={lang === "zh" ? TYPES[result.easy].zh_name : TYPES[result.easy].en_name}
+                    className="w-14 h-14 object-contain shrink-0"
+                  />
+                  <div>
+                    <p className="text-xs font-bold text-muted-foreground tracking-widest uppercase mb-1">
+                      {t("合拍旅伴", "Easy-going match")}
+                    </p>
+                    <p className="text-lg font-display font-bold text-foreground mb-1">
+                      {result.easy} · {lang === "zh" ? TYPES[result.easy].zh_name : TYPES[result.easy].en_name}
+                    </p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {lang === "zh" ? EASY_MATCH_REASON.zh : EASY_MATCH_REASON.en}
+                    </p>
+                  </div>
                 </div>
 
                 {/* Share to Threads + retake */}
