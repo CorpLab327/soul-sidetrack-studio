@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
@@ -20,6 +21,15 @@ const Index = () => {
   return (
     <LanguageProvider>
       <div className="min-h-screen bg-background">
+        <Helmet>
+          <title>Goofly | Travel is Therapy. Find Your Sidetrack.</title>
+          <meta name="description" content="Goofly matches destinations to your mood with an embedded psychological model and Kiwee, your digital travel companion. Join the Summer 2026 Beta." />
+          <link rel="canonical" href="https://goofly.io/" />
+          <meta property="og:title" content="Goofly | Travel is Therapy. Find Your Sidetrack." />
+          <meta property="og:description" content="Goofly matches destinations to your mood with an embedded psychological model and Kiwee, your digital travel companion. Join the Summer 2026 Beta." />
+          <meta property="og:url" content="https://goofly.io/" />
+          <meta property="og:image" content="https://goofly.io/og-image.png" />
+        </Helmet>
         <Navbar />
         <HeroSection />
         <EarlyAccessSection />

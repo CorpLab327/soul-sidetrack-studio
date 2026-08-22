@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
 import { useSiteContent, useUpdateSiteContent, type SiteContent } from "@/hooks/useSiteContent";
@@ -37,6 +38,11 @@ const AdminLogin = ({ onLogin }: { onLogin: (email: string, password: string) =>
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-card p-4">
+      <Helmet>
+        <title>Goofly Admin</title>
+        <meta name="description" content="Goofly internal admin dashboard." />
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -291,6 +297,11 @@ const AdminDashboard = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Goofly Admin</title>
+        <meta name="description" content="Goofly internal admin dashboard." />
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
       {/* Top bar */}
       <div className="sticky top-0 z-50 bg-card/80 backdrop-blur-md border-b border-border px-4 py-3">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
