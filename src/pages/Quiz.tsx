@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, Check, Copy, Download, Loader2, RotateCcw } from "lucide-react";
+import { ArrowLeft, AtSign, Check, Download, Instagram, Loader2, RotateCcw } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import {
@@ -101,18 +101,18 @@ const Quiz = () => {
     setScreen("landing");
   };
 
-  const share = async () => {
+  const shareToThreads = () => {
+    if (!resultType || !result) return;
     const url = `${window.location.origin}/quiz`;
     const text = t(
-      `我嘅旅遊人格係 ${resultType}！你係邊一型旅人？`,
-      `My travel personality is ${resultType}! What kind of traveller are you?`
+      `我嘅旅遊人格係 ${resultType}「${result.zh_name}」，最佳旅伴係 ${result.match}！你係邊一型旅人？快啲嚟測吓：${url}`,
+      `My travel personality is ${resultType} "${result.en_name}" — my ideal travel buddy is ${result.match}! What kind of traveller are you? Take the test: ${url}`
     );
-    try {
-      await navigator.clipboard.writeText(`${text} ${url}`);
-      toast.success(t("連結已複製！", "Link copied!"));
-    } catch {
-      toast.error(t("複製失敗，請手動複製網址", "Copy failed — please copy the URL manually"));
-    }
+    window.open(
+      `https://www.threads.net/intent/post?text=${encodeURIComponent(text)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
   const submitEmail = async (e: React.FormEvent) => {
@@ -344,14 +344,14 @@ const Quiz = () => {
                   </p>
                 </div>
 
-                {/* Share + retake */}
+                {/* Share to Threads + retake */}
                 <div className="flex gap-3">
                   <button
-                    onClick={share}
-                    className="flex-1 py-3.5 rounded-full bg-primary text-primary-foreground font-display font-bold btn-bouncy flex items-center justify-center gap-2"
+                    onClick={shareToThreads}
+                    className="flex-1 py-3.5 rounded-full bg-foreground text-background font-display font-bold btn-bouncy glow-orange flex items-center justify-center gap-2"
                   >
-                    <Copy className="w-4 h-4" />
-                    {t("分享結果", "Share result")}
+                    <AtSign className="w-4 h-4" />
+                    {t("分享到 Threads", "Share to Threads")}
                   </button>
                   <button
                     onClick={retake}
@@ -360,6 +360,28 @@ const Quiz = () => {
                     <RotateCcw className="w-4 h-4" />
                     {t("再玩一次", "Retake")}
                   </button>
+                </div>
+
+                {/* Instagram follow */}
+                <div className="bg-card rounded-2xl border border-border p-5 text-center space-y-3">
+                  <p className="font-display font-bold text-foreground">
+                    {t("鍾意你嘅結果？", "Love your result?")}
+                  </p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t(
+                      "Follow 我哋 Instagram，睇更多 sidetrack 靈感同最新消息！",
+                      "Follow us on Instagram for more sidetrack inspiration and updates!"
+                    )}
+                  </p>
+                  <a
+                    href="https://www.instagram.com/goofly.io"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-display font-bold btn-bouncy"
+                  >
+                    <Instagram className="w-4 h-4" />
+                    @goofly.io
+                  </a>
                 </div>
 
                 {/* Email capture */}
