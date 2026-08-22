@@ -32,9 +32,9 @@ export const DESTINATION_QUESTIONS: DestinationQuestion[] = [
         tags: ["retro", "quiet"],
       },
       {
-        label: "Follow whatever smells delicious",
-        labelZh: "跟住香味走，邊度香就去邊度",
-        tags: ["food", "night"],
+        label: "Hunt down the breakfast spot the locals queue for",
+        labelZh: "搵間街坊排晒隊嘅早餐店，歎個地道朝食",
+        tags: ["food", "city"],
       },
       {
         label: "Hike straight to the highest viewpoint",
