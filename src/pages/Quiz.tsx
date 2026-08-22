@@ -17,7 +17,7 @@ import {
 import { downloadQuizPdf, generateQuizPdfBlob, blobToBase64 } from "@/lib/quizPdf";
 import gooflyLogo from "@/assets/goofly-logo.jpeg";
 
-type Screen = "landing" | "quiz" | "result";
+type Screen = "landing" | "email" | "quiz" | "result";
 
 const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -40,6 +40,7 @@ const Quiz = () => {
   const [email, setEmail] = useState("");
   const [optedIn, setOptedIn] = useState(true);
   const [emailState, setEmailState] = useState<"idle" | "sending" | "done">("idle");
+  const [emailError, setEmailError] = useState(false);
   const [downloading, setDownloading] = useState(false);
 
   const t = (zh: string, en: string) => (lang === "zh" ? zh : en);
@@ -52,7 +53,7 @@ const Quiz = () => {
 
   const start = () => {
     track("quiz_start", undefined, lang);
-    setScreen("quiz");
+    setScreen("email");
   };
 
   const answer = (letter: string) => {
@@ -64,6 +65,7 @@ const Quiz = () => {
       const type = computeType(next);
       track("quiz_complete", type, lang);
       setScreen("result");
+      void finalizeResult(type);
     } else {
       setCurrent((c) => c + 1);
     }
@@ -71,7 +73,7 @@ const Quiz = () => {
 
   const back = () => {
     if (current === 0) {
-      setScreen("landing");
+      setScreen("email");
       return;
     }
     setDirection(-1);
@@ -83,37 +85,52 @@ const Quiz = () => {
     setCurrent(0);
     setEmail("");
     setEmailState("idle");
+    setEmailError(false);
     setScreen("landing");
   };
 
-  const submitEmail = async (e: React.FormEvent) => {
+  // Pre-quiz email capture: validate, then let the quiz begin.
+  const submitEmail = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = email.trim().toLowerCase();
-    if (!emailRegex.test(trimmed) || !resultType || !result) return;
+    if (!emailRegex.test(trimmed)) {
+      setEmailError(true);
+      return;
+    }
+    setEmailError(false);
+    setEmail(trimmed);
+    track("email_submit", undefined, lang);
+    setScreen("quiz");
+  };
+
+  // After the last question: save the result and best-effort email the report.
+  const finalizeResult = async (type: string) => {
+    const res = TYPES[type];
+    const trimmed = email.trim().toLowerCase();
+    if (!res || !emailRegex.test(trimmed)) return;
     setEmailState("sending");
 
     try {
       const { error } = await supabase.from("quiz_results").insert({
         email: trimmed,
-        result_type: resultType,
-        match_type: result.match,
+        result_type: type,
+        match_type: res.match,
         language: lang,
         opted_in: optedIn,
       });
       if (error) throw error;
-      track("email_submit", resultType, lang);
 
       // Best-effort: generate PDF and send report email. Download always works regardless.
       try {
-        const pdfBlob = await generateQuizPdfBlob(resultType, lang);
+        const pdfBlob = await generateQuizPdfBlob(type, lang);
         const pdfBase64 = await blobToBase64(pdfBlob);
         const { error: fnError } = await supabase.functions.invoke("send-quiz-report", {
           body: {
             email: trimmed,
-            type_code: resultType,
-            type_name: lang === "zh" ? result.zh_name : result.en_name,
-            buddy_code: result.match,
-            buddy_name: lang === "zh" ? TYPES[result.match].zh_name : TYPES[result.match].en_name,
+            type_code: type,
+            type_name: lang === "zh" ? res.zh_name : res.en_name,
+            buddy_code: res.match,
+            buddy_name: lang === "zh" ? TYPES[res.match].zh_name : TYPES[res.match].en_name,
             language: lang,
             pdf_base64: pdfBase64,
           },
@@ -126,7 +143,7 @@ const Quiz = () => {
       setEmailState("done");
     } catch (err: any) {
       console.error("quiz result save failed:", err);
-      toast.error(t("提交失敗，請再試一次", "Something went wrong — please try again"));
+      toast.error(t("報告寄唔出，但你可以直接下載", "Couldn't send the report, but you can still download it"));
       setEmailState("idle");
     }
   };
