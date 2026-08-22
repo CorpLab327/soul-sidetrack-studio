@@ -7,17 +7,22 @@ import {
   DESTINATION_QUESTIONS,
   computeDestination,
   VIBE_LABELS,
+  VIBE_LABELS_ZH,
   type Destination,
 } from "@/data/destinationQuizData";
 import gooflyLogo from "@/assets/goofly-logo.jpeg";
 
 type Screen = "landing" | "quiz" | "result";
+type QuizLang = "en" | "zh";
 
 const WhereToTravelQuiz = () => {
+  const [lang, setLang] = useState<QuizLang>("en");
   const [screen, setScreen] = useState<Screen>("landing");
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<string[]>([]);
   const [result, setResult] = useState<Destination | null>(null);
+
+  const t = (en: string, zh: string) => (lang === "zh" ? zh : en);
 
   const start = () => {
     setAnswers([]);
@@ -38,7 +43,9 @@ const WhereToTravelQuiz = () => {
   };
 
   const topVibes = result
-    ? result.tags.slice(0, 2).map((tag) => VIBE_LABELS[tag] ?? tag)
+    ? result.tags
+        .slice(0, 2)
+        .map((tag) => (lang === "zh" ? VIBE_LABELS_ZH[tag] : VIBE_LABELS[tag]) ?? tag)
     : [];
 
   return (
@@ -64,11 +71,19 @@ const WhereToTravelQuiz = () => {
           <Link to="/" aria-label="Go back to home">
             <img src={gooflyLogo} alt="Goofly" className="h-8 rounded-lg" />
           </Link>
-          {screen === "quiz" && (
-            <span className="text-sm font-semibold text-muted-foreground">
-              {current + 1} / {DESTINATION_QUESTIONS.length}
-            </span>
-          )}
+          <div className="flex items-center gap-3">
+            {screen === "quiz" && (
+              <span className="text-sm font-semibold text-muted-foreground">
+                {current + 1} / {DESTINATION_QUESTIONS.length}
+              </span>
+            )}
+            <button
+              onClick={() => setLang((l) => (l === "zh" ? "en" : "zh"))}
+              className="px-3 py-1.5 rounded-full border border-border text-sm font-bold hover:bg-muted transition-colors"
+            >
+              {lang === "zh" ? "EN" : "中"}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -82,26 +97,27 @@ const WhereToTravelQuiz = () => {
           >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/20 text-secondary-foreground text-sm font-bold">
               <Compass className="w-4 h-4 text-primary" />
-              Free 1-minute quiz
+              {t("Free 1-minute quiz", "免費 1 分鐘測驗")}
             </div>
             <h1 className="text-4xl font-bold font-display leading-tight">
-              Where should I travel?
+              {t("Where should I travel?", "我應該去邊度旅行？")}
             </h1>
             <p className="text-muted-foreground text-lg leading-relaxed">
-              Answer 5 quick questions about your travel vibe and we'll match you with a
-              hidden-gem destination — no crowds, no clichés, just places that speak to
-              your soul.
+              {t(
+                "Answer 5 quick questions about your travel vibe and we'll match you with a hidden-gem destination — no crowds, no clichés, just places that speak to your soul.",
+                "答 5 條快問快答，講吓你嘅旅行 vibe，我哋就幫你配對一個隱世目的地——冇人潮、冇公式，淨係啱你 feel 嘅地方。"
+              )}
             </p>
             <button
               onClick={start}
               className="w-full py-4 rounded-full bg-primary text-primary-foreground font-bold text-lg shadow-lg hover:shadow-xl active:scale-95 transition-all"
             >
-              Find my destination →
+              {t("Find my destination →", "搵我嘅目的地 →")}
             </button>
             <p className="text-sm text-muted-foreground">
-              Want to go deeper?{" "}
+              {t("Want to go deeper?", "想更了解自己？")}{" "}
               <Link to="/quiz" className="text-primary font-semibold underline">
-                Take the 16-type travel personality test
+                {t("Take the 16-type travel personality test", "玩埋 16 型旅行人格測試")}
               </Link>
             </p>
           </motion.div>
@@ -122,7 +138,9 @@ const WhereToTravelQuiz = () => {
               />
             </div>
             <h2 className="text-2xl font-bold font-display leading-snug">
-              {DESTINATION_QUESTIONS[current].question}
+              {lang === "zh"
+                ? DESTINATION_QUESTIONS[current].questionZh
+                : DESTINATION_QUESTIONS[current].question}
             </h2>
             <div className="space-y-3">
               {DESTINATION_QUESTIONS[current].options.map((option) => (
@@ -131,7 +149,7 @@ const WhereToTravelQuiz = () => {
                   onClick={() => answer(option.tags)}
                   className="w-full text-left p-4 rounded-2xl border-2 border-border bg-card font-semibold hover:border-primary hover:bg-primary/5 active:scale-[0.98] transition-all"
                 >
-                  {option.label}
+                  {lang === "zh" ? option.labelZh : option.label}
                 </button>
               ))}
             </div>
@@ -147,15 +165,17 @@ const WhereToTravelQuiz = () => {
           >
             <div className="text-center">
               <p className="text-sm font-bold text-primary uppercase tracking-wide flex items-center justify-center gap-1.5">
-                <Sparkles className="w-4 h-4" /> Your sidetrack match
+                <Sparkles className="w-4 h-4" /> {t("Your sidetrack match", "你嘅偏門路線")}
               </p>
             </div>
             <div className="rounded-3xl border-2 border-secondary bg-card/60 backdrop-blur-md p-8 text-center space-y-4 shadow-xl">
               <div className="text-6xl">{result.emoji}</div>
               <div>
-                <h2 className="text-3xl font-bold font-display">{result.name}</h2>
+                <h2 className="text-3xl font-bold font-display">
+                  {lang === "zh" ? result.nameZh : result.name}
+                </h2>
                 <p className="text-muted-foreground font-semibold flex items-center justify-center gap-1 mt-1">
-                  <MapPin className="w-4 h-4" /> {result.country}
+                  <MapPin className="w-4 h-4" /> {lang === "zh" ? result.countryZh : result.country}
                 </p>
               </div>
               <div className="flex flex-wrap justify-center gap-2">
@@ -164,27 +184,32 @@ const WhereToTravelQuiz = () => {
                     key={vibe}
                     className="px-3 py-1 rounded-full bg-secondary/20 text-sm font-bold"
                   >
-                    Matched for: {vibe}
+                    {t("Matched for:", "為你配對：")} {vibe}
                   </span>
                 ))}
               </div>
-              <p className="text-muted-foreground leading-relaxed">{result.blurb}</p>
+              <p className="text-muted-foreground leading-relaxed">
+                {lang === "zh" ? result.blurbZh : result.blurb}
+              </p>
             </div>
 
             <a
               href="/#waitlist-cta"
               className="flex items-center justify-center gap-2 w-full py-4 rounded-full bg-primary text-primary-foreground font-bold text-lg shadow-lg hover:shadow-xl active:scale-95 transition-all"
             >
-              Join the Founding Crew <ArrowRight className="w-5 h-5" />
+              {t("Join the Founding Crew", "加入創始 Crew")} <ArrowRight className="w-5 h-5" />
             </a>
             <p className="text-center text-sm text-muted-foreground">
-              Goofly finds places like this based on your mood — launching Summer 2026.
+              {t(
+                "Goofly finds places like this based on your mood — launching Summer 2026.",
+                "Goofly 會按你嘅心情搵到呢類隱世地方——2026 年夏天見。"
+              )}
             </p>
             <button
               onClick={start}
               className="flex items-center justify-center gap-2 w-full py-3 rounded-full border-2 border-border font-bold hover:bg-muted active:scale-95 transition-all"
             >
-              <RotateCcw className="w-4 h-4" /> Retake quiz
+              <RotateCcw className="w-4 h-4" /> {t("Retake quiz", "再玩多次")}
             </button>
           </motion.div>
         )}
