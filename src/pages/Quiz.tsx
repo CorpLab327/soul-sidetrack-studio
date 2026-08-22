@@ -177,10 +177,10 @@ const Quiz = () => {
       <header className="sticky top-0 z-40 backdrop-blur-xl bg-background/80 border-b border-border">
         <div className="max-w-md mx-auto flex items-center justify-between h-14 px-4">
           <div className="flex items-center gap-2">
-            {screen === "quiz" && (
+            {(screen === "quiz" || screen === "email") && (
               <button
-                onClick={back}
-                aria-label={t("返回上一題", "Back to previous question")}
+                onClick={() => (screen === "email" ? setScreen("landing") : back())}
+                aria-label={t("返回", "Back")}
                 className="p-2 -ml-2 rounded-full hover:bg-muted transition-colors"
               >
                 <ArrowLeft className="w-5 h-5 text-muted-foreground" />
@@ -230,7 +230,70 @@ const Quiz = () => {
             </motion.div>
           )}
 
-          {/* ─── Screen 2: Questions ─── */}
+          {/* ─── Screen 2: Email capture (before the first question) ─── */}
+          {screen === "email" && (
+            <motion.div
+              key="email"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.35 }}
+              className="min-h-[calc(100vh-3.5rem)] flex flex-col justify-center"
+            >
+              <form onSubmit={submitEmail} className="space-y-6 max-w-xs mx-auto w-full">
+                <div className="text-center space-y-3">
+                  <div className="text-5xl">📮</div>
+                  <h2 className="text-2xl font-display font-bold text-foreground leading-snug">
+                    {t("開始之前，留低你嘅電郵", "Before we start, drop your email")}
+                  </h2>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {t(
+                      "做完測驗，我哋會將你嘅專屬旅遊人格報告寄畀你",
+                      "We'll send your personal travel personality report to your inbox right after the quiz."
+                    )}
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      setEmailError(false);
+                    }}
+                    placeholder={t("你嘅電郵", "Your email")}
+                    required
+                    maxLength={255}
+                    className={`w-full px-4 py-3.5 rounded-xl border-2 bg-background text-foreground focus:border-primary focus:outline-none transition-colors ${
+                      emailError ? "border-destructive" : "border-border"
+                    }`}
+                  />
+                  {emailError && (
+                    <p className="text-sm font-semibold text-destructive">
+                      {t("請輸入有效嘅電郵地址", "Please enter a valid email address")}
+                    </p>
+                  )}
+                </div>
+                <label className="flex items-start gap-2.5 text-sm text-muted-foreground cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={optedIn}
+                    onChange={(e) => setOptedIn(e.target.checked)}
+                    className="mt-0.5 w-4 h-4 accent-primary"
+                  />
+                  {t("我願意收到 GooFly 嘅最新消息", "I'd like to receive GooFly updates")}
+                </label>
+                <button
+                  type="submit"
+                  className="w-full py-4 rounded-full bg-primary text-primary-foreground font-display font-bold text-xl btn-bouncy glow-orange"
+                >
+                  {t("開始測驗 →", "Start the quiz →")}
+                </button>
+              </form>
+            </motion.div>
+          )}
+
+          {/* ─── Screen 3: Questions ─── */}
           {screen === "quiz" && (
             <motion.div
               key={`q-${current}`}
