@@ -344,14 +344,14 @@ const Quiz = () => {
                   </p>
                 </div>
 
-                {/* Share + retake */}
+                {/* Share to Threads + retake */}
                 <div className="flex gap-3">
                   <button
-                    onClick={share}
-                    className="flex-1 py-3.5 rounded-full bg-primary text-primary-foreground font-display font-bold btn-bouncy flex items-center justify-center gap-2"
+                    onClick={shareToThreads}
+                    className="flex-1 py-3.5 rounded-full bg-foreground text-background font-display font-bold btn-bouncy glow-orange flex items-center justify-center gap-2"
                   >
-                    <Copy className="w-4 h-4" />
-                    {t("分享結果", "Share result")}
+                    <AtSign className="w-4 h-4" />
+                    {t("分享到 Threads", "Share to Threads")}
                   </button>
                   <button
                     onClick={retake}
@@ -360,6 +360,28 @@ const Quiz = () => {
                     <RotateCcw className="w-4 h-4" />
                     {t("再玩一次", "Retake")}
                   </button>
+                </div>
+
+                {/* Instagram follow */}
+                <div className="bg-card rounded-2xl border border-border p-5 text-center space-y-3">
+                  <p className="font-display font-bold text-foreground">
+                    {t("鍾意你嘅結果？", "Love your result?")}
+                  </p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t(
+                      "Follow 我哋 Instagram，睇更多 sidetrack 靈感同最新消息！",
+                      "Follow us on Instagram for more sidetrack inspiration and updates!"
+                    )}
+                  </p>
+                  <a
+                    href="https://www.instagram.com/goofly.io"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-display font-bold btn-bouncy"
+                  >
+                    <Instagram className="w-4 h-4" />
+                    @goofly.io
+                  </a>
                 </div>
 
                 {/* Email capture */}
