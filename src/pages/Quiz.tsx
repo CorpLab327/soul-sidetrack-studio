@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Check, Download, Instagram, Loader2, RotateCcw } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -164,6 +165,15 @@ const Quiz = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-secondary/30 via-background to-background">
+      <Helmet>
+        <title>GooFly Travel Personality Quiz | 16 Travel Types</title>
+        <meta name="description" content="Discover your travel personality in 10 quick bilingual questions — 16 types, instant results and a downloadable report. Find your sidetrack." />
+        <link rel="canonical" href="https://goofly.io/quiz" />
+        <meta property="og:title" content="GooFly Travel Personality Quiz | 16 Travel Types" />
+        <meta property="og:description" content="Discover your travel personality in 10 quick bilingual questions — 16 types, instant results and a downloadable report. Find your sidetrack." />
+        <meta property="og:url" content="https://goofly.io/quiz" />
+        <meta property="og:image" content="https://goofly.io/og-quiz.png" />
+      </Helmet>
       {/* Minimal quiz header */}
       <header className="sticky top-0 z-40 backdrop-blur-xl bg-background/80 border-b border-border">
         <div className="max-w-md mx-auto flex items-center justify-between h-14 px-4">
