@@ -1,4 +1,41 @@
+import kiweeISTJ from "@/assets/quiz-types/kiwee-istj.png";
+import kiweeISFJ from "@/assets/quiz-types/kiwee-isfj.png";
+import kiweeINTJ from "@/assets/quiz-types/kiwee-intj.png";
+import kiweeINFJ from "@/assets/quiz-types/kiwee-infj.png";
+import kiweeESTJ from "@/assets/quiz-types/kiwee-estj.png";
+import kiweeESFJ from "@/assets/quiz-types/kiwee-esfj.png";
+import kiweeENTJ from "@/assets/quiz-types/kiwee-entj.png";
+import kiweeENFJ from "@/assets/quiz-types/kiwee-enfj.png";
+import kiweeISTP from "@/assets/quiz-types/kiwee-istp.png";
+import kiweeISFP from "@/assets/quiz-types/kiwee-isfp.png";
+import kiweeINTP from "@/assets/quiz-types/kiwee-intp.png";
+import kiweeINFP from "@/assets/quiz-types/kiwee-infp.png";
+import kiweeESTP from "@/assets/quiz-types/kiwee-estp.png";
+import kiweeESFP from "@/assets/quiz-types/kiwee-esfp.png";
+import kiweeENTP from "@/assets/quiz-types/kiwee-entp.png";
+import kiweeENFP from "@/assets/quiz-types/kiwee-enfp.png";
+
 export type QuizLang = "zh" | "en";
+
+/** Kiwee character illustration for each of the 16 travel personality types */
+export const TYPE_IMAGES: Record<string, string> = {
+  ISTJ: kiweeISTJ,
+  ISFJ: kiweeISFJ,
+  INTJ: kiweeINTJ,
+  INFJ: kiweeINFJ,
+  ESTJ: kiweeESTJ,
+  ESFJ: kiweeESFJ,
+  ENTJ: kiweeENTJ,
+  ENFJ: kiweeENFJ,
+  ISTP: kiweeISTP,
+  ISFP: kiweeISFP,
+  INTP: kiweeINTP,
+  INFP: kiweeINFP,
+  ESTP: kiweeESTP,
+  ESFP: kiweeESFP,
+  ENTP: kiweeENTP,
+  ENFP: kiweeENFP,
+};
 
 export interface QuizOption {
   letter: string;

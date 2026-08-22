@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import {
   QUESTIONS,
   TYPES,
+  TYPE_IMAGES,
   BEST_MATCH_REASON,
   EASY_MATCH_REASON,
   computeType,
@@ -101,18 +102,32 @@ const Quiz = () => {
     setScreen("landing");
   };
 
-  const shareToThreads = () => {
+  const shareToThreads = async () => {
     if (!resultType || !result) return;
     const url = `${window.location.origin}/quiz`;
     const text = t(
       `我嘅旅遊人格係 ${resultType}「${result.zh_name}」，最佳旅伴係 ${result.match}！你係邊一型旅人？快啲嚟測吓：${url}`,
       `My travel personality is ${resultType} "${result.en_name}" — my ideal travel buddy is ${result.match}! What kind of traveller are you? Take the test: ${url}`
     );
-    window.open(
-      `https://www.threads.net/intent/post?text=${encodeURIComponent(text)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    // Mobile: native share sheet — Threads app appears there directly
+    if (navigator.share) {
+      try {
+        await navigator.share({ text });
+      } catch {
+        /* user cancelled */
+      }
+      return;
+    }
+    // Desktop: copy text as a safety net, then open the Threads composer
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success(
+        t("內容已複製！如未有跳轉，去 Threads 貼上就得", "Text copied! If nothing opens, just paste it into Threads")
+      );
+    } catch {
+      /* clipboard unavailable */
+    }
+    window.open(`https://www.threads.com/intent/post?text=${encodeURIComponent(text)}`, "_blank");
   };
 
   const submitEmail = async (e: React.FormEvent) => {
@@ -282,6 +297,14 @@ const Quiz = () => {
                 transition={{ type: "spring", stiffness: 200, damping: 18, delay: 0.1 }}
                 className="text-center mb-8"
               >
+                <motion.img
+                  src={TYPE_IMAGES[resultType]}
+                  alt={`Kiwee as ${lang === "zh" ? result.zh_name : result.en_name}`}
+                  initial={{ scale: 0, rotate: -8 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 15, delay: 0.05 }}
+                  className="w-40 h-40 object-contain mx-auto mb-4 drop-shadow-xl"
+                />
                 <p className="text-sm font-bold text-muted-foreground tracking-widest uppercase mb-2">
                   {t("你嘅旅遊人格係", "Your travel personality is")}
                 </p>
@@ -319,29 +342,43 @@ const Quiz = () => {
                 </div>
 
                 {/* Best match */}
-                <div className="bg-secondary/30 rounded-2xl border-2 border-secondary p-5">
-                  <p className="text-xs font-bold text-muted-foreground tracking-widest uppercase mb-2">
-                    {t("最佳旅伴", "Your ideal travel buddy")}
-                  </p>
-                  <p className="text-xl font-display font-bold text-foreground mb-1">
-                    {result.match} · {lang === "zh" ? TYPES[result.match].zh_name : TYPES[result.match].en_name}
-                  </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {lang === "zh" ? BEST_MATCH_REASON.zh : BEST_MATCH_REASON.en}
-                  </p>
+                <div className="bg-secondary/30 rounded-2xl border-2 border-secondary p-5 flex items-center gap-4">
+                  <img
+                    src={TYPE_IMAGES[result.match]}
+                    alt={lang === "zh" ? TYPES[result.match].zh_name : TYPES[result.match].en_name}
+                    className="w-16 h-16 object-contain shrink-0"
+                  />
+                  <div>
+                    <p className="text-xs font-bold text-muted-foreground tracking-widest uppercase mb-1">
+                      {t("最佳旅伴", "Your ideal travel buddy")}
+                    </p>
+                    <p className="text-xl font-display font-bold text-foreground mb-1">
+                      {result.match} · {lang === "zh" ? TYPES[result.match].zh_name : TYPES[result.match].en_name}
+                    </p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {lang === "zh" ? BEST_MATCH_REASON.zh : BEST_MATCH_REASON.en}
+                    </p>
+                  </div>
                 </div>
 
                 {/* Easy match */}
-                <div className="bg-card rounded-2xl border border-border p-5">
-                  <p className="text-xs font-bold text-muted-foreground tracking-widest uppercase mb-2">
-                    {t("合拍旅伴", "Easy-going match")}
-                  </p>
-                  <p className="text-lg font-display font-bold text-foreground mb-1">
-                    {result.easy} · {lang === "zh" ? TYPES[result.easy].zh_name : TYPES[result.easy].en_name}
-                  </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {lang === "zh" ? EASY_MATCH_REASON.zh : EASY_MATCH_REASON.en}
-                  </p>
+                <div className="bg-card rounded-2xl border border-border p-5 flex items-center gap-4">
+                  <img
+                    src={TYPE_IMAGES[result.easy]}
+                    alt={lang === "zh" ? TYPES[result.easy].zh_name : TYPES[result.easy].en_name}
+                    className="w-14 h-14 object-contain shrink-0"
+                  />
+                  <div>
+                    <p className="text-xs font-bold text-muted-foreground tracking-widest uppercase mb-1">
+                      {t("合拍旅伴", "Easy-going match")}
+                    </p>
+                    <p className="text-lg font-display font-bold text-foreground mb-1">
+                      {result.easy} · {lang === "zh" ? TYPES[result.easy].zh_name : TYPES[result.easy].en_name}
+                    </p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {lang === "zh" ? EASY_MATCH_REASON.zh : EASY_MATCH_REASON.en}
+                    </p>
+                  </div>
                 </div>
 
                 {/* Share to Threads + retake */}

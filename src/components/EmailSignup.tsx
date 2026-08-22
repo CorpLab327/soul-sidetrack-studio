@@ -166,7 +166,7 @@ const EmailSignup = ({
   const threadsText = explorerNumber
     ? `I just joined the @goofly.io Founding Crew. Explorer #${explorerNumber} reporting for duty! Summer 2026 is about to get sidetracked. 🚀✨ goofly.io`
     : `I just joined the @goofly.io Founding Crew! Summer 2026 is about to get sidetracked. 🚀✨ goofly.io`;
-  const threadsUrl = `https://www.threads.net/intent/post?text=${encodeURIComponent(threadsText)}`;
+  const threadsUrl = `https://www.threads.com/intent/post?text=${encodeURIComponent(threadsText)}`;
 
   const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
 
