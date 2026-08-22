@@ -15,6 +15,9 @@ const Navbar = () => {
           <a href="/quiz" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors hidden sm:block">
             {t("Quiz", "測驗")}
           </a>
+          <a href="/where-to-travel-quiz" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors hidden sm:block">
+            {t("Where To Travel", "去邊好")}
+          </a>
           <a href="#sync" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors hidden sm:block">
             {t("Social Sync", "社交同步")}
           </a>
