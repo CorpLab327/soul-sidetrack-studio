@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Check, Download, Instagram, Loader2, RotateCcw } from "lucide-react";
+import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import {
@@ -176,7 +177,9 @@ const Quiz = () => {
                 <ArrowLeft className="w-5 h-5 text-muted-foreground" />
               </button>
             )}
-            <img src={gooflyLogo} alt="Goofly" className="h-8 rounded-lg" />
+            <Link to="/" aria-label="Go back to home">
+              <img src={gooflyLogo} alt="Goofly" className="h-8 rounded-lg" />
+            </Link>
           </div>
           <button
             onClick={() => setLang((l) => (l === "zh" ? "en" : "zh"))}
