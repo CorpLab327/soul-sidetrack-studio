@@ -376,6 +376,104 @@ const AdminDashboard = () => {
           )}
         </div>
 
+        {/* Quiz Analytics Panel */}
+        <div>
+          <h2 className="text-lg font-bold font-display mb-4 text-foreground flex items-center gap-2">
+            🧭 Travel Personality Quiz
+            {quizEvents && (
+              <span className="text-sm font-semibold bg-secondary/20 text-foreground px-3 py-1 rounded-full">
+                booth analytics
+              </span>
+            )}
+          </h2>
+
+          {quizEventsLoading || quizResultsLoading ? (
+            <div className="flex justify-center py-8">
+              <Loader2 className="w-6 h-6 animate-spin text-primary" />
+            </div>
+          ) : (
+            <>
+              {/* Funnel stats */}
+              <div className="grid grid-cols-3 gap-3 mb-4">
+                {[
+                  { label: "▶️ Starts", count: quizEvents?.filter((e) => e.event === "quiz_start").length ?? 0 },
+                  { label: "🏁 Completions", count: quizEvents?.filter((e) => e.event === "quiz_complete").length ?? 0 },
+                  { label: "📧 Emails", count: quizResults?.length ?? 0 },
+                ].map((s) => (
+                  <div key={s.label} className="bg-card border border-border rounded-2xl p-4 text-center">
+                    <div className="text-2xl font-bold text-primary">{s.count}</div>
+                    <div className="text-xs text-muted-foreground font-semibold mt-1">{s.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Result type distribution */}
+              {quizEvents && quizEvents.filter((e) => e.event === "quiz_complete" && e.result_type).length > 0 && (
+                <div className="bg-card border border-border rounded-2xl p-4 mb-4">
+                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">
+                    Result type distribution
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {Object.entries(
+                      quizEvents
+                        .filter((e) => e.event === "quiz_complete" && e.result_type)
+                        .reduce<Record<string, number>>((acc, e) => {
+                          acc[e.result_type!] = (acc[e.result_type!] || 0) + 1;
+                          return acc;
+                        }, {})
+                    )
+                      .sort((a, b) => b[1] - a[1])
+                      .map(([type, count]) => (
+                        <span
+                          key={type}
+                          className="text-xs bg-primary/10 text-primary px-3 py-1.5 rounded-full font-bold"
+                        >
+                          {type} · {count}
+                        </span>
+                      ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Recent quiz results */}
+              {quizResults && quizResults.length > 0 ? (
+                <div className="bg-background rounded-2xl border border-border overflow-hidden">
+                  <div className="max-h-80 overflow-y-auto">
+                    <table className="w-full text-sm">
+                      <thead className="bg-muted/50 sticky top-0">
+                        <tr>
+                          <th className="text-left px-4 py-2 font-semibold text-foreground">Email</th>
+                          <th className="text-left px-4 py-2 font-semibold text-foreground">Type</th>
+                          <th className="text-left px-4 py-2 font-semibold text-foreground">Lang</th>
+                          <th className="text-left px-4 py-2 font-semibold text-foreground">Date</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {quizResults.map((r) => (
+                          <tr key={r.id} className="border-t border-border">
+                            <td className="px-4 py-2.5 text-foreground">{r.email}</td>
+                            <td className="px-4 py-2.5">
+                              <span className="text-xs bg-secondary/20 text-foreground px-2 py-0.5 rounded-full font-bold">
+                                {r.result_type}
+                              </span>
+                            </td>
+                            <td className="px-4 py-2.5 text-muted-foreground uppercase">{r.language}</td>
+                            <td className="px-4 py-2.5 text-muted-foreground">
+                              {new Date(r.created_at).toLocaleDateString()}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ) : (
+                <p className="text-sm text-muted-foreground italic">No quiz submissions yet.</p>
+              )}
+            </>
+          )}
+        </div>
+
         {/* CMS Content */}
         {contentLoading ? (
           <div className="flex justify-center py-20">
