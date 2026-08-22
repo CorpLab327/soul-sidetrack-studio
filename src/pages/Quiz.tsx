@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, Check, Copy, Download, Loader2, RotateCcw } from "lucide-react";
+import { ArrowLeft, AtSign, Check, Download, Instagram, Loader2, RotateCcw } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import {
@@ -101,18 +101,18 @@ const Quiz = () => {
     setScreen("landing");
   };
 
-  const share = async () => {
+  const shareToThreads = () => {
+    if (!resultType || !result) return;
     const url = `${window.location.origin}/quiz`;
     const text = t(
-      `我嘅旅遊人格係 ${resultType}！你係邊一型旅人？`,
-      `My travel personality is ${resultType}! What kind of traveller are you?`
+      `我嘅旅遊人格係 ${resultType}「${result.zh_name}」，最佳旅伴係 ${result.match}！你係邊一型旅人？快啲嚟測吓：${url}`,
+      `My travel personality is ${resultType} "${result.en_name}" — my ideal travel buddy is ${result.match}! What kind of traveller are you? Take the test: ${url}`
     );
-    try {
-      await navigator.clipboard.writeText(`${text} ${url}`);
-      toast.success(t("連結已複製！", "Link copied!"));
-    } catch {
-      toast.error(t("複製失敗，請手動複製網址", "Copy failed — please copy the URL manually"));
-    }
+    window.open(
+      `https://www.threads.net/intent/post?text=${encodeURIComponent(text)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
   const submitEmail = async (e: React.FormEvent) => {
