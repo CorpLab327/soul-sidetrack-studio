@@ -50,24 +50,6 @@ const Quiz = () => {
   );
   const result = resultType ? TYPES[resultType] : null;
 
-  // Quiz-specific OG tags + title for nice shared previews
-  useEffect(() => {
-    document.title = t("你係邊一型旅人？| Goofly 旅遊人格測試", "What kind of traveller are you? | Goofly Quiz");
-    const setMeta = (attr: "property" | "name", key: string, content: string) => {
-      let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, key);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", content);
-    };
-    setMeta("property", "og:title", "你係邊一型旅人？| Goofly Travel Personality Test");
-    setMeta("property", "og:description", "10 條問題搵出你嘅旅遊人格同最佳旅伴 — 10 questions to find your travel personality and ideal travel buddy.");
-    setMeta("property", "og:image", `${window.location.origin}/og-image.png`);
-    setMeta("name", "description", "10 條問題搵出你嘅旅遊人格同最佳旅伴 — 10 questions to find your travel personality and ideal travel buddy.");
-  }, [lang]);
-
   const start = () => {
     track("quiz_start", undefined, lang);
     setScreen("quiz");

@@ -38,6 +38,11 @@ const AdminLogin = ({ onLogin }: { onLogin: (email: string, password: string) =>
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-card p-4">
+      <Helmet>
+        <title>Goofly Admin</title>
+        <meta name="description" content="Goofly internal admin dashboard." />
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
