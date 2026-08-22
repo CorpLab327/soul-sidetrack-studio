@@ -381,15 +381,17 @@ const Quiz = () => {
                   </div>
                 </div>
 
-                {/* Share to Threads + retake */}
+                {/* Instagram follow + retake */}
                 <div className="flex gap-3">
-                  <button
-                    onClick={shareToThreads}
+                  <a
+                    href="https://www.instagram.com/goofly.io"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex-1 py-3.5 rounded-full bg-foreground text-background font-display font-bold btn-bouncy glow-orange flex items-center justify-center gap-2"
                   >
-                    <AtSign className="w-4 h-4" />
-                    {t("分享到 Threads", "Share to Threads")}
-                  </button>
+                    <Instagram className="w-4 h-4" />
+                    {t("Follow @goofly.io", "Follow @goofly.io")}
+                  </a>
                   <button
                     onClick={retake}
                     className="py-3.5 px-5 rounded-full border-2 border-border font-display font-bold text-foreground hover:bg-muted transition-colors flex items-center gap-2"
@@ -397,28 +399,6 @@ const Quiz = () => {
                     <RotateCcw className="w-4 h-4" />
                     {t("再玩一次", "Retake")}
                   </button>
-                </div>
-
-                {/* Instagram follow */}
-                <div className="bg-card rounded-2xl border border-border p-5 text-center space-y-3">
-                  <p className="font-display font-bold text-foreground">
-                    {t("鍾意你嘅結果？", "Love your result?")}
-                  </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {t(
-                      "Follow 我哋 Instagram，睇更多 sidetrack 靈感同最新消息！",
-                      "Follow us on Instagram for more sidetrack inspiration and updates!"
-                    )}
-                  </p>
-                  <a
-                    href="https://www.instagram.com/goofly.io"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-display font-bold btn-bouncy"
-                  >
-                    <Instagram className="w-4 h-4" />
-                    @goofly.io
-                  </a>
                 </div>
 
                 {/* Email capture */}
