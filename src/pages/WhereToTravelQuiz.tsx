@@ -97,25 +97,25 @@ const WhereToTravelQuiz = () => {
           >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/20 text-secondary-foreground text-sm font-bold">
               <Compass className="w-4 h-4 text-primary" />
-              {t("Free 1-minute quiz", "免費 1 分鐘測驗")}
+              {t("Free 1-minute quiz", "免費 1 分鐘快測")}
             </div>
             <h1 className="text-4xl font-bold font-display leading-tight">
-              {t("Where should I travel?", "我應該去邊度旅行？")}
+              {t("Where should I travel?", "今次旅行，去邊度好？")}
             </h1>
             <p className="text-muted-foreground text-lg leading-relaxed">
               {t(
                 "Answer 5 quick questions about your travel vibe and we'll match you with a hidden-gem destination — no crowds, no clichés, just places that speak to your soul.",
-                "答 5 條快問快答，講吓你嘅旅行 vibe，我哋就幫你配對一個隱世目的地——冇人潮、冇公式，淨係啱你 feel 嘅地方。"
+                "答 5 條快問快答，話我哋知你嘅旅行 vibe，即刻幫你配對一個隱世目的地——冇人潮、冇遊客公式，淨係啱你 feel 嘅地方。"
               )}
             </p>
             <button
               onClick={start}
               className="w-full py-4 rounded-full bg-primary text-primary-foreground font-bold text-lg shadow-lg hover:shadow-xl active:scale-95 transition-all"
             >
-              {t("Find my destination →", "搵我嘅目的地 →")}
+              {t("Find my destination →", "幫我搵目的地 →")}
             </button>
             <p className="text-sm text-muted-foreground">
-              {t("Want to go deeper?", "想更了解自己？")}{" "}
+              {t("Want to go deeper?", "想再深入了解自己？")}{" "}
               <Link to="/quiz" className="text-primary font-semibold underline">
                 {t("Take the 16-type travel personality test", "玩埋 16 型旅行人格測試")}
               </Link>
