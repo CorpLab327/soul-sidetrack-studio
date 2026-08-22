@@ -12,6 +12,9 @@ const Navbar = () => {
           <img src={gooflyLogo} alt="Goofly" className="h-10 rounded-xl" />
         </div>
         <div className="flex items-center gap-5">
+          <a href="/quiz" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors hidden sm:block">
+            {t("Quiz", "測驗")}
+          </a>
           <a href="#sync" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors hidden sm:block">
             {t("Social Sync", "社交同步")}
           </a>
