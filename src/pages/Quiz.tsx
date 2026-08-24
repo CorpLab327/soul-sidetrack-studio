@@ -17,7 +17,7 @@ import {
 import { downloadQuizPdf, generateQuizPdfBlob, blobToBase64 } from "@/lib/quizPdf";
 import gooflyLogo from "@/assets/goofly-logo.jpeg";
 
-type Screen = "landing" | "email" | "quiz" | "result";
+type Screen = "landing" | "quiz" | "result";
 
 const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
