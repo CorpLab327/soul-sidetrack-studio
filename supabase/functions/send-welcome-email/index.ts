@@ -83,7 +83,7 @@ serve(async (req) => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Goofly <info@goofly.io>",
+        from: "GooFly <info@goofly.io>",
         to: [email],
         subject: "Welcome to the Crew! 🧡 Your sidetrack adventure starts here.",
         html: `
@@ -95,20 +95,20 @@ serve(async (req) => {
               Hey there, fellow Sidetracker! 👋
             </p>
             <p style="color: #2a2f3a; font-size: 16px; line-height: 1.6;">
-              You've just locked in your spot on the <strong style="color: #ff751f;">Goofly</strong> waitlist. 
+              You've just locked in your spot on the <strong style="color: #ff751f;">GooFly</strong> waitlist. 
               Our little tech-hummingbird guide <strong>Kiwee</strong> is already mapping out the most epic hidden gems for you.
             </p>
             <div style="background: #fff8f0; border-radius: 16px; padding: 20px; margin: 24px 0; border-left: 4px solid #ff751f;">
               <p style="color: #2a2f3a; font-size: 15px; margin: 0; line-height: 1.6;">
                 <strong>What happens next?</strong><br/>
-                We'll hit you up when Goofly is ready to launch. You'll be among the first to decode your vibe and explore cities the way <em>you</em> were meant to. 🗺️
+                We'll hit you up when GooFly is ready to launch. You'll be among the first to decode your vibe and explore cities the way <em>you</em> were meant to. 🗺️
               </p>
             </div>
             <p style="color: #2a2f3a; font-size: 16px; line-height: 1.6;">
               Stay quirky. Stay curious. Stay you. ✨
             </p>
             <p style="color: #89dfed; font-size: 14px; margin-top: 32px; text-align: center;">
-              — The Goofly Crew 🛼
+              — The GooFly Crew 🛼
             </p>
           </div>
         `,
@@ -133,7 +133,7 @@ serve(async (req) => {
           Authorization: `Bearer ${RESEND_API_KEY}`,
         },
         body: JSON.stringify({
-          from: "Goofly Waitlist <info@goofly.io>",
+          from: "GooFly Waitlist <info@goofly.io>",
           to: ["info@goofly.io"],
           subject: `🆕 New Crew Member Registered: ${email}`,
           html: `

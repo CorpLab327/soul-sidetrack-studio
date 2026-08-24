@@ -160,8 +160,8 @@ const EmailSignup = ({
   };
 
   const shareText = explorerNumber
-    ? `I just joined the Goofly Founding Crew. Explorer #${explorerNumber} reporting for duty! 🚀 @goofly.io`
-    : `I just joined the Goofly Founding Crew! 🚀 @goofly.io`;
+    ? `I just joined the GooFly Founding Crew. Explorer #${explorerNumber} reporting for duty! 🚀 @goofly.io`
+    : `I just joined the GooFly Founding Crew! 🚀 @goofly.io`;
 
   const threadsText = explorerNumber
     ? `I just joined the @goofly.io Founding Crew. Explorer #${explorerNumber} reporting for duty! Summer 2026 is about to get sidetracked. 🚀✨ goofly.io`

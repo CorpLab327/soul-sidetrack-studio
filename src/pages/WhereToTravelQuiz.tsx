@@ -51,13 +51,13 @@ const WhereToTravelQuiz = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-secondary/30 via-background to-background">
       <Helmet>
-        <title>Where Should I Travel? Take the Quiz | Goofly</title>
+        <title>Where Should I Travel? Take the Quiz | GooFly</title>
         <meta
           name="description"
           content="Take the free where should I travel quiz: answer 5 quick vibe questions and get a hidden-gem destination matched to your travel personality."
         />
         <link rel="canonical" href="https://goofly.io/where-to-travel-quiz" />
-        <meta property="og:title" content="Where Should I Travel? Take the Quiz | Goofly" />
+        <meta property="og:title" content="Where Should I Travel? Take the Quiz | GooFly" />
         <meta
           property="og:description"
           content="Answer 5 quick vibe questions and get a hidden-gem destination matched to your travel personality."
@@ -69,7 +69,7 @@ const WhereToTravelQuiz = () => {
       <header className="sticky top-0 z-40 backdrop-blur-xl bg-background/80 border-b border-border">
         <div className="max-w-md mx-auto flex items-center justify-between h-14 px-4">
           <Link to="/" aria-label="Go back to home">
-            <img src={gooflyLogo} alt="Goofly" className="h-8 rounded-lg" />
+            <img src={gooflyLogo} alt="GooFly" className="h-8 rounded-lg" />
           </Link>
           <div className="flex items-center gap-3">
             {screen === "quiz" && (
@@ -204,8 +204,8 @@ const WhereToTravelQuiz = () => {
             </a>
             <p className="text-center text-sm text-muted-foreground">
               {t(
-                "Goofly finds places like this based on your mood — launching Summer 2026.",
-                "Goofly 會按你當下嘅心情，幫你搵到呢類隱世地方——2026 年夏天見。"
+                "GooFly finds places like this based on your mood — launching Summer 2026.",
+                "GooFly 會按你當下嘅心情，幫你搵到呢類隱世地方——2026 年夏天見。"
               )}
             </p>
             <button

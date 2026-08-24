@@ -116,7 +116,7 @@ serve(async (req) => {
             <div style="text-align: center; margin: 28px 0;">
               <a href="https://www.goofly.io" style="display: inline-block; background: #ff751f; color: #fff; font-weight: bold; font-size: 16px; padding: 14px 36px; border-radius: 999px; text-decoration: none;">加入候補名單 🚀</a>
             </div>
-            <p style="color: #89dfed; font-size: 14px; text-align: center;">— The Goofly Crew 🧡</p>
+            <p style="color: #89dfed; font-size: 14px; text-align: center;">— The GooFly Crew 🧡</p>
           </div>
         </div>`
         : `
@@ -136,12 +136,12 @@ serve(async (req) => {
             <div style="text-align: center; margin: 28px 0;">
               <a href="https://www.goofly.io" style="display: inline-block; background: #ff751f; color: #fff; font-weight: bold; font-size: 16px; padding: 14px 36px; border-radius: 999px; text-decoration: none;">Join the Waitlist 🚀</a>
             </div>
-            <p style="color: #89dfed; font-size: 14px; text-align: center;">— The Goofly Crew 🧡</p>
+            <p style="color: #89dfed; font-size: 14px; text-align: center;">— The GooFly Crew 🧡</p>
           </div>
         </div>`;
 
     const payload: Record<string, unknown> = {
-      from: "Goofly <info@goofly.io>",
+      from: "GooFly <info@goofly.io>",
       to: [email],
       subject,
       html,

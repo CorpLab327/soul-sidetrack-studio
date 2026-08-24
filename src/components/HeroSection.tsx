@@ -70,8 +70,8 @@ const HeroSection = () => {
   };
 
   const shareText = explorerNumber
-    ? `I just joined the Goofly Founding Crew. Explorer #${explorerNumber} reporting for duty! 🚀 @goofly.io`
-    : `I just joined the Goofly Founding Crew! 🚀 @goofly.io`;
+    ? `I just joined the GooFly Founding Crew. Explorer #${explorerNumber} reporting for duty! 🚀 @goofly.io`
+    : `I just joined the GooFly Founding Crew! 🚀 @goofly.io`;
   const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
 
   const threadsText = explorerNumber
@@ -97,7 +97,7 @@ const HeroSection = () => {
 
             <h1 className="text-5xl sm:text-7xl font-bold leading-tight mb-4">
               <span className="text-foreground">
-                {c("hero_title_1", "Goofly: ", "高飛：")}
+                {c("hero_title_1", "GooFly: ", "高飛：")}
               </span>
               <span className="gradient-text-orange">
                 {c("hero_title_2", "Own the Sidetrack.", "主宰你嘅非主流地圖。")}
@@ -110,8 +110,8 @@ const HeroSection = () => {
             <p className="text-sm sm:text-base text-zinc-500 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0 tracking-tight">
               {c(
                 "hero_moat",
-                "Because a cold productivity algorithm can't cure your burnout. Goofly runs on our own embedded psychological LLM—designed to understand human sensibility, not just scrape search data.",
-                "冰冷嘅生產力演算法醫唔到你嘅 burnout。Goofly 搭載我哋自家嵌入式心理 LLM——為理解人類感性而生，唔係淨係爬搜尋數據。"
+                "Because a cold productivity algorithm can't cure your burnout. GooFly runs on our own embedded psychological LLM—designed to understand human sensibility, not just scrape search data.",
+                "冰冷嘅生產力演算法醫唔到你嘅 burnout。GooFly 搭載我哋自家嵌入式心理 LLM——為理解人類感性而生，唔係淨係爬搜尋數據。"
               )}
             </p>
 
