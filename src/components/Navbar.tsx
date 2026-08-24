@@ -3,7 +3,7 @@ import { Globe, Instagram } from "lucide-react";
 import gooflyLogo from "@/assets/goofly-logo.jpeg";
 
 const Navbar = () => {
-  const { lang, toggle } = useLang();
+  const { lang, toggle, t } = useLang();
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-background/80 border-b border-border">
@@ -12,6 +12,12 @@ const Navbar = () => {
           <img src={gooflyLogo} alt="GooFly" className="h-10 rounded-xl" />
         </div>
         <div className="flex items-center gap-5">
+          <a href="/quiz" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors hidden sm:block">
+            {t("Quiz", "測驗")}
+          </a>
+          <a href="/where-to-travel-quiz" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors hidden sm:block">
+            {t("Where To Travel", "去邊好")}
+          </a>
           <a
             href="https://www.instagram.com/goofly.io?igsh=MTcxNHBnN2o3a3M2Zg=="
             target="_blank"
