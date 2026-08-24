@@ -11,12 +11,13 @@ const Navbar = () => {
         <div className="flex items-center gap-2">
           <img src={gooflyLogo} alt="GooFly" className="h-10 rounded-xl" />
         </div>
-        <div className="flex items-center gap-5">
-          <a href="/quiz" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors hidden sm:block">
+        <div className="flex items-center gap-3 sm:gap-5">
+          <a href="/quiz" className="text-xs sm:text-sm font-semibold text-muted-foreground hover:text-primary transition-colors">
             {t("Quiz", "測驗")}
           </a>
-          <a href="/where-to-travel-quiz" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors hidden sm:block">
-            {t("Where To Travel", "去邊好")}
+          <a href="/where-to-travel-quiz" className="text-xs sm:text-sm font-semibold text-muted-foreground hover:text-primary transition-colors">
+            <span className="sm:hidden">{t("Travel", "去邊")}</span>
+            <span className="hidden sm:inline">{t("Where To Travel", "去邊好")}</span>
           </a>
           <a
             href="https://www.instagram.com/goofly.io?igsh=MTcxNHBnN2o3a3M2Zg=="
