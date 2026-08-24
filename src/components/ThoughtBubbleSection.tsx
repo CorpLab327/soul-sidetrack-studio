@@ -72,7 +72,7 @@ const ThoughtBubbleSection = () => {
               </span>
             </h2>
             <p className="text-muted-foreground mt-4 text-base sm:text-lg max-w-md ml-auto">
-              {c("bubble_a_desc", "What if your trip actually recharged you? That's what Goofly does.", "如果旅行真係可以充電呢？呢個就係 Goofly 嘅意義。")}
+              {c("bubble_a_desc", "What if your trip actually recharged you? That's what GooFly does.", "如果旅行真係可以充電呢？呢個就係 GooFly 嘅意義。")}
             </p>
           </div>
           <div

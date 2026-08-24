@@ -95,7 +95,7 @@ async function renderReportCanvas(typeCode: string, lang: QuizLang): Promise<HTM
   ctx.font = font(700, 46);
   ctx.textBaseline = "middle";
   ctx.fillText(
-    lang === "zh" ? "Goofly 旅遊人格報告" : "Goofly Travel Personality Report",
+    lang === "zh" ? "GooFly 旅遊人格報告" : "GooFly Travel Personality Report",
     180,
     76
   );

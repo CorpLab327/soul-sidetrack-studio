@@ -60,8 +60,8 @@ const steps = [
     num: "03",
     titleEn: "Side Quests & Auto-Vlogs 🎬",
     titleZh: "支線任務 & 自動 Vlog 🎬",
-    descEn: "Explore the city through fun mini-missions. As you snap photos and videos of your discoveries, Goofly automatically stitches them into a cinematic vlog with a soundtrack that fits your personality. You live the moment; we make the movie.",
-    descZh: "透過有趣嘅迷你任務探索城市。當你影低發現嘅相同片，Goofly 會自動將佢哋剪輯成配合你性格嘅電影級 Vlog。你活在當下；我哋負責拍電影。",
+    descEn: "Explore the city through fun mini-missions. As you snap photos and videos of your discoveries, GooFly automatically stitches them into a cinematic vlog with a soundtrack that fits your personality. You live the moment; we make the movie.",
+    descZh: "透過有趣嘅迷你任務探索城市。當你影低發現嘅相同片，GooFly 會自動將佢哋剪輯成配合你性格嘅電影級 Vlog。你活在當下；我哋負責拍電影。",
     sticker: StickerCamera,
   },
 ];
@@ -83,7 +83,7 @@ const HowWeRollSection = () => {
           transition={{ duration: 0.5 }}
           className="text-3xl md:text-5xl font-display font-bold text-center text-foreground mb-4"
         >
-          {lang === "en" ? "How It Works: The Goofly Way 🛼" : "點樣運作：Goofly 方式 🛼"}
+          {lang === "en" ? "How It Works: The GooFly Way 🛼" : "點樣運作：GooFly 方式 🛼"}
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 12 }}

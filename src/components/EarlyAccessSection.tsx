@@ -28,7 +28,7 @@ const EarlyAccessSection = () => {
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed text-lg">
             {t(
-              "Once you're in, just sync your aesthetic. Goofly looks at the music and colors you save to map your soul's sidetrack. No typing, just vibing.",
+              "Once you're in, just sync your aesthetic. GooFly looks at the music and colors you save to map your soul's sidetrack. No typing, just vibing.",
               "一鍵同步，秒懂你心。入到 App，只需同步你嘅美學偏好。高飛會分析你儲落嘅音樂同色調，為你解構專屬靈魂地圖。唔使填表，只需感受。"
             )}
           </p>

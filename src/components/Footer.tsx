@@ -56,7 +56,7 @@ const Footer = () => {
           {/* Top row */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6 mb-6">
             <div className="flex items-center gap-4">
-              <img src={gooflyLogo} alt="Goofly" className="h-8 rounded-xl" />
+              <img src={gooflyLogo} alt="GooFly" className="h-8 rounded-xl" />
               <a
                 href="https://www.instagram.com/goofly.io?igsh=MTcxNHBnN2o3a3M2Zg=="
                 target="_blank"
@@ -69,7 +69,7 @@ const Footer = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row items-center gap-3 text-xs text-secondary-foreground/80 font-semibold">
-              <span>© 2026 Goofly.io. {t("All rights reserved.", "版權所有。")}</span>
+              <span>© 2026 GooFly.io. {t("All rights reserved.", "版權所有。")}</span>
               <span className="hidden sm:inline">·</span>
               <button
                 onClick={() => setPrivacyOpen(!privacyOpen)}
@@ -92,7 +92,7 @@ const Footer = () => {
               >
                 <div className="bg-secondary-foreground/5 rounded-2xl p-6 sm:p-8 border border-secondary-foreground/10">
                   <h3 className="text-sm font-bold text-secondary-foreground mb-3">
-                    {t("🔒 Privacy Policy — The Goofly Promise", "🔒 私隱政策 — Goofly 承諾")}
+                    {t("🔒 Privacy Policy — The GooFly Promise", "🔒 私隱政策 — GooFly 承諾")}
                   </h3>
                   <p className="text-xs text-secondary-foreground/80 leading-relaxed font-medium">
                     {t(

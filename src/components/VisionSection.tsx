@@ -38,8 +38,8 @@ const VisionSection = () => {
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             "{t(
-              "We didn't build Goofly to help you find another famous landmark. We built it because we were tired of coming home from 'vacation' feeling more exhausted than when we left.",
-              "我哋建立 Goofly，唔係為咗幫你搵另一個著名景點。我哋建立佢，係因為我哋厭倦咗每次「放假」返嚟仲攰過出發嗰陣。"
+              "We didn't build GooFly to help you find another famous landmark. We built it because we were tired of coming home from 'vacation' feeling more exhausted than when we left.",
+              "我哋建立 GooFly，唔係為咗幫你搵另一個著名景點。我哋建立佢，係因為我哋厭倦咗每次「放假」返嚟仲攰過出發嗰陣。"
             )}"
           </motion.blockquote>
 
@@ -66,8 +66,8 @@ const VisionSection = () => {
               className="text-muted-foreground text-base sm:text-lg leading-relaxed"
             >
               {t(
-                "Goofly is our love letter to the Sidetrackers — the ones who value vibes over views and authenticity over itineraries. Kiwee, our tech-hummingbird, is more than a digital companion; it's designed to zip past the noise and find the places that speak to your soul.",
-                "Goofly 係我哋寫俾 Sidetrackers 嘅情書 — 嗰啲重視感覺多過景色、重視真實多過行程嘅人。Kiwee，我哋嘅科技蜂鳥，唔止係一個數碼夥伴；佢嘅設計就係要飛越噪音，搵到同你靈魂對話嘅地方。"
+                "GooFly is our love letter to the Sidetrackers — the ones who value vibes over views and authenticity over itineraries. Kiwee, our tech-hummingbird, is more than a digital companion; it's designed to zip past the noise and find the places that speak to your soul.",
+                "GooFly 係我哋寫俾 Sidetrackers 嘅情書 — 嗰啲重視感覺多過景色、重視真實多過行程嘅人。Kiwee，我哋嘅科技蜂鳥，唔止係一個數碼夥伴；佢嘅設計就係要飛越噪音，搵到同你靈魂對話嘅地方。"
               )}
             </motion.p>
 
@@ -101,7 +101,7 @@ const VisionSection = () => {
               transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
             />
             <p className="text-sm font-bold text-secondary tracking-wide">
-              — {t("The Goofly Founding Team", "Goofly 創始團隊")} 🧡
+              — {t("The GooFly Founding Team", "GooFly 創始團隊")} 🧡
             </p>
           </motion.div>
         </div>

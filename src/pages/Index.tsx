@@ -22,11 +22,11 @@ const Index = () => {
     <LanguageProvider>
       <div className="min-h-screen bg-background">
         <Helmet>
-          <title>Goofly | Travel is Therapy. Find Your Sidetrack.</title>
-          <meta name="description" content="Goofly matches destinations to your mood with an embedded psychological model and Kiwee, your digital travel companion. Join the Summer 2026 Beta." />
+          <title>GooFly | Travel is Therapy. Find Your Sidetrack.</title>
+          <meta name="description" content="GooFly matches destinations to your mood with an embedded psychological model and Kiwee, your digital travel companion. Join the Summer 2026 Beta." />
           <link rel="canonical" href="https://goofly.io/" />
-          <meta property="og:title" content="Goofly | Travel is Therapy. Find Your Sidetrack." />
-          <meta property="og:description" content="Goofly matches destinations to your mood with an embedded psychological model and Kiwee, your digital travel companion. Join the Summer 2026 Beta." />
+          <meta property="og:title" content="GooFly | Travel is Therapy. Find Your Sidetrack." />
+          <meta property="og:description" content="GooFly matches destinations to your mood with an embedded psychological model and Kiwee, your digital travel companion. Join the Summer 2026 Beta." />
           <meta property="og:url" content="https://goofly.io/" />
           <meta property="og:image" content="https://goofly.io/og-image.png" />
         </Helmet>

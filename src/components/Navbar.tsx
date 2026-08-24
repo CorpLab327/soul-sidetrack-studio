@@ -9,7 +9,7 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-background/80 border-b border-border">
       <div className="container flex items-center justify-between h-16">
         <div className="flex items-center gap-2">
-          <img src={gooflyLogo} alt="Goofly" className="h-10 rounded-xl" />
+          <img src={gooflyLogo} alt="GooFly" className="h-10 rounded-xl" />
         </div>
         <div className="flex items-center gap-5">
           <a href="/quiz" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors hidden sm:block">

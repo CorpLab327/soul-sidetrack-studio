@@ -12,8 +12,8 @@ const NotFound = () => {
   return (
     <div className="flex min-h-screen items-center justify-center bg-muted">
       <Helmet>
-        <title>Page Not Found | Goofly</title>
-        <meta name="description" content="The page you're looking for doesn't exist. Head back to Goofly to find your sidetrack." />
+        <title>Page Not Found | GooFly</title>
+        <meta name="description" content="The page you're looking for doesn't exist. Head back to GooFly to find your sidetrack." />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <div className="text-center">

@@ -39,8 +39,8 @@ const AdminLogin = ({ onLogin }: { onLogin: (email: string, password: string) =>
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-card p-4">
       <Helmet>
-        <title>Goofly Admin</title>
-        <meta name="description" content="Goofly internal admin dashboard." />
+        <title>GooFly Admin</title>
+        <meta name="description" content="GooFly internal admin dashboard." />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <motion.div
@@ -50,7 +50,7 @@ const AdminLogin = ({ onLogin }: { onLogin: (email: string, password: string) =>
       >
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold font-display">🔒 Admin Dashboard</h1>
-          <p className="text-muted-foreground mt-2 text-sm">Goofly CMS — Authorized access only</p>
+          <p className="text-muted-foreground mt-2 text-sm">GooFly CMS — Authorized access only</p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -298,15 +298,15 @@ const AdminDashboard = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Goofly Admin</title>
-        <meta name="description" content="Goofly internal admin dashboard." />
+        <title>GooFly Admin</title>
+        <meta name="description" content="GooFly internal admin dashboard." />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       {/* Top bar */}
       <div className="sticky top-0 z-50 bg-card/80 backdrop-blur-md border-b border-border px-4 py-3">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold font-display">✏️ Goofly CMS</h1>
+            <h1 className="text-xl font-bold font-display">✏️ GooFly CMS</h1>
             <p className="text-xs text-muted-foreground">{session.user.email}</p>
           </div>
           <button

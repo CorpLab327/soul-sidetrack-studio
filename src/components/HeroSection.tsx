@@ -2,7 +2,6 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
 import { useCms } from "@/hooks/useCms";
-import { Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -70,8 +69,8 @@ const HeroSection = () => {
   };
 
   const shareText = explorerNumber
-    ? `I just joined the Goofly Founding Crew. Explorer #${explorerNumber} reporting for duty! 🚀 @goofly.io`
-    : `I just joined the Goofly Founding Crew! 🚀 @goofly.io`;
+    ? `I just joined the GooFly Founding Crew. Explorer #${explorerNumber} reporting for duty! 🚀 @goofly.io`
+    : `I just joined the GooFly Founding Crew! 🚀 @goofly.io`;
   const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
 
   const threadsText = explorerNumber
@@ -94,21 +93,9 @@ const HeroSection = () => {
             transition={{ duration: 0.8, type: "spring", stiffness: 80 }}
             className="flex-1 text-center lg:text-left"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 border-2 border-primary/20 mb-8"
-            >
-              <Sparkles className="w-4 h-4 text-primary" />
-              <span className="text-sm font-semibold text-primary">
-                {c("hero_badge", "Your Vibe, Your Rules ✨", "你嘅 Vibe，你話事 ✨")}
-              </span>
-            </motion.div>
-
             <h1 className="text-5xl sm:text-7xl font-bold leading-tight mb-4">
               <span className="text-foreground">
-                {c("hero_title_1", "Goofly: ", "高飛：")}
+                {c("hero_title_1", "GooFly: ", "高飛：")}
               </span>
               <span className="gradient-text-orange">
                 {c("hero_title_2", "Own the Sidetrack.", "主宰你嘅非主流地圖。")}
@@ -121,8 +108,8 @@ const HeroSection = () => {
             <p className="text-sm sm:text-base text-zinc-500 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0 tracking-tight">
               {c(
                 "hero_moat",
-                "Because a cold productivity algorithm can't cure your burnout. Goofly runs on our own embedded psychological LLM—designed to understand human sensibility, not just scrape search data.",
-                "冰冷嘅生產力演算法醫唔到你嘅 burnout。Goofly 搭載我哋自家嵌入式心理 LLM——為理解人類感性而生，唔係淨係爬搜尋數據。"
+                "Because a cold productivity algorithm can't cure your burnout. GooFly runs on our own embedded psychological LLM—designed to understand human sensibility, not just scrape search data.",
+                "冰冷嘅生產力演算法醫唔到你嘅 burnout。GooFly 搭載我哋自家嵌入式心理 LLM——為理解人類感性而生，唔係淨係爬搜尋數據。"
               )}
             </p>
 

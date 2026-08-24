@@ -187,7 +187,7 @@ const Quiz = () => {
               </button>
             )}
             <Link to="/" aria-label="Go back to home">
-              <img src={gooflyLogo} alt="Goofly" className="h-8 rounded-lg" />
+              <img src={gooflyLogo} alt="GooFly" className="h-8 rounded-lg" />
             </Link>
           </div>
           <button
@@ -211,7 +211,7 @@ const Quiz = () => {
               transition={{ duration: 0.35 }}
               className="min-h-[calc(100vh-3.5rem)] flex flex-col items-center justify-center text-center"
             >
-              <img src={gooflyLogo} alt="Goofly logo" className="h-20 rounded-2xl mb-8 shadow-lg" />
+              <img src={gooflyLogo} alt="GooFly logo" className="h-20 rounded-2xl mb-8 shadow-lg" />
               <h1 className="text-4xl font-display font-bold text-foreground leading-tight mb-4">
                 {t("你是哪一型旅人？", "What kind of traveller are you?")}
               </h1>

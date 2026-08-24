@@ -26,8 +26,8 @@ const BeyondAlgorithmSection = () => {
           <p className="mt-5 text-base sm:text-lg text-zinc-500 leading-relaxed">
             {c(
               "beyond_sub",
-              "Generic AI acts like a tourist brochure. Goofly operates on human empathy.",
-              "普通 AI 好似旅遊小冊子。Goofly 運行於人類共情之上。"
+              "Generic AI acts like a tourist brochure. GooFly operates on human empathy.",
+              "普通 AI 好似旅遊小冊子。GooFly 運行於人類共情之上。"
             )}
           </p>
         </motion.div>
@@ -81,12 +81,12 @@ const BeyondAlgorithmSection = () => {
             <div className="absolute -inset-px rounded-3xl bg-gradient-to-br from-primary/20 via-transparent to-secondary/20 pointer-events-none opacity-60" />
 
             <div className="relative text-xs font-semibold tracking-widest uppercase text-primary mb-4">
-              {t("The Goofly Way", "Goofly 之道")}
+              {t("The GooFly Way", "GooFly 之道")}
             </div>
             <h3 className="relative text-2xl sm:text-3xl font-bold text-foreground mb-6 tracking-tight">
               {t("✨ Human Sensibility", "✨ 人性感知")}
               <span className="block text-sm font-medium text-primary/80 mt-1 tracking-wide">
-                {t("(Goofly Engine)", "(Goofly 引擎)")}
+                {t("(GooFly Engine)", "(GooFly 引擎)")}
               </span>
             </h3>
 
@@ -125,8 +125,8 @@ const BeyondAlgorithmSection = () => {
                 {t("Proprietary Moat Architecture:", "自主護城河架構：")}
               </span>{" "}
               {t(
-                "Goofly does not use third-party API wrappers. Our independent, embedded model integrates advanced semantic NLP with behavioral psychology to map destinations to human mood.",
-                "Goofly 唔用第三方 API 包裝。我哋自主嵌入式模型整合語意 NLP 同行為心理學，將目的地映射到人類情緒。"
+                "GooFly does not use third-party API wrappers. Our independent, embedded model integrates advanced semantic NLP with behavioral psychology to map destinations to human mood.",
+                "GooFly 唔用第三方 API 包裝。我哋自主嵌入式模型整合語意 NLP 同行為心理學，將目的地映射到人類情緒。"
               )}
             </p>
           </div>
