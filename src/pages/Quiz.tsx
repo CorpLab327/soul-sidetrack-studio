@@ -53,7 +53,7 @@ const Quiz = () => {
 
   const start = () => {
     track("quiz_start", undefined, lang);
-    setScreen("email");
+    setScreen("quiz");
   };
 
   const answer = (letter: string) => {
@@ -73,7 +73,7 @@ const Quiz = () => {
 
   const back = () => {
     if (current === 0) {
-      setScreen("email");
+      setScreen("landing");
       return;
     }
     setDirection(-1);
@@ -89,7 +89,7 @@ const Quiz = () => {
     setScreen("landing");
   };
 
-  // Pre-quiz email capture: validate, then let the quiz begin.
+  // After the quiz: validate email, then save result and send report.
   const submitEmail = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = email.trim().toLowerCase();
@@ -99,14 +99,15 @@ const Quiz = () => {
     }
     setEmailError(false);
     setEmail(trimmed);
-    track("email_submit", undefined, lang);
-    setScreen("quiz");
+    if (resultType) {
+      void finalizeResult(resultType, trimmed);
+    }
   };
 
-  // After the last question: save the result and best-effort email the report.
-  const finalizeResult = async (type: string) => {
+  // Save the result and best-effort email the report.
+  const finalizeResult = async (type: string, resultEmail?: string) => {
     const res = TYPES[type];
-    const trimmed = email.trim().toLowerCase();
+    const trimmed = (resultEmail ?? email).trim().toLowerCase();
     if (!res || !emailRegex.test(trimmed)) return;
     setEmailState("sending");
 
@@ -119,6 +120,8 @@ const Quiz = () => {
         opted_in: optedIn,
       });
       if (error) throw error;
+
+      track("email_submit", type, lang);
 
       // Best-effort: generate PDF and send report email. Download always works regardless.
       try {
