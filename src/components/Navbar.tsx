@@ -3,7 +3,7 @@ import { Globe, Instagram } from "lucide-react";
 import gooflyLogo from "@/assets/goofly-logo.jpeg";
 
 const Navbar = () => {
-  const { lang, toggle, t } = useLang();
+  const { lang, toggle } = useLang();
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-background/80 border-b border-border">
