@@ -17,7 +17,7 @@ import {
 import { downloadQuizPdf, generateQuizPdfBlob, blobToBase64 } from "@/lib/quizPdf";
 import gooflyLogo from "@/assets/goofly-logo.jpeg";
 
-type Screen = "landing" | "email" | "quiz" | "result";
+type Screen = "landing" | "quiz" | "result";
 
 const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -53,7 +53,7 @@ const Quiz = () => {
 
   const start = () => {
     track("quiz_start", undefined, lang);
-    setScreen("email");
+    setScreen("quiz");
   };
 
   const answer = (letter: string) => {
@@ -73,7 +73,7 @@ const Quiz = () => {
 
   const back = () => {
     if (current === 0) {
-      setScreen("email");
+      setScreen("landing");
       return;
     }
     setDirection(-1);
@@ -89,7 +89,7 @@ const Quiz = () => {
     setScreen("landing");
   };
 
-  // Pre-quiz email capture: validate, then let the quiz begin.
+  // After the quiz: validate email, then save result and send report.
   const submitEmail = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = email.trim().toLowerCase();
@@ -99,14 +99,15 @@ const Quiz = () => {
     }
     setEmailError(false);
     setEmail(trimmed);
-    track("email_submit", undefined, lang);
-    setScreen("quiz");
+    if (resultType) {
+      void finalizeResult(resultType, trimmed);
+    }
   };
 
-  // After the last question: save the result and best-effort email the report.
-  const finalizeResult = async (type: string) => {
+  // Save the result and best-effort email the report.
+  const finalizeResult = async (type: string, resultEmail?: string) => {
     const res = TYPES[type];
-    const trimmed = email.trim().toLowerCase();
+    const trimmed = (resultEmail ?? email).trim().toLowerCase();
     if (!res || !emailRegex.test(trimmed)) return;
     setEmailState("sending");
 
@@ -119,6 +120,8 @@ const Quiz = () => {
         opted_in: optedIn,
       });
       if (error) throw error;
+
+      track("email_submit", type, lang);
 
       // Best-effort: generate PDF and send report email. Download always works regardless.
       try {
@@ -177,9 +180,9 @@ const Quiz = () => {
       <header className="sticky top-0 z-40 backdrop-blur-xl bg-background/80 border-b border-border">
         <div className="max-w-md mx-auto flex items-center justify-between h-14 px-4">
           <div className="flex items-center gap-2">
-            {(screen === "quiz" || screen === "email") && (
+            {screen === "quiz" && (
               <button
-                onClick={() => (screen === "email" ? setScreen("landing") : back())}
+                onClick={() => back()}
                 aria-label={t("返回", "Back")}
                 className="p-2 -ml-2 rounded-full hover:bg-muted transition-colors"
               >
@@ -230,68 +233,6 @@ const Quiz = () => {
             </motion.div>
           )}
 
-          {/* ─── Screen 2: Email capture (before the first question) ─── */}
-          {screen === "email" && (
-            <motion.div
-              key="email"
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.35 }}
-              className="min-h-[calc(100vh-3.5rem)] flex flex-col justify-center"
-            >
-              <form onSubmit={submitEmail} className="space-y-6 max-w-xs mx-auto w-full">
-                <div className="text-center space-y-3">
-                  <div className="text-5xl">📮</div>
-                  <h2 className="text-2xl font-display font-bold text-foreground leading-snug">
-                    {t("開始之前，留低你嘅電郵", "Before we start, drop your email")}
-                  </h2>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {t(
-                      "做完測驗，我哋會將你嘅專屬旅遊人格報告寄畀你",
-                      "We'll send your personal travel personality report to your inbox right after the quiz."
-                    )}
-                  </p>
-                </div>
-                <div className="space-y-2">
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      setEmailError(false);
-                    }}
-                    placeholder={t("你嘅電郵", "Your email")}
-                    required
-                    maxLength={255}
-                    className={`w-full px-4 py-3.5 rounded-xl border-2 bg-background text-foreground focus:border-primary focus:outline-none transition-colors ${
-                      emailError ? "border-destructive" : "border-border"
-                    }`}
-                  />
-                  {emailError && (
-                    <p className="text-sm font-semibold text-destructive">
-                      {t("請輸入有效嘅電郵地址", "Please enter a valid email address")}
-                    </p>
-                  )}
-                </div>
-                <label className="flex items-start gap-2.5 text-sm text-muted-foreground cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={optedIn}
-                    onChange={(e) => setOptedIn(e.target.checked)}
-                    className="mt-0.5 w-4 h-4 accent-primary"
-                  />
-                  {t("我願意收到 GooFly 嘅最新消息", "I'd like to receive GooFly updates")}
-                </label>
-                <button
-                  type="submit"
-                  className="w-full py-4 rounded-full bg-primary text-primary-foreground font-display font-bold text-xl btn-bouncy glow-orange"
-                >
-                  {t("開始測驗 →", "Start the quiz →")}
-                </button>
-              </form>
-            </motion.div>
-          )}
 
           {/* ─── Screen 3: Questions ─── */}
           {screen === "quiz" && (
@@ -448,7 +389,7 @@ const Quiz = () => {
                   </button>
                 </div>
 
-                {/* Report email status */}
+                {/* Report email capture */}
                 <div className="bg-card rounded-2xl border-2 border-primary/20 p-6 mt-4">
                   {emailState === "sending" ? (
                     <div className="text-center space-y-3">
@@ -468,24 +409,54 @@ const Quiz = () => {
                       <p className="font-display font-bold text-lg text-foreground">
                         {t("已寄出！請查看你嘅信箱 📮", "Sent! Check your inbox 📮")}
                       </p>
-                      <button
-                        onClick={download}
-                        disabled={downloading}
-                        className="w-full py-3 rounded-full border-2 border-primary text-primary font-bold flex items-center justify-center gap-2 hover:bg-primary/5 transition-colors disabled:opacity-50"
-                      >
-                        {downloading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-                        {t("下載我嘅報告", "Download my report")}
-                      </button>
                     </div>
                   ) : (
-                    <div className="text-center space-y-2">
-                      <p className="font-display font-bold text-lg text-foreground">
-                        {t("報告寄唔出 😢", "Couldn't send the report 😢")}
-                      </p>
-                      <p className="text-sm text-muted-foreground">
-                        {t("冇問題 — 你可以直接喺下面下載", "No worries — you can download it directly below.")}
-                      </p>
-                    </div>
+                    <form onSubmit={submitEmail} className="space-y-4">
+                      <div className="text-center space-y-2">
+                        <p className="font-display font-bold text-lg text-foreground">
+                          {t("留低電郵，收取完整報告", "Drop your email for the full report")}
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                          {t("我哋會將你嘅專屬旅遊人格報告寄畀你", "We'll send your personal travel personality report to your inbox.")}
+                        </p>
+                      </div>
+                      <div className="space-y-2">
+                        <input
+                          type="email"
+                          value={email}
+                          onChange={(e) => {
+                            setEmail(e.target.value);
+                            setEmailError(false);
+                          }}
+                          placeholder={t("你嘅電郵", "Your email")}
+                          required
+                          maxLength={255}
+                          className={`w-full px-4 py-3.5 rounded-xl border-2 bg-background text-foreground focus:border-primary focus:outline-none transition-colors ${
+                            emailError ? "border-destructive" : "border-border"
+                          }`}
+                        />
+                        {emailError && (
+                          <p className="text-sm font-semibold text-destructive">
+                            {t("請輸入有效嘅電郵地址", "Please enter a valid email address")}
+                          </p>
+                        )}
+                      </div>
+                      <label className="flex items-start gap-2.5 text-sm text-muted-foreground cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={optedIn}
+                          onChange={(e) => setOptedIn(e.target.checked)}
+                          className="mt-0.5 w-4 h-4 accent-primary"
+                        />
+                        {t("我願意收到 GooFly 嘅最新消息", "I'd like to receive GooFly updates")}
+                      </label>
+                      <button
+                        type="submit"
+                        className="w-full py-3.5 rounded-full bg-primary text-primary-foreground font-display font-bold text-lg btn-bouncy glow-orange"
+                      >
+                        {t("寄報告畀我 →", "Send me my report →")}
+                      </button>
+                    </form>
                   )}
                 </div>
 
