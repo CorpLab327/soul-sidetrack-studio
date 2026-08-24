@@ -1,5 +1,5 @@
 import { jsPDF } from "jspdf";
-import { TYPES, BEST_MATCH_REASON, EASY_MATCH_REASON, type QuizLang } from "@/data/quizData";
+import { TYPES, TYPE_IMAGES, BEST_MATCH_REASON, EASY_MATCH_REASON, type QuizLang } from "@/data/quizData";
 import logoUrl from "@/assets/goofly-logo.jpeg";
 
 const W = 1240; // A4 @ ~150dpi
@@ -99,6 +99,31 @@ async function renderReportCanvas(typeCode: string, lang: QuizLang): Promise<HTM
     180,
     76
   );
+
+  // Kiwee mascot for this personality type (top-right of the type code)
+  try {
+    const mascotSrc = TYPE_IMAGES[typeCode];
+    if (mascotSrc) {
+      const mascot = await loadImage(mascotSrc);
+      const mSize = 250;
+      const mx = W - 340;
+      const my = 190;
+      // soft sky-blue bubble behind the mascot
+      ctx.save();
+      ctx.fillStyle = "#EAFBFD";
+      ctx.beginPath();
+      ctx.arc(mx + mSize / 2, my + mSize / 2, mSize / 2 + 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      // keep the mascot's aspect ratio inside the bubble
+      const scale = Math.min(mSize / mascot.width, mSize / mascot.height);
+      const dw = mascot.width * scale;
+      const dh = mascot.height * scale;
+      ctx.drawImage(mascot, mx + (mSize - dw) / 2, my + (mSize - dh) / 2, dw, dh);
+    }
+  } catch {
+    // mascot optional — continue without it
+  }
 
   // Type code
   ctx.textAlign = "center";
