@@ -170,6 +170,45 @@ serve(async (req) => {
       });
     }
 
+    // Send a copy of the report to the GooFly team (best-effort — never fail the
+    // user's request if this one bounces).
+    const TEAM_EMAIL = Deno.env.get("TEAM_EMAIL") ?? "info@goofly.io";
+    try {
+      const copyPayload: Record<string, unknown> = {
+        from: "GooFly Quiz <info@goofly.io>",
+        to: [TEAM_EMAIL],
+        subject: `[Quiz Report Copy] ${email} → ${typeCode}`,
+        html: `
+        <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto;">
+          <h2 style="color: #ff751f;">New quiz report sent 📬</h2>
+          <p><strong>Recipient:</strong> ${escapeHtml(email)}</p>
+          <p><strong>Result:</strong> ${typeCode} · ${safeTypeName}</p>
+          <p><strong>Ideal buddy:</strong> ${buddyCode} · ${safeBuddyName}</p>
+          <p><strong>Language:</strong> ${language}</p>
+          <p><strong>Sent at:</strong> ${new Date().toISOString()}</p>
+          <p style="color: #5b6470;">The exact PDF report sent to the user is attached.</p>
+        </div>`,
+      };
+      if (pdfBase64) {
+        copyPayload.attachments = [
+          { filename: `goofly-report-${typeCode}.pdf`, content: pdfBase64 },
+        ];
+      }
+      const copyRes = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${RESEND_API_KEY}`,
+        },
+        body: JSON.stringify(copyPayload),
+      });
+      if (!copyRes.ok) {
+        console.error("Team copy failed:", await copyRes.text());
+      }
+    } catch (copyErr) {
+      console.error("Team copy error:", copyErr);
+    }
+
     return new Response(JSON.stringify({ success: true, id: resendData.id }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
