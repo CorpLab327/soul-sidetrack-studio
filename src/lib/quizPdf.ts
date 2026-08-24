@@ -105,9 +105,9 @@ async function renderReportCanvas(typeCode: string, lang: QuizLang): Promise<HTM
     const mascotSrc = TYPE_IMAGES[typeCode];
     if (mascotSrc) {
       const mascot = await loadImage(mascotSrc);
-      const mSize = 250;
-      const mx = W - 340;
-      const my = 190;
+      const mSize = 200;
+      const mx = W - 300;
+      const my = 175;
       // soft sky-blue bubble behind the mascot
       ctx.save();
       ctx.fillStyle = "#EAFBFD";
