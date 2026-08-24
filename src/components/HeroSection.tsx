@@ -2,7 +2,6 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
 import { useCms } from "@/hooks/useCms";
-import { Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -94,7 +93,6 @@ const HeroSection = () => {
             transition={{ duration: 0.8, type: "spring", stiffness: 80 }}
             className="flex-1 text-center lg:text-left"
           >
-
             <h1 className="text-5xl sm:text-7xl font-bold leading-tight mb-4">
               <span className="text-foreground">
                 {c("hero_title_1", "GooFly: ", "高飛：")}
