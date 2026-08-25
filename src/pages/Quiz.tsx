@@ -16,8 +16,9 @@ import {
 } from "@/data/quizData";
 import { downloadQuizPdf, generateQuizPdfBlob, blobToBase64 } from "@/lib/quizPdf";
 import gooflyLogo from "@/assets/goofly-logo.jpeg";
+import kiweeHeart from "@/assets/kiwee-heart.png";
 
-type Screen = "landing" | "quiz" | "result";
+type Screen = "landing" | "quiz" | "email_gate" | "result";
 
 const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
