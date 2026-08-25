@@ -468,76 +468,15 @@ const Quiz = () => {
                   </button>
                 </div>
 
-                {/* Report email capture */}
-                <div className="bg-card rounded-2xl border-2 border-primary/20 p-6 mt-4">
-                  {emailState === "sending" ? (
-                    <div className="text-center space-y-3">
-                      <Loader2 className="w-7 h-7 text-primary animate-spin mx-auto" />
-                      <p className="font-display font-bold text-lg text-foreground">
-                        {t("正在整緊你嘅報告…", "Preparing your report…")}
-                      </p>
-                      <p className="text-sm text-muted-foreground">
-                        {t("好快就會寄去你嘅信箱", "It'll land in your inbox in a moment.")}
-                      </p>
-                    </div>
-                  ) : emailState === "done" ? (
-                    <div className="text-center space-y-4">
-                      <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
-                        <Check className="w-7 h-7 text-primary" />
-                      </div>
-                      <p className="font-display font-bold text-lg text-foreground">
-                        {t("已寄出！請查看你嘅信箱 📮", "Sent! Check your inbox 📮")}
-                      </p>
-                    </div>
-                  ) : (
-                    <form onSubmit={submitEmail} className="space-y-4">
-                      <div className="text-center space-y-2">
-                        <p className="font-display font-bold text-lg text-foreground">
-                          {t("留低電郵，收取完整報告", "Drop your email for the full report")}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                          {t("我哋會將你嘅專屬旅遊人格報告寄畀你", "We'll send your personal travel personality report to your inbox.")}
-                        </p>
-                      </div>
-                      <div className="space-y-2">
-                        <input
-                          type="email"
-                          value={email}
-                          onChange={(e) => {
-                            setEmail(e.target.value);
-                            setEmailError(false);
-                          }}
-                          placeholder={t("你嘅電郵", "Your email")}
-                          required
-                          maxLength={255}
-                          className={`w-full px-4 py-3.5 rounded-xl border-2 bg-background text-foreground focus:border-primary focus:outline-none transition-colors ${
-                            emailError ? "border-destructive" : "border-border"
-                          }`}
-                        />
-                        {emailError && (
-                          <p className="text-sm font-semibold text-destructive">
-                            {t("請輸入有效嘅電郵地址", "Please enter a valid email address")}
-                          </p>
-                        )}
-                      </div>
-                      <label className="flex items-start gap-2.5 text-sm text-muted-foreground cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={optedIn}
-                          onChange={(e) => setOptedIn(e.target.checked)}
-                          className="mt-0.5 w-4 h-4 accent-primary"
-                        />
-                        {t("我願意收到 GooFly 嘅最新消息", "I'd like to receive GooFly updates")}
-                      </label>
-                      <button
-                        type="submit"
-                        className="w-full py-3.5 rounded-full bg-primary text-primary-foreground font-display font-bold text-lg btn-bouncy glow-orange"
-                      >
-                        {t("寄報告畀我 →", "Send me my report →")}
-                      </button>
-                    </form>
-                  )}
-                </div>
+                {/* Report sent confirmation (email was collected on the gate screen) */}
+                {emailState === "done" && (
+                  <div className="bg-card rounded-2xl border-2 border-primary/20 p-4 mt-4 text-center">
+                    <p className="text-sm font-bold text-foreground flex items-center justify-center gap-2">
+                      <Check className="w-4 h-4 text-primary" />
+                      {t("完整報告已寄去你嘅信箱 📮", "Your full report is on its way to your inbox 📮")}
+                    </p>
+                  </div>
+                )}
 
                 {/* Download — always available regardless of email status */}
                 <button
