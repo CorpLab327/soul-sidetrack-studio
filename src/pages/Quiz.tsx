@@ -16,8 +16,9 @@ import {
 } from "@/data/quizData";
 import { downloadQuizPdf, generateQuizPdfBlob, blobToBase64 } from "@/lib/quizPdf";
 import gooflyLogo from "@/assets/goofly-logo.jpeg";
+import kiweeHeart from "@/assets/kiwee-heart.png";
 
-type Screen = "landing" | "quiz" | "result";
+type Screen = "landing" | "quiz" | "email_gate" | "result";
 
 const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -64,8 +65,8 @@ const Quiz = () => {
     if (current === QUESTIONS.length - 1) {
       const type = computeType(next);
       track("quiz_complete", type, lang);
-      setScreen("result");
-      void finalizeResult(type);
+      // Gate the result behind the email capture.
+      setScreen("email_gate");
     } else {
       setCurrent((c) => c + 1);
     }
@@ -89,8 +90,8 @@ const Quiz = () => {
     setScreen("landing");
   };
 
-  // After the quiz: validate email, then save result and send report.
-  const submitEmail = (e: React.FormEvent) => {
+  // Email gate: validate, save + send report, then unlock the result screen.
+  const submitEmail = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = email.trim().toLowerCase();
     if (!emailRegex.test(trimmed)) {
@@ -99,9 +100,11 @@ const Quiz = () => {
     }
     setEmailError(false);
     setEmail(trimmed);
+    setEmailState("sending");
     if (resultType) {
-      void finalizeResult(resultType, trimmed);
+      await finalizeResult(resultType, trimmed);
     }
+    setScreen("result");
   };
 
   // Save the result and best-effort email the report.
@@ -275,7 +278,83 @@ const Quiz = () => {
             </motion.div>
           )}
 
-          {/* ─── Screen 3: Result + Email capture ─── */}
+          {/* ─── Screen: Email gate (unlock result) ─── */}
+          {screen === "email_gate" && (
+            <motion.div
+              key="email-gate"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.35 }}
+              className="min-h-[calc(100vh-3.5rem)] flex flex-col items-center justify-center"
+            >
+              <motion.img
+                src={kiweeHeart}
+                alt="Kiwee"
+                initial={{ scale: 0.6, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: "spring", stiffness: 220, damping: 14 }}
+                className="w-32 h-32 object-contain mb-6 drop-shadow-xl"
+              />
+              <h2 className="text-3xl font-display font-bold text-foreground text-center leading-tight mb-3">
+                {t("你嘅旅遊人格出咗嚟啦！", "Your travel personality is ready!")}
+              </h2>
+              <p className="text-muted-foreground text-center mb-8 max-w-xs">
+                {t(
+                  "留低電郵，即刻解鎖你嘅結果，仲會寄份完整報告畀你",
+                  "Drop your email to unlock your result — we'll send the full report to your inbox too."
+                )}
+              </p>
+              <form onSubmit={submitEmail} className="w-full space-y-4">
+                <div className="space-y-2">
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      setEmailError(false);
+                    }}
+                    placeholder={t("你嘅電郵", "Your email")}
+                    required
+                    maxLength={255}
+                    className={`w-full px-4 py-3.5 rounded-xl border-2 bg-background text-foreground focus:border-primary focus:outline-none transition-colors ${
+                      emailError ? "border-destructive" : "border-border"
+                    }`}
+                  />
+                  {emailError && (
+                    <p className="text-sm font-semibold text-destructive">
+                      {t("請輸入有效嘅電郵地址", "Please enter a valid email address")}
+                    </p>
+                  )}
+                </div>
+                <label className="flex items-start gap-2.5 text-sm text-muted-foreground cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={optedIn}
+                    onChange={(e) => setOptedIn(e.target.checked)}
+                    className="mt-0.5 w-4 h-4 accent-primary"
+                  />
+                  {t("我願意收到 GooFly 嘅最新消息", "I'd like to receive GooFly updates")}
+                </label>
+                <button
+                  type="submit"
+                  disabled={emailState === "sending"}
+                  className="w-full py-4 rounded-full bg-primary text-primary-foreground font-display font-bold text-xl btn-bouncy glow-orange disabled:opacity-60 flex items-center justify-center gap-2"
+                >
+                  {emailState === "sending" ? (
+                    <>
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      {t("解鎖緊…", "Unlocking…")}
+                    </>
+                  ) : (
+                    t("解鎖我嘅結果 →", "Unlock my result →")
+                  )}
+                </button>
+              </form>
+            </motion.div>
+          )}
+
+          {/* ─── Screen 3: Result (unlocked after email) ─── */}
           {screen === "result" && result && resultType && (
             <motion.div key="result" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="pt-10">
               {/* Reveal */}
@@ -389,76 +468,15 @@ const Quiz = () => {
                   </button>
                 </div>
 
-                {/* Report email capture */}
-                <div className="bg-card rounded-2xl border-2 border-primary/20 p-6 mt-4">
-                  {emailState === "sending" ? (
-                    <div className="text-center space-y-3">
-                      <Loader2 className="w-7 h-7 text-primary animate-spin mx-auto" />
-                      <p className="font-display font-bold text-lg text-foreground">
-                        {t("正在整緊你嘅報告…", "Preparing your report…")}
-                      </p>
-                      <p className="text-sm text-muted-foreground">
-                        {t("好快就會寄去你嘅信箱", "It'll land in your inbox in a moment.")}
-                      </p>
-                    </div>
-                  ) : emailState === "done" ? (
-                    <div className="text-center space-y-4">
-                      <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
-                        <Check className="w-7 h-7 text-primary" />
-                      </div>
-                      <p className="font-display font-bold text-lg text-foreground">
-                        {t("已寄出！請查看你嘅信箱 📮", "Sent! Check your inbox 📮")}
-                      </p>
-                    </div>
-                  ) : (
-                    <form onSubmit={submitEmail} className="space-y-4">
-                      <div className="text-center space-y-2">
-                        <p className="font-display font-bold text-lg text-foreground">
-                          {t("留低電郵，收取完整報告", "Drop your email for the full report")}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                          {t("我哋會將你嘅專屬旅遊人格報告寄畀你", "We'll send your personal travel personality report to your inbox.")}
-                        </p>
-                      </div>
-                      <div className="space-y-2">
-                        <input
-                          type="email"
-                          value={email}
-                          onChange={(e) => {
-                            setEmail(e.target.value);
-                            setEmailError(false);
-                          }}
-                          placeholder={t("你嘅電郵", "Your email")}
-                          required
-                          maxLength={255}
-                          className={`w-full px-4 py-3.5 rounded-xl border-2 bg-background text-foreground focus:border-primary focus:outline-none transition-colors ${
-                            emailError ? "border-destructive" : "border-border"
-                          }`}
-                        />
-                        {emailError && (
-                          <p className="text-sm font-semibold text-destructive">
-                            {t("請輸入有效嘅電郵地址", "Please enter a valid email address")}
-                          </p>
-                        )}
-                      </div>
-                      <label className="flex items-start gap-2.5 text-sm text-muted-foreground cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={optedIn}
-                          onChange={(e) => setOptedIn(e.target.checked)}
-                          className="mt-0.5 w-4 h-4 accent-primary"
-                        />
-                        {t("我願意收到 GooFly 嘅最新消息", "I'd like to receive GooFly updates")}
-                      </label>
-                      <button
-                        type="submit"
-                        className="w-full py-3.5 rounded-full bg-primary text-primary-foreground font-display font-bold text-lg btn-bouncy glow-orange"
-                      >
-                        {t("寄報告畀我 →", "Send me my report →")}
-                      </button>
-                    </form>
-                  )}
-                </div>
+                {/* Report sent confirmation (email was collected on the gate screen) */}
+                {emailState === "done" && (
+                  <div className="bg-card rounded-2xl border-2 border-primary/20 p-4 mt-4 text-center">
+                    <p className="text-sm font-bold text-foreground flex items-center justify-center gap-2">
+                      <Check className="w-4 h-4 text-primary" />
+                      {t("完整報告已寄去你嘅信箱 📮", "Your full report is on its way to your inbox 📮")}
+                    </p>
+                  </div>
+                )}
 
                 {/* Download — always available regardless of email status */}
                 <button
