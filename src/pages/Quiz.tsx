@@ -278,7 +278,83 @@ const Quiz = () => {
             </motion.div>
           )}
 
-          {/* ─── Screen 3: Result + Email capture ─── */}
+          {/* ─── Screen: Email gate (unlock result) ─── */}
+          {screen === "email_gate" && (
+            <motion.div
+              key="email-gate"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.35 }}
+              className="min-h-[calc(100vh-3.5rem)] flex flex-col items-center justify-center"
+            >
+              <motion.img
+                src={kiweeHeart}
+                alt="Kiwee"
+                initial={{ scale: 0.6, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: "spring", stiffness: 220, damping: 14 }}
+                className="w-32 h-32 object-contain mb-6 drop-shadow-xl"
+              />
+              <h2 className="text-3xl font-display font-bold text-foreground text-center leading-tight mb-3">
+                {t("你嘅旅遊人格出咗嚟啦！", "Your travel personality is ready!")}
+              </h2>
+              <p className="text-muted-foreground text-center mb-8 max-w-xs">
+                {t(
+                  "留低電郵，即刻解鎖你嘅結果，仲會寄份完整報告畀你",
+                  "Drop your email to unlock your result — we'll send the full report to your inbox too."
+                )}
+              </p>
+              <form onSubmit={submitEmail} className="w-full space-y-4">
+                <div className="space-y-2">
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      setEmailError(false);
+                    }}
+                    placeholder={t("你嘅電郵", "Your email")}
+                    required
+                    maxLength={255}
+                    className={`w-full px-4 py-3.5 rounded-xl border-2 bg-background text-foreground focus:border-primary focus:outline-none transition-colors ${
+                      emailError ? "border-destructive" : "border-border"
+                    }`}
+                  />
+                  {emailError && (
+                    <p className="text-sm font-semibold text-destructive">
+                      {t("請輸入有效嘅電郵地址", "Please enter a valid email address")}
+                    </p>
+                  )}
+                </div>
+                <label className="flex items-start gap-2.5 text-sm text-muted-foreground cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={optedIn}
+                    onChange={(e) => setOptedIn(e.target.checked)}
+                    className="mt-0.5 w-4 h-4 accent-primary"
+                  />
+                  {t("我願意收到 GooFly 嘅最新消息", "I'd like to receive GooFly updates")}
+                </label>
+                <button
+                  type="submit"
+                  disabled={emailState === "sending"}
+                  className="w-full py-4 rounded-full bg-primary text-primary-foreground font-display font-bold text-xl btn-bouncy glow-orange disabled:opacity-60 flex items-center justify-center gap-2"
+                >
+                  {emailState === "sending" ? (
+                    <>
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      {t("解鎖緊…", "Unlocking…")}
+                    </>
+                  ) : (
+                    t("解鎖我嘅結果 →", "Unlock my result →")
+                  )}
+                </button>
+              </form>
+            </motion.div>
+          )}
+
+          {/* ─── Screen 3: Result (unlocked after email) ─── */}
           {screen === "result" && result && resultType && (
             <motion.div key="result" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="pt-10">
               {/* Reveal */}
