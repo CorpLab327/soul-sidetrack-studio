@@ -65,8 +65,8 @@ const Quiz = () => {
     if (current === QUESTIONS.length - 1) {
       const type = computeType(next);
       track("quiz_complete", type, lang);
-      setScreen("result");
-      void finalizeResult(type);
+      // Gate the result behind the email capture.
+      setScreen("email_gate");
     } else {
       setCurrent((c) => c + 1);
     }
@@ -90,8 +90,8 @@ const Quiz = () => {
     setScreen("landing");
   };
 
-  // After the quiz: validate email, then save result and send report.
-  const submitEmail = (e: React.FormEvent) => {
+  // Email gate: validate, save + send report, then unlock the result screen.
+  const submitEmail = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = email.trim().toLowerCase();
     if (!emailRegex.test(trimmed)) {
@@ -100,9 +100,11 @@ const Quiz = () => {
     }
     setEmailError(false);
     setEmail(trimmed);
+    setEmailState("sending");
     if (resultType) {
-      void finalizeResult(resultType, trimmed);
+      await finalizeResult(resultType, trimmed);
     }
+    setScreen("result");
   };
 
   // Save the result and best-effort email the report.
