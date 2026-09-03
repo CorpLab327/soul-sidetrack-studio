@@ -79,6 +79,14 @@ const Footer = () => {
                 {privacyOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
               </button>
             </div>
+
+            {/* Suenos Group Limited disclaimer */}
+            <div className="text-center sm:text-right text-[10px] text-secondary-foreground/60 font-semibold mt-2 sm:mt-0">
+              {t(
+                "GooFly is a brand of Suenos Group Limited. @suenos group limited all rights reserved.",
+                "GooFly 係 Suenos Group Limited 旗下品牌。@suenos group limited 版權所有。"
+              )}
+            </div>
           </div>
 
           {/* Privacy Policy expandable */}
