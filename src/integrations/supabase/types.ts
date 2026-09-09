@@ -14,6 +14,57 @@ export type Database = {
   }
   public: {
     Tables: {
+      blog_posts: {
+        Row: {
+          body_en: string
+          body_zh: string
+          cover_image_url: string
+          created_at: string
+          excerpt_en: string
+          excerpt_zh: string
+          id: string
+          published: boolean
+          published_at: string
+          slug: string
+          tag: string
+          title_en: string
+          title_zh: string
+          updated_at: string
+        }
+        Insert: {
+          body_en?: string
+          body_zh?: string
+          cover_image_url?: string
+          created_at?: string
+          excerpt_en?: string
+          excerpt_zh?: string
+          id?: string
+          published?: boolean
+          published_at?: string
+          slug: string
+          tag?: string
+          title_en?: string
+          title_zh?: string
+          updated_at?: string
+        }
+        Update: {
+          body_en?: string
+          body_zh?: string
+          cover_image_url?: string
+          created_at?: string
+          excerpt_en?: string
+          excerpt_zh?: string
+          id?: string
+          published?: boolean
+          published_at?: string
+          slug?: string
+          tag?: string
+          title_en?: string
+          title_zh?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       quiz_events: {
         Row: {
           created_at: string
