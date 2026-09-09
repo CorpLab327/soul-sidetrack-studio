@@ -7,7 +7,12 @@ import Index from "./pages/Index.tsx";
 import Admin from "./pages/Admin.tsx";
 import Quiz from "./pages/Quiz.tsx";
 import WhereToTravelQuiz from "./pages/WhereToTravelQuiz.tsx";
+import Features from "./pages/Features.tsx";
+import Story from "./pages/Story.tsx";
+import Blog from "./pages/Blog.tsx";
+import BlogPost from "./pages/BlogPost.tsx";
 import NotFound from "./pages/NotFound.tsx";
+
 
 const queryClient = new QueryClient();
 
