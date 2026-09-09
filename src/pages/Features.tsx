@@ -5,7 +5,6 @@ import Navbar from "@/components/Navbar";
 import AppScreensGallery from "@/components/AppScreensGallery";
 import VibeCheckSection from "@/components/VibeCheckSection";
 import BeyondAlgorithmSection from "@/components/BeyondAlgorithmSection";
-import AppExperienceSection from "@/components/AppExperienceSection";
 import HowWeRollSection from "@/components/HowWeRollSection";
 import SideQuestSection from "@/components/SideQuestSection";
 import AutoVlogSection from "@/components/AutoVlogSection";
@@ -45,7 +44,6 @@ const FeaturesContent = () => {
 
       <VibeCheckSection />
       <BeyondAlgorithmSection />
-      <AppExperienceSection />
       <HowWeRollSection />
       <SideQuestSection />
       <AutoVlogSection />
