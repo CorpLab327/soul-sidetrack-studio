@@ -14,9 +14,13 @@ interface SitemapEntry {
 
 const entries: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
+  { path: "/features", changefreq: "monthly", priority: "0.9" },
+  { path: "/story", changefreq: "monthly", priority: "0.7" },
+  { path: "/blog", changefreq: "weekly", priority: "0.8" },
   { path: "/quiz", changefreq: "monthly", priority: "0.8" },
   { path: "/where-to-travel-quiz", changefreq: "monthly", priority: "0.8" },
 ];
+
 
 function generateSitemap(entries: SitemapEntry[]) {
   const urls = entries.map((e) =>
