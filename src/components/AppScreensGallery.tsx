@@ -110,8 +110,12 @@ const PhoneCard = ({ screen, index }: { screen: AppScreen; index: number }) => {
         className="relative mb-6 w-full max-w-[292px] transition-transform duration-300 motion-safe:group-hover:-translate-y-2"
         style={{ aspectRatio: "519 / 944" }}
       >
+        {/* outer phone body / frame */}
         <div className="absolute -inset-2 rounded-[2.75rem] bg-foreground shadow-2xl ring-1 ring-foreground/15" />
-        <div className="absolute inset-0 overflow-hidden rounded-[2.25rem] bg-background">
+        {/* inner bezel border — keeps the top frame line visible */}
+        <div className="absolute inset-0 rounded-[2.5rem] bg-foreground" />
+        {/* screen area with a small inset so the image never touches the frame */}
+        <div className="absolute inset-[6px] overflow-hidden rounded-[2.25rem] bg-background">
           <img
             src={screen.src}
             alt={t(screen.titleEn, screen.titleZh)}
