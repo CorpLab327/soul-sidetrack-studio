@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.4"
   }
   public: {
     Tables: {
@@ -31,6 +31,7 @@ export type Database = {
           title_zh: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body_en?: string
           body_zh?: string
@@ -73,6 +74,7 @@ export type Database = {
           language: string | null
           result_type: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event: string
@@ -99,6 +101,7 @@ export type Database = {
           opted_in: boolean
           result_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -132,6 +135,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           content_key: string
           content_type?: string
@@ -165,6 +169,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -187,6 +192,7 @@ export type Database = {
           ip_address: string | null
           source_tag: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -208,7 +214,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_waitlist_count: { Args: never; Returns: number }
+      get_waitlist_count: { Args: Record<PropertyKey, never>; Returns: number }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
